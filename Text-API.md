@@ -106,3 +106,7 @@ text.brailleChar(
 ```
 > ⡱
 ```
+
+### text.**unicodeFind**(...):  ...
+
+The method is equivalent to **string.find**(...), however it allows to work with unicode. Nice thing for a non-english speaking people!
