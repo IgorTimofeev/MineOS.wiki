@@ -113,6 +113,8 @@ Test.txt:
 {"Primitive creature", "Wonderful being"}
 ```
 
+---
+
 # Path processing
 
 Need to extract file name or extension from path? Or to remove extra slashes? These methods are for you:
@@ -239,6 +241,8 @@ Reads next line from file without `\n` character. Returns `string` line or `nil`
 
 Reads whole file as string. Returns `string` data if reading operation was successful, `nil` and `reason` message otherwise.
 
+---
+
 # Writing to handles
 
 If file was open in `w` , `wb`, `a` or `ab` mode, it will have following methods:
@@ -250,6 +254,8 @@ Writes passed arguments to file. Returns `true` on success, `false` and `reason`
 ### handle:**writeBytes**(...): *boolean* success, *string* reason
 
 Writes passed numbers in `[0; 255]` range to file. Returns `true` on success, `false` and `reason` message otherwise.
+
+---
 
 # Mounted filesystems
 
