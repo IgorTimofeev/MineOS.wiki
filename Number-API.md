@@ -64,6 +64,7 @@ Returns count of digits in decimal number:
 number.getDigitCount(123)
 number.getDigitCount(123456)
 ```
+
 ```lua
 > 3
 > 6
