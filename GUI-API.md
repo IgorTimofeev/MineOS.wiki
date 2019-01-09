@@ -9,63 +9,63 @@ MineOS and every its application is created using this library:
 Let the abundance of text below not frighten you: this documentation has many illustrated examples with fully working code.
 
 | Contents |
-| ----- |
+| - |
 | [Objects](#objects) |
+| [  GUI.object](#guiobjectx-y-width-height) |
 | [Containers](#containers) |
+| [  GUI.container](#guicontainerx-y-width-height-extends-guiobject) |
 | [Applications](#applications) |
+| [  GUI.application](#guiapplicationx-y-width-height-extends-guicontainer) |
 | [Animations](#animations) |
 | [Constants](#constants) |
-| [Ready-to-use objects:](#ready-to-use-objects) |
-| [   GUI.object](#guiobjectx-y-width-height) |
-| [   GUI.container](#guicontainerx-y-width-height-extends-guiobject) |
-| [   GUI.application](#guiapplicationx-y-width-height-extends-guicontainer) |
-| [   GUI.panel](#guipanelx-y-width-height-color-transparency-extends-guiobject) |
-| [   GUI.text](#guitextx-y-textcolor-text-extends-guiobject) |
-| [   GUI.label](#guilabelx-y-width-height-textcolor-text-extends-guiobject) |
-| [   GUI.image](#guiimage-x-y-loadedimage--extends-guiobject) |
-| [   GUI.button](#guibuttonx-y-width-height-buttoncolor-textcolor-buttonpressedcolor-textpressedcolor-text-extends-guiobject) |
-| [   GUI.actionButtons](#guiactionbuttonsx-y-fat-extends-guiobject) |
-| [   GUI.input](#guiinputx-y-width-height-backgroundcolor-textcolor-placeholdertextcolor-backgroundfocusedcolor-textfocusedcolor-text-placeholdertext-erasetextonfocus-textmask-extends-guiobject) |
-| [   GUI.slider](#guisliderx-y-width-primarycolor-secondarycolor-pipecolor-valuecolor-minimumvalue-maximumvalue-value-showcornervalues-currentvalueprefix-currentvaluepostfix-extends-guiobject) |
-| [   GUI.switch](#guiswitchx-y-width-primarycolor-secondarycolor-pipecolor-state-extends-guiobject) |
-| [   GUI.switchAndLabel](#guiswitchandlabelx-y-width-switchwidth-primarycolor-secondarycolor-pipecolor-textcolor-text-switchstate-extends-guicontainer) |
-| [   GUI.colorSelector](#guicolorselectorx-y-width-height-color-text-extends-guiobject) |
-| [   GUI.list](#guilistx-y-width-height-itemsize-spacing-backgroundcolor-textcolor-alternatebackgroundcolor-alternatetextcolor-backgroundselectedcolor-textselectedcolor-offsetmode-extends-guilayout) |
-| [   GUI.menu](#guimenux-y-width-backgroundcolor-textcolor-backgroundpressedcolor-textpressedcolor-backgroundtransparency-extends-guilayout) |
-| [   GUI.comboBox](#guicomboboxx-y-width-elementheight-backgroundcolor-textcolor-arrowbackgroundcolor-arrowtextcolor-extends-guiobject) |
-| [   GUI.resizer](#guiresizerx-y-width-height-resizercolor-arrowcolor-extends-guiobject) |
-| [   GUI.progressBar](#guiprogressbarx-y-width-primarycolor-secondarycolor-valuecolor-value-thin-showvalue-valueprefix-valuepostfix-extends-guiobject) |
-| [   GUI.filesystemTree](#guifilesystemtreex-y-width-height-backgroundcolor-directorycolor-filecolor-arrowcolor-backgroundselectioncolor-textselectioncolor-arrowselectioncolor-disabledcolor-scrollbarbackground-scrollbarforeground-showmode-selectionmode-extends-guiobject) |
-| [   GUI.filesystemChooser](#guifilesystemchooserx-y-width-height-backgroundcolor-textcolor-tipbackgroundcolor-tiptextcolor-initialtext-sumbitbuttontext-cancelbuttontext-placeholdertext-filesystemdialogmode-filesystemdialogpath-extends-guiobject) |
-| [   GUI.codeView](#guicodeviewx-y-width-height-fromsymbol-fromline-maximumlinelength-selections-highlights-syntaxpatterns-syntaxcolorscheme-syntaxhighlight-lines-extends-guiobject) |
-| [   GUI.chart](#guichartx-y-width-height-axiscolor-axisvaluecolor-axishelperscolor-chartcolor-xaxisvalueinterval-yaxisvalueinterval-xaxispostfix-yaxispostfix-fillchartarea-values-extends-guiobject) |
-| [   GUI.brailleCanvas](#guibraillecanvasx-y-width-height-extends-guiobject) |
-| [   GUI.scrollBar](#guiscrollbarx-y-width-height-backgroundcolor-foregroundcolor-minimumvalue-maximumvalue-value-shownvaluecount-onscrollvalueincrement-thinmode-extends-guiobject) |
-| [   GUI.textBox](#guitextboxx-y-width-height-backgroundcolor-textcolor-lines-currentline-horizontaloffset-verticaloffset-autowrap-autoheight-extends-guiobject) |
-| [   GUI.layout](#guilayoutx-y-width-height-columncount-rowcount-extends-guicontainer) |
-| [   GUI.window](#guiwindowx-y-width-height-extends-guicontainer) |
-| [   GUI.filledWindow](#guifilledwindowx-y-width-height-fillcolor-extends-guiwindow) |
-| [   GUI.titledWindow](#guititledwindowx-y-width-height-title-addtitlepanel-extends-guiwindow) |
-| [   GUI.tabbedWindow](#guitabbedwindowx-y-width-height-extends-guiwindow) |
-| [   GUI.palette](#guipalettex-y-initialcolor-extends-guiwindow) |
-| [   GUI.alert](#guialertvarargs) |
-| [   GUI.addContextMenu](#guiaddcontextmenuparentcontainer-x-y-backgroundcolor-textcolor-backgroundpressedcolor-textpressedcolor-disabledcolor-separatorcolor-backgroundtransparency-shadowtransparency) |
-| [   GUI.addFilesystemDialog](#guiaddfilesystemdialogparentcontainer-addpanel-) |
-| [   GUI.addBackgroundContainer](#guiaddbackgroundcontainerparentcontainer-addpanel-addlayout-title) |
-| [   GUI.highlightString](#guihighlightstringx-y-width-fromsymbol-indentationwidth-syntaxpatterns-syntaxcolorscheme-data) |
-| [   GUI.getAlignmentCoordinates](#guigetalignmentcoordinatesfirstobjectx-firstobjecty-firstobjectwidth-firstobjectheight-firstobjecthorizontalalignment-firstobjectverticalalignment-secondobjectwidth-secondobjectheight-int-x-int-y) |
-| [   GUI.getMarginCoordinates](#guigetmargincoordinatesx-y-horizontalalignment-verticalalignment-horizontalmargin-verticalmargin-int-x-int-y) |
-| [Practical example #1: Creating an animated widget](#practical-example--1-creating-an-animated-widget) |
+| [Ready-to-use objects](#ready-to-use-objects) |
+| [  GUI.panel](#guipanelx-y-width-height-color-transparency-extends-guiobject) |
+| [  GUI.text](#guitextx-y-textcolor-text-extends-guiobject) |
+| [  GUI.label](#guilabelx-y-width-height-textcolor-text-extends-guiobject) |
+| [  GUI.image](#guiimage-x-y-loadedimage--extends-guiobject) |
+| [  GUI.button](#guibuttonx-y-width-height-buttoncolor-textcolor-buttonpressedcolor-textpressedcolor-text-extends-guiobject) |
+| [  GUI.actionButtons](#guiactionbuttonsx-y-fat-extends-guiobject) |
+| [  GUI.input](#guiinputx-y-width-height-backgroundcolor-textcolor-placeholdertextcolor-backgroundfocusedcolor-textfocusedcolor-text-placeholdertext-erasetextonfocus-textmask-extends-guiobject) |
+| [  GUI.slider](#guisliderx-y-width-primarycolor-secondarycolor-pipecolor-valuecolor-minimumvalue-maximumvalue-value-showcornervalues-currentvalueprefix-currentvaluepostfix-extends-guiobject) |
+| [  GUI.switch](#guiswitchx-y-width-primarycolor-secondarycolor-pipecolor-state-extends-guiobject) |
+| [  GUI.switchAndLabel](#guiswitchandlabelx-y-width-switchwidth-primarycolor-secondarycolor-pipecolor-textcolor-text-switchstate-extends-guicontainer) |
+| [  GUI.colorSelector](#guicolorselectorx-y-width-height-color-text-extends-guiobject) |
+| [  GUI.list](#guilistx-y-width-height-itemsize-spacing-backgroundcolor-textcolor-alternatebackgroundcolor-alternatetextcolor-backgroundselectedcolor-textselectedcolor-offsetmode-extends-guilayout) |
+| [  GUI.menu](#guimenux-y-width-backgroundcolor-textcolor-backgroundpressedcolor-textpressedcolor-backgroundtransparency-extends-guilayout) |
+| [  GUI.comboBox](#guicomboboxx-y-width-elementheight-backgroundcolor-textcolor-arrowbackgroundcolor-arrowtextcolor-extends-guiobject) |
+| [  GUI.resizer](#guiresizerx-y-width-height-resizercolor-arrowcolor-extends-guiobject) |
+| [  GUI.progressBar](#guiprogressbarx-y-width-primarycolor-secondarycolor-valuecolor-value-thin-showvalue-valueprefix-valuepostfix-extends-guiobject) |
+| [  GUI.filesystemTree](#guifilesystemtreex-y-width-height-backgroundcolor-directorycolor-filecolor-arrowcolor-backgroundselectioncolor-textselectioncolor-arrowselectioncolor-disabledcolor-scrollbarbackground-scrollbarforeground-showmode-selectionmode-extends-guiobject) |
+| [  GUI.filesystemChooser](#guifilesystemchooserx-y-width-height-backgroundcolor-textcolor-tipbackgroundcolor-tiptextcolor-initialtext-sumbitbuttontext-cancelbuttontext-placeholdertext-filesystemdialogmode-filesystemdialogpath-extends-guiobject) |
+| [  GUI.codeView](#guicodeviewx-y-width-height-fromsymbol-fromline-maximumlinelength-selections-highlights-syntaxpatterns-syntaxcolorscheme-syntaxhighlight-lines-extends-guiobject) |
+| [  GUI.chart](#guichartx-y-width-height-axiscolor-axisvaluecolor-axishelperscolor-chartcolor-xaxisvalueinterval-yaxisvalueinterval-xaxispostfix-yaxispostfix-fillchartarea-values-extends-guiobject) |
+| [  GUI.brailleCanvas](#guibraillecanvasx-y-width-height-extends-guiobject) |
+| [  GUI.scrollBar](#guiscrollbarx-y-width-height-backgroundcolor-foregroundcolor-minimumvalue-maximumvalue-value-shownvaluecount-onscrollvalueincrement-thinmode-extends-guiobject) |
+| [  GUI.textBox](#guitextboxx-y-width-height-backgroundcolor-textcolor-lines-currentline-horizontaloffset-verticaloffset-autowrap-autoheight-extends-guiobject) |
+| [Ready-to-use containers](#ready-to-use-containers) |
+| [  GUI.layout](#guilayoutx-y-width-height-columncount-rowcount-extends-guicontainer) |
+| [  GUI.window](#guiwindowx-y-width-height-extends-guicontainer) |
+| [  GUI.filledWindow](#guifilledwindowx-y-width-height-fillcolor-extends-guiwindow) |
+| [  GUI.titledWindow](#guititledwindowx-y-width-height-title-addtitlepanel-extends-guiwindow) |
+| [  GUI.tabbedWindow](#guitabbedwindowx-y-width-height-extends-guiwindow) |
+| [  GUI.palette](#guipalettex-y-initialcolor-extends-guiwindow) |
+| [Standalone methods](#standalone-methods) |
+| [  GUI.alert](#guialertvarargs) |
+| [  GUI.addContextMenu](#guiaddcontextmenuparentcontainer-x-y-backgroundcolor-textcolor-backgroundpressedcolor-textpressedcolor-disabledcolor-separatorcolor-backgroundtransparency-shadowtransparency) |
+| [  GUI.addFilesystemDialog](#guiaddfilesystemdialogparentcontainer-addpanel-) |
+| [  GUI.addBackgroundContainer](#guiaddbackgroundcontainerparentcontainer-addpanel-addlayout-title) |
+| [  GUI.highlightString](#guihighlightstringx-y-width-fromsymbol-indentationwidth-syntaxpatterns-syntaxcolorscheme-data) |
+| [  GUI.getAlignmentCoordinates](#guigetalignmentcoordinatesfirstobjectx-firstobjecty-firstobjectwidth-firstobjectheight-firstobjecthorizontalalignment-firstobjectverticalalignment-secondobjectwidth-secondobjectheight-int-x-int-y) |
+| [  GUI.getMarginCoordinates](#guigetmargincoordinatesx-y-horizontalalignment-verticalalignment-horizontalmargin-verticalmargin-int-x-int-y) |
+| [Practical example # 1: Creating an animated widget](#practical-example--1-creating-an-animated-widget) |
 
-Objects
-======
+# Objects
 
 The library is divided into three main concepts: applications, containers and widgets. Applications are designed for launching your cool interfaces and handling computer events when user touches the screen, presses some keys, etc. Containers are designed for grouping widgets and processing their positions. Widgets are designed for displaying different stuff: they can represent buttons, scrollbars, sliders, etc. 
 
 First let's talk about objects. Every GUI.**object** is a rectangular entity with it's own width and height, it's used as a template for any other stuff like containers and applications. You can easily create object via this method:
 
-GUI.**object**(x, y, width, height)
------------------------------------------------------
+### GUI.**object**(x, y, width, height)
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Object coordinate by x-axis |
@@ -118,13 +118,11 @@ As a result, we will get a nice green rectangle:
 
 ![](https://i.imgur.com/VBrEdyx.png)
 
-Containers
-======
+# Containers
 
 Now let's talk about containers. Container is a object that can store some other objects inside itself, its behavior is very similar to a folder that contains a some nested files and other folders. You can easily create empty container via this method:
 
-GUI.**container**(x, y, width, height) extends GUI.**object**
------------------------------------------------------------
+### GUI.**container**(x, y, width, height) extends GUI.**object**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Container's coordinate by x-axis |
@@ -173,13 +171,11 @@ Every container has following properties:
 | *function* | :**addChild**(*table* child[, *int* atIndex]): *table* child| Add specified object to the container as a child. When you do this, the object's global coordinates will become local. If the optional parameter **atIndex** is specified, then the element will be added to the corresponding position in container.**children** table |
 | *function* | :**removeChildren**([*int* fromIndex, *int* toIndex]) | Remove all child elements of the container. If the optional parameters of the element indices are specified, the deletion will be performed in the appropriate range |
 
-Applications
-======
+# Applications
 
 Finally, let's talk about applications. Every application is full screen container that can automatically handle computer events. For example, it allows buttons to be pressed when user interacts with screen and it allows text fields receive data from the keyboard.
 
-GUI.**application**([x, y, width, height]) extends GUI.**container**
------------------------------------------------------------
+### GUI.**application**([x, y, width, height]) extends GUI.**container**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | [*int* | x] | Optional coordinate by x-axis |
@@ -264,8 +260,7 @@ As a result, you will get an amusing output of event data to the terminal:
 
 ![](https://i.imgur.com/6xpX9L9.gif)
 
-Animations
-======
+# Animations
 
 The next feature of an objects is animations: every object can be animated. For more information about creating animations, see practical examples in end of this documentation. By the way, here is field of animated GUI.**switch** objects:
 
@@ -283,8 +278,7 @@ As described above, to add an animation to object, call <object>:**addAnimation*
 | *callback-function* | .**frameHandler**(*table* animation) | An animation frame handler. It is called every frame before drawing stuff to screen buffer. A single parameter is a pointer to animation object |
 | *callback-function* | .**onFinish**() | This function is called after finishing animation playback. Important: calling :**stop**() will **not** call this function |
 
-Constants
-======
+# Constants
 
 This is a rather boring section of the documentation, but it is still necessary for learning. The library has several universal constants, with which some objects are oftenly working. For example, if you want to centerize the text on the screen, you will need alignment constants. If you want to change object's direction - use direction constants, and so on.
 
@@ -339,13 +333,11 @@ Still not tired? Now think how I fucked up writing them during the library devel
 
 ![](https://i.imgur.com/x0Cti52.jpg?2)
 
-Ready-to-use objects
-======
+# Ready-to-use objects
 
 The objects are listed below comes with the library and are written on the instructions of this documentation. If you want, you can make absolutely similar or much more technically advanced widgets without any difficulties.
 
-GUI.**panel**(x, y, width, height, color[, transparency]) extends GUI.**object**
-------------------------------------------------------------------------
+### GUI.**panel**(x, y, width, height, color[, transparency]) extends GUI.**object**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Object coordinate by x-axis |
@@ -382,8 +374,7 @@ Result:
 
 ![](http://i.imgur.com/Rho1RTl.png?1)
 
-GUI.**text**(x, y, textColor, text) extends GUI.**object**
---------------------------------------------------------------------
+### GUI.**text**(x, y, textColor, text) extends GUI.**object**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Object coordinate by x-axis |
@@ -417,8 +408,7 @@ Result:
 
 ![](https://i.imgur.com/ygqLguM.png)
 
-GUI.**label**(x, y, width, height, textColor, text) extends GUI.**object**
---------------------------------------------------------------------
+### GUI.**label**(x, y, width, height, textColor, text) extends GUI.**object**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Object coordinate by x-axis |
@@ -464,8 +454,7 @@ Result:
 
 ![](https://i.imgur.com/ftonciY.png)
 
-GUI.**image**( x, y, loadedImage ) extends GUI.**object**
--------------------------------------------------
+### GUI.**image**( x, y, loadedImage ) extends GUI.**object**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Object coordinate by x-axis |
@@ -504,8 +493,7 @@ Result:
 
 ![](http://i91.fastpic.ru/big/2017/0402/80/3b0ec81c3b2f660b9a4c6f18908f4280.png)
 
-GUI.**button**(x, y, width, height, buttonColor, textColor, buttonPressedColor, textPressedColor, text) extends GUI.**object**
-------------------------------------------------------------------------
+### GUI.**button**(x, y, width, height, buttonColor, textColor, buttonPressedColor, textPressedColor, text) extends GUI.**object**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Object coordinate by x-axis |
@@ -596,8 +584,7 @@ Result:
 
 ![](https://i.imgur.com/Q2sX0P5.gif)
 
-GUI.**actionButtons**(x, y[, fat]) extends GUI.**object**
-------------------------------------------------------------------------
+### GUI.**actionButtons**(x, y[, fat]) extends GUI.**object**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Object coordinate by x-axis |
@@ -641,8 +628,7 @@ Result:
 
 ![](https://i.imgur.com/lYUS7fl.png)
 
-GUI.**input**(x, y, width, height, backgroundColor, textColor, placeholderTextColor, backgroundFocusedColor, textFocusedColor, text[, placeholderText, eraseTextOnFocus, textMask]) extends GUI.**object**
-------------------------------------------------------------------------
+### GUI.**input**(x, y, width, height, backgroundColor, textColor, placeholderTextColor, backgroundFocusedColor, textFocusedColor, text[, placeholderText, eraseTextOnFocus, textMask]) extends GUI.**object**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Object coordinate by x-axis |
@@ -695,8 +681,7 @@ Result:
 
 ![](http://i.imgur.com/njPN0eg.gif)
 
-GUI.**slider**(x, y, width, primaryColor, secondaryColor, pipeColor, valueColor, minimumValue, maximumValue, value[, showCornerValues, currentValuePrefix, currentValuePostfix]) extends GUI.**object**
-------------------------------------------------------------------------
+### GUI.**slider**(x, y, width, primaryColor, secondaryColor, pipeColor, valueColor, minimumValue, maximumValue, value[, showCornerValues, currentValuePrefix, currentValuePostfix]) extends GUI.**object**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Object coordinate by x-axis |
@@ -749,8 +734,7 @@ Result:
 
 ![](http://i.imgur.com/F7jrTPM.gif)
 
-GUI.**switch**(x, y, width, primaryColor, secondaryColor, pipeColor, state) extends GUI.**object**
-------------------------------------------------------------------------
+### GUI.**switch**(x, y, width, primaryColor, secondaryColor, pipeColor, state) extends GUI.**object**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Object coordinate by x-axis |
@@ -797,8 +781,7 @@ Result:
 
 ![](http://i.imgur.com/prBIAsL.gif)
 
-GUI.**switchAndLabel**(x, y, width, switchWidth, primaryColor, secondaryColor, pipeColor, textColor, text, switchState) extends GUI.**container**
-------------------------------------------------------------------------
+### GUI.**switchAndLabel**(x, y, width, switchWidth, primaryColor, secondaryColor, pipeColor, textColor, text, switchState) extends GUI.**container**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Object coordinate by x-axis |
@@ -843,8 +826,7 @@ Result:
 
 ![](http://i.imgur.com/4zKOla9.gif)
 
-GUI.**colorSelector**(x, y, width, height, color, text) extends GUI.**object**
-------------------------------------------------------------------------
+### GUI.**colorSelector**(x, y, width, height, color, text) extends GUI.**object**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Object coordinate by x-axis |
@@ -886,8 +868,7 @@ Result:
 
 ![](http://i.imgur.com/QVxu2N0.gif)
 
-GUI.**list**(x, y, width, height, itemSize, spacing, backgroundColor, textColor, alternateBackgroundColor, alternateTextColor, backgroundSelectedColor, textSelectedColor[, offsetMode]) extends GUI.**layout**
-------------------------------------------------------------------------
+### GUI.**list**(x, y, width, height, itemSize, spacing, backgroundColor, textColor, alternateBackgroundColor, alternateTextColor, backgroundSelectedColor, textSelectedColor[, offsetMode]) extends GUI.**layout**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Object coordinate by x-axis |
@@ -957,8 +938,7 @@ Result:
 
 ![](https://i.imgur.com/lYzufn2.gif)
 
-GUI.**menu**(x, y, width, backgroundColor, textColor, backgroundPressedColor, textPressedColor[, backgroundTransparency]) extends GUI.**layout**
-------------------------------------------------------------------------
+### GUI.**menu**(x, y, width, backgroundColor, textColor, backgroundPressedColor, textPressedColor[, backgroundTransparency]) extends GUI.**layout**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Object coordinate by x-axis |
@@ -1019,8 +999,7 @@ Result:
 
 ![](https://i.imgur.com/OHOhvcy.gif)
 
-GUI.**comboBox**(x, y, width, elementHeight, backgroundColor, textColor, arrowBackgroundColor, arrowTextColor) extends GUI.**object**
-------------------------------------------------------------------------
+### GUI.**comboBox**(x, y, width, elementHeight, backgroundColor, textColor, arrowBackgroundColor, arrowTextColor) extends GUI.**object**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Object coordinate by x-axis |
@@ -1074,8 +1053,7 @@ Result:
 
 ![](http://i.imgur.com/6ROzLAc.gif)
 
-GUI.**resizer**(x, y, width, height, resizerColor, arrowColor) extends GUI.**object**
-------------------------------------------------------------------------
+### GUI.**resizer**(x, y, width, height, resizerColor, arrowColor) extends GUI.**object**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Object coordinate by x-axis |
@@ -1132,8 +1110,7 @@ Result:
 
 ![](https://i.imgur.com/PvARN8j.gif)
 
-GUI.**progressBar**(x, y, width, primaryColor, secondaryColor, valueColor, value[, thin, showValue, valuePrefix, valuePostfix]) extends GUI.**object**
-------------------------------------------------------------------------
+### GUI.**progressBar**(x, y, width, primaryColor, secondaryColor, valueColor, value[, thin, showValue, valuePrefix, valuePostfix]) extends GUI.**object**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Object coordinate by x-axis |
@@ -1178,8 +1155,7 @@ Result:
 
 ![](http://i89.fastpic.ru/big/2017/0402/f1/ef1da27531ccf899eb9eb59c010180f1.png)
 
-GUI.**filesystemTree**(x, y, width, height, backgroundColor, directoryColor, fileColor, arrowColor, backgroundSelectionColor, textSelectionColor, arrowSelectionColor, disabledColor, scrollBarBackground, scrollBarForeground, showMode, selectionMode) extends GUI.**object**
-------------------------------------------------------------------------
+### GUI.**filesystemTree**(x, y, width, height, backgroundColor, directoryColor, fileColor, arrowColor, backgroundSelectionColor, textSelectionColor, arrowSelectionColor, disabledColor, scrollBarBackground, scrollBarForeground, showMode, selectionMode) extends GUI.**object**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Object coordinate by x-axis |
@@ -1251,8 +1227,7 @@ Result:
 
 ![](https://i.imgur.com/igGozFP.gif)
 
-GUI.**filesystemChooser**(x, y, width, height, backgroundColor, textColor, tipBackgroundColor, tipTextColor, initialText, sumbitButtonText, cancelButtonText, placeholderText, filesystemDialogMode, filesystemDialogPath) extends GUI.**object**
---------------------------------------------------------------------------------
+### GUI.**filesystemChooser**(x, y, width, height, backgroundColor, textColor, tipBackgroundColor, tipTextColor, initialText, sumbitButtonText, cancelButtonText, placeholderText, filesystemDialogMode, filesystemDialogPath) extends GUI.**object**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Object coordinate by x-axis |
@@ -1307,8 +1282,7 @@ Result:
 
 ![](https://i.imgur.com/F0ch8yQ.gif)
 
-GUI.**codeView**(x, y, width, height, fromSymbol, fromLine, maximumLineLength, selections, highlights, syntaxPatterns, syntaxColorScheme, syntaxHighlight, lines) extends GUI.**object**
-------------------------------------------------------------------------
+### GUI.**codeView**(x, y, width, height, fromSymbol, fromLine, maximumLineLength, selections, highlights, syntaxPatterns, syntaxColorScheme, syntaxHighlight, lines) extends GUI.**object**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Object coordinate by x-axis |
@@ -1376,8 +1350,7 @@ Result:
 
 ![](https://i.imgur.com/UQJxhCn.png)
 
-GUI.**chart**(x, y, width, height, axisColor, axisValueColor, axisHelpersColor, chartColor, xAxisValueInterval, yAxisValueInterval, xAxisPostfix, yAxisPostfix, fillChartArea, values) extends GUI.**object**
-------------------------------------------------------------------------
+### GUI.**chart**(x, y, width, height, axisColor, axisValueColor, axisHelpersColor, chartColor, xAxisValueInterval, yAxisValueInterval, xAxisPostfix, yAxisPostfix, fillChartArea, values) extends GUI.**object**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Object coordinate by x-axis |
@@ -1422,8 +1395,7 @@ Result:
 
 ![](http://i91.fastpic.ru/big/2017/0402/5b/66ff353492298f6a0c9b01c0fc8a525b.png)
 
-GUI.**brailleCanvas**(x, y, width, height) extends GUI.**object**
-------------------------------------------------------------------------
+### GUI.**brailleCanvas**(x, y, width, height) extends GUI.**object**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Object coordinate by x-axis |
@@ -1490,8 +1462,7 @@ Result:
 
 ![](https://i.imgur.com/FPWbQkv.png)
 
-GUI.**scrollBar**(x, y, width, height, backgroundColor, foregroundColor, minimumValue, maximumValue, value, shownValueCount, onScrollValueIncrement, thinMode) extends GUI.**object**
-------------------------------------------------------------------------
+### GUI.**scrollBar**(x, y, width, height, backgroundColor, foregroundColor, minimumValue, maximumValue, value, shownValueCount, onScrollValueIncrement, thinMode) extends GUI.**object**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Object coordinate by x-axis |
@@ -1549,8 +1520,7 @@ Result:
 
 ![](https://i.imgur.com/XrqDvBk.png)
 
-GUI.**textBox**(x, y, width, height, backgroundColor, textColor, lines, currentLine, horizontalOffset, verticalOffset[, autoWrap, autoHeight]) extends GUI.**object**
-------------------------------------------------------------------------
+### GUI.**textBox**(x, y, width, height, backgroundColor, textColor, lines, currentLine, horizontalOffset, verticalOffset[, autoWrap, autoHeight]) extends GUI.**object**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Object coordinate by x-axis |
@@ -1609,13 +1579,11 @@ Result:
 
 ![](http://i89.fastpic.ru/big/2017/0402/ad/01cdcf7aec919051f64ac2b7d9daf0ad.png)
 
-Ready-to-use containers
-======
+# Ready-to-use containers
 
 There are various containers listed below that support all features of GUI.**container**, however they have a special functional and methods
 
-GUI.**layout**(x, y, width, height, columnCount, rowCount) extends GUI.**container**
-------------------------------------------------------------------------
+### GUI.**layout**(x, y, width, height, columnCount, rowCount) extends GUI.**container**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Layout coordinate by x-axis |
@@ -1715,8 +1683,7 @@ Result:
 
 ![](https://i.imgur.com/DnNSX45.gif)
 
-GUI.**window**(x, y, width, height) extends GUI.**container**
-------------------------------------------------------------------------
+### GUI.**window**(x, y, width, height) extends GUI.**container**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Window coordinate by x-axis |
@@ -1738,8 +1705,7 @@ This object has following properties:
 
 In addition to the empty window template, there are also several prepared window designs:
 
-GUI.**filledWindow**(x, y, width, height, fillColor) extends GUI.**window**
-------------------------------------------------------------------------
+### GUI.**filledWindow**(x, y, width, height, fillColor) extends GUI.**window**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | ... | ... | ... |
@@ -1756,8 +1722,7 @@ This object has following properties:
 | *table* | .**backgroundPanel** | Pointer to GUI.**panel** object |
 | *table* | .**actionButtons** | Pointer to GUI.**actionButtons** object |
 
-GUI.**titledWindow**(x, y, width, height, title, addTitlePanel) extends GUI.**window**
-------------------------------------------------------------------------
+### GUI.**titledWindow**(x, y, width, height, title, addTitlePanel) extends GUI.**window**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | ... | ... | ... |
@@ -1777,8 +1742,7 @@ This object has following properties:
 | *table* | .**titleLabel** | Pointer to title GUI.**label** object |
 | *table* | .**titlePanel** | Pointer to title GUI.**panel** object. Has a **nil** value if not specified |
 
-GUI.**tabbedWindow**(x, y, width, height) extends GUI.**window**
-------------------------------------------------------------------------
+### GUI.**tabbedWindow**(x, y, width, height) extends GUI.**window**
 
 Creates a window with background panel, action buttons and tab bar objects
 
@@ -1852,8 +1816,7 @@ Result:
 
 ![](https://i.imgur.com/EZO66Ce.gif)
 
-GUI.**palette**(x, y, initialColor) extends GUI.**window**
-------------------------------------------------------------------------
+### GUI.**palette**(x, y, initialColor) extends GUI.**window**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Palette coordinate by x-axis |
@@ -1896,13 +1859,11 @@ Result:
 
 ![](https://i.imgur.com/NFM1aGo.gif)
 
-Standalone methods
-======
+# Standalone methods
 
 The library has several methods that can simplify the development of programs. For example, a context menu, an information window or a palette window.
 
-GUI.**alert**(...varargs)
-------------------------------------------------------------------------
+### GUI.**alert**(...varargs)
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *varargs* | ... | A lot of parameters having any type that need to be displayed in a window |
@@ -1925,8 +1886,7 @@ Result:
 
 ![](http://i.imgur.com/s8mA2FL.png?1)
 
-GUI.**addContextMenu**(parentContainer, x, y[, backgroundColor, textColor, backgroundPressedColor, textPressedColor, disabledColor, separatorColor, backgroundTransparency, shadowTransparency])
-------------------------------------------------------------------------
+### GUI.**addContextMenu**(parentContainer, x, y[, backgroundColor, textColor, backgroundPressedColor, textPressedColor, disabledColor, separatorColor, backgroundTransparency, shadowTransparency])
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *table* | parentContainer | Container to which context menu will be added |
@@ -2006,8 +1966,7 @@ Result:
 
 ![](https://i.imgur.com/JqGXAs1.gif)
 
-GUI.**addFilesystemDialog**(parentContainer, addPanel, ...)
-------------------------------------------------------------------------
+### GUI.**addFilesystemDialog**(parentContainer, addPanel, ...)
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *table* | parentContainer | Container to which palette will be added |
@@ -2052,8 +2011,7 @@ Result:
 
 ![](https://i.imgur.com/4WqJBVk.gif)
 
-GUI.**addBackgroundContainer**(parentContainer, addPanel, addLayout[, title])
-------------------------------------------------------------------------
+### GUI.**addBackgroundContainer**(parentContainer, addPanel, addLayout[, title])
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *table* | parentContainer | Container to which palette will be added |
@@ -2099,8 +2057,7 @@ Result:
 
 ![](https://i.imgur.com/VOX9BzY.gif)
 
-GUI.**highlightString**(x, y, width, fromSymbol, indentationWidth, syntaxPatterns, syntaxColorScheme, data)
-------------------------------------------------------------------------
+### GUI.**highlightString**(x, y, width, fromSymbol, indentationWidth, syntaxPatterns, syntaxColorScheme, data)
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Coordinate by x-axis to draw from |
@@ -2145,8 +2102,7 @@ Result:
 
 ![](https://i.imgur.com/kYRHeMu.png)
 
-GUI.**getAlignmentCoordinates**(firstObjectX, firstObjectY, firstObjectWidth, firstObjectHeight, firstObjectHorizontalAlignment, firstObjectVerticalAlignment, secondObjectWidth, secondObjectHeight): *int* x, *int* y
-------------------------------------------------------------------------
+### GUI.**getAlignmentCoordinates**(firstObjectX, firstObjectY, firstObjectWidth, firstObjectHeight, firstObjectHorizontalAlignment, firstObjectVerticalAlignment, secondObjectWidth, secondObjectHeight): *int* x, *int* y
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | firstObjectX | Coordinate by x-axis of first object |
@@ -2160,8 +2116,7 @@ GUI.**getAlignmentCoordinates**(firstObjectX, firstObjectY, firstObjectWidth, fi
 
 This method calculates global (screen) coordinates of the second object inside the first, based on coordinates and sizes of both objects. For example, it's used by GUI.**layout**, GUI.**label** and GUI.**textBox**
 
-GUI.**getMarginCoordinates**(x, y, horizontalAlignment, verticalAlignment, horizontalMargin, verticalMargin): *int* x, *int* y
-------------------------------------------------------------------------
+### GUI.**getMarginCoordinates**(x, y, horizontalAlignment, verticalAlignment, horizontalMargin, verticalMargin): *int* x, *int* y
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Object coordinate by x-axis |
@@ -2174,8 +2129,7 @@ GUI.**getMarginCoordinates**(x, y, horizontalAlignment, verticalAlignment, horiz
 This method calculates the global (screen) coordinates inside the object, based on its alignment and pixel margin. For example, it's used by GUI.**layout**
 
 
-Practical example # 1: Creating an animated widget
-======
+# Practical example # 1: Creating an animated widget
 
 To demonstrate how to work with animations, here is the source code with detailed comments, allowing you to create the **switch** widget and add a motion animation to it. Of course, to understand all this shit, it is **highly** recommended to read information about GUI.**object** and methods of **Double buffering** library.
 
