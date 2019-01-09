@@ -13,13 +13,15 @@ while true do
 end
 ```
 
-### event.**addHandler**(*function* handler[, *int* interval, *int* times]): *int* ID
+### event.**addHandler**(*function* func[, *int* interval, *int* times]): *table* handler
 
-Registers a new `handler` function, which will be analyzed for the need to run during each **event.pull**() call and returns internal handler `ID`.  When handler is being run, it receives values returned from **event.pull**() as arguments.
+Registers an event handler wrapper for given `function` and returns it. 
 
-You can specify an `interval`  in seconds between each run of given handler. By default it's set to `nil`, i.e. handler will run every **event.pull**() call without any delay.
+Every registered handler will be analyzed for the need to run during each **event.pull**() call. When handler is being run, it receives values returned from **event.pull**() as arguments.
 
-You can also specify number of `times` given handler will be run before being removed automatically. By default it's set to `infinity`.
+You can specify an `interval`  in seconds between each run of given handler. By default it's set to `nil`, i.e. handler runs every **event.pull**() call without any delay.
+
+You can also specify number of `times` that given handler will be run before being removed automatically. By default it's set to `infinity`.
 
 ```lua
 event.addHandler(function(e1, e2, e3, e4))
@@ -39,4 +41,16 @@ end, 5, 10)
 while true do
   event.pull()
 end
+```
+
+### event.**removeHandler**(*table* handler): *boolean* success
+
+Tries to unregister created event `handler`. Returns `true`  if it was registered and false otherwise.
+
+```lua
+local handler = event.addHandler(function()
+  -- Do something
+end)
+
+event.removeHandler(handler)
 ```
