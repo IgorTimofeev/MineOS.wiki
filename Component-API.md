@@ -24,13 +24,13 @@ for address, name in component.list("gpu") do
 end
 ```
 
-### component.**doc**(*string* address, *string* method): *string* documentation
+### component.**doc**(*string* address, *string* method): *string* or *nil* documentation
 
-Returns the documentation string for the method with the specified name of the component with the specified address, if any.
+Returns the `documentation` string for the method with given name of the component with given address if any, or `nil` otherwise.
 
 ### component.**invoke**(*string* address, *string* method, ...): ...
 
-Calls the method with the specified name on the component with the specified address, passing the remaining arguments as arguments to that method. Returns the result of the method call, i.e. the values returned by the method. Depending on the called method's implementation this may throw.
+Calls the method with given name on the component with given address, passing the remaining arguments as arguments to that method. Returns the result of the method call.
 
 # MineOS methods
 
