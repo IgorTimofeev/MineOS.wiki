@@ -25,7 +25,7 @@ filesystem.read("/Test.txt")
 
 ### filesystem.**write**(path, ...): *boolean* success, *boolean* reason
 
-Overwrites passed data to file. Data can has a `string`, `number` or `boolean` type. Returns `true` if writing operation was successful, `false` and `reason` message otherwise.
+Overwrites file with passed data. Data can be a `string`, `number` or `boolean` type. Returns `true` if writing operation was successful, `false` and `reason` message otherwise.
 
 ```lua
 filesystem.write("/Test.txt", "Meow, ", "I love", "you")
@@ -101,12 +101,12 @@ filesystem.writeTable("/Test.txt", {
 ```
 Test.txt:
 --------------------------------------------
-{"Primitive creature","Wonderful being"}
+{"Primitive creature", "Wonderful being"}
 ```
 
 ## Path processing methods
 
-Need to extract file name or extension from path? Or need to remove extra slashes? These methods are for you:
+Need to extract file name or extension from path? Or to remove extra slashes? These methods are for you:
 
 ### filesystem.**name**(path): *string* name
 
@@ -216,6 +216,59 @@ filesystem.get("/MineOS/Mounts/478ABF/Test.pic")
 > table, "Test.pic"
 ```
 
-## Advanced files processing
+## Opening file handles
 
-If you need to read write single byte to file,  N bytes from file, to write a sing
+If you need to write single byte to file, to read single line or to read N bytes from file in big/little-endian format, then methods below is what you're looking for.
+
+### filesystem.**open**(path[, mode]): *table* handle
+
+Opens a file at the specified path for reading or writing with specified `string` mode. By default, mode is `r`. Possible modes are: `r`, `rb`, `w`, `wb`, `a` and `ab`. If file has been opened, returns file handle `table` or `nil` and `string` error otherwise.
+
+Independent of `mode`, every handle will have a **close** and **seek** methods:
+
+### handle:**close**()
+
+Closes file stream, clears internal buffer and releases the handle.
+
+### handle:**seek**(whence, offset): *int* or *nil* position, *string* reason
+
+Sets or gets the handle position, measured from the beginning of the file, to the position given by  `offset`  plus a base specified by the string  `whence`, as follows:
+
+-   `set`: base is position 0 (beginning of the file)
+-   `cur`: base is current position
+-   `end`: base is end of file
+
+The default value for  `whence`  is  `"cur"`, and for  `offset`  is `0`. If **seek** was successful, returns the final file position, measured in bytes from the beginning of the file. Otherwise it returns  `nil` and `string` reason.
+
+## Reading from handles
+
+If file was open in `r` or `rb` mode, it will have following methods:
+
+### handle:**readString**(count): *string* or *nil* value
+
+Reads string with length of given `count` of bytes. Returns `string` value or `nil` if EOF has reached.
+
+### handle:**readBytes**(count[, littleEndian]): *int* or *nil* value
+
+Reads number represented by `count` of bytes in `big endian` format by default or `little endian` if desired. Returns `int` value or `nil` if EOF has reached.
+
+### handle:**readUnicodeChar**(): *string* or *nil* value
+
+Reads next bytes (up to 6 from current position) as char in `UTF-8` encoding. Returns `string` value or `nil` if EOF has reached.
+
+### handle:**readLine**(): *string* or *nil* line
+
+Reads next line from file without `\n` character. Returns `string` line or `nil` if EOF has reached.
+
+### handle:**readAll**(): *string* or *nil* data, *string* reason
+
+Reads whole file as string. Returns `string` data if reading operation was successful, `nil` and `reason` message otherwise.
+
+## Writing to handles
+
+If file was open in `w` , `wb`, `a` or `ab` mode, it will have following methods:
+
+### handle:**readString**(count): *string* or *nil* value
+
+Reads string with length of given `count` of bytes. Returns `string` value or `nil` if EOF has reached.
+
