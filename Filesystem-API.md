@@ -2,9 +2,9 @@
 This library allows developer to interact with filesystem components, to mount them on virtual directories, to perform buffered I/O operations and to process string paths for extraction of their parts.
 
 | Contents |
-|-|
+| - |
 | [Easy methods](#easy-methods) |
-| [Path processing](#path-processing) |
+| [Working with paths](#working-with-paths) |
 | [Opening file handles](#opening-file-handles) |
 | [Reading from handles](#reading-from-handles) |
 | [Writing to handles](#writing-to-handles) |
@@ -14,7 +14,7 @@ This library allows developer to interact with filesystem components, to mount t
 
 Want to read whole file contents with one line of code? Or, for example, to save table as serialized string on external HDD? No problem: library has some really convenient stuff for file manipulations.
 
-### filesystem.**read**(path): *string* or *nil* data, *boolean* reason
+### filesystem.**read**(*string* path): *string* or *nil* data, *boolean* reason
 
 Reads whole file as string. Returns `string` data if reading operation was successful, `nil` and `reason` message otherwise:
 
@@ -32,7 +32,7 @@ filesystem.read("/Test.txt")
 Hello world
 ```
 
-### filesystem.**write**(path, ...): *boolean* success, *boolean* reason
+### filesystem.**write**(*string* path, ...): *boolean* success, *boolean* reason
 
 Overwrites file with passed data. Data can be a `string`, `number` or `boolean` type. Returns `true` if writing operation was successful, `false` and `reason` message otherwise.
 
@@ -47,11 +47,11 @@ Meow, I love you
 ```
 
 
-### filesystem.**append**(path, ...): *boolean* success, *boolean* reason
+### filesystem.**append**(*string* path, ...): *boolean* success, *boolean* reason
 
 Works the same way as **filesystem.write**(), but appends passed data to end of file without overwriting.
 
-### filesystem.**readLines**(path): *table* or *nil* data, *boolean* reason
+### filesystem.**readLines**(*string* path): *table* or *nil* data, *boolean* reason
 
 Reads string lines from file and packs them to table. Returns `table` of strings if reading operation was successful, `nil` and `reason` message otherwise.
 
@@ -75,7 +75,7 @@ filesystem.readLines("/Test.txt")
   }
 ```
 
-### filesystem.**readTable**(path): *table* or *nil* data, *boolean* reason
+### filesystem.**readTable**(*string* path): *table* or *nil* data, *boolean* reason
 
 Reads whole file and deserializes it as table. Returns `table` if reading operation was successful, `nil` and `reason` message otherwise.
 
@@ -96,7 +96,7 @@ filesystem.readTable("/Test.txt")
   }
 ```
 
-### filesystem.**writeTable**(path, t, ...): *boolean* success, *boolean* reason
+### filesystem.**writeTable**(*string* path, *table* t, ...): *boolean* success, *boolean* reason
 
 Serializes given table as string and writes it to file. Multiple arguments are passed to **text.serialize** method. Returns `true` if serializing and writing operation was successful, `false` and `reason` message otherwise.
 
@@ -115,11 +115,48 @@ Test.txt:
 
 ---
 
-# Path processing
+# Working with paths
 
-Need to extract file name or extension from path? Or to remove extra slashes? These methods are for you:
+Need to extract file name or extension from path? Or to remove extra slashes? Or maybe to create some directories and get file list? These methods are for you:
 
-### filesystem.**name**(path): *string* name
+
+### filesystem.**list**(*string* path): *table* or *nil* list, *string* reason
+
+Tries to get list of files and directories from given path. Returns `table` with list on success, `false` and `reason` message otherwise.
+
+### filesystem.**size**(*string* path): *int* or *nil* size, *string* reason
+
+Tries to get file size by given path in bytes. Returns `size` on success, `false` and `reason` message otherwise.
+
+### filesystem.**lastModified**(*string* path): *int* or *nil* timestamp, *string* reason
+
+Tries to get **real world** timestamp when file or directory by given path was modified. For directories this is usually the time of their creation. Returns `timestamp` on success, `false` and `reason` message otherwise.
+
+### filesystem.**exists**(*string* path): *boolean* exists
+
+Checks if file or directory exists on given path.
+
+### filesystem.**isDirectory**(*string* path): *boolean* isDirectory
+
+Checks if given path is a directory or a file.
+
+### filesystem.**makeDirectory**(*string* path): *boolean* success, *string* reason
+
+Tries to create directory with all sub-paths by given path. Returns `true` on success, `false` and `reason` message otherwise.
+
+### filesystem.**remove**(*string* path): *boolean* success, *string* reason
+
+Tries to remove file or directory by given path. Returns `true` on success, `false` and `reason` message otherwise.
+
+### filesystem.**rename**(*string* fromPath, *string* toPath): *boolean* success, *string* reason
+
+Tries to rename file or directory from first path to second one. Returns `true` on success, `false` and `reason` message otherwise.
+
+### filesystem.**copy**(*string* fromPath, *string* toPath): *boolean* success, *string* reason
+
+Tries to copy file from first path to second one. Returns `true` on success, `false` and `reason` message otherwise.
+
+### filesystem.**name**(*string* path): *string* name
 
 Returns file name from given path:
 
@@ -131,7 +168,7 @@ filesystem.name("/MineOS/Pictures/Dick.pic")
 > Dick.pic
 ```
 
-### filesystem.**path**(path): *string* parentPath
+### filesystem.**path**(*string* path): *string* parentPath
 
 Returns parent path from given path:
 
@@ -143,7 +180,7 @@ filesystem.path("/MineOS/Pictures/Dick.pic")
 > /MineOS/Pictures/
 ```
 
-### filesystem.**extension**(path): *string* extension
+### filesystem.**extension**(*string* path): *string* extension
 
 Returns extension from given path:
 
@@ -155,7 +192,7 @@ filesystem.extension("/MineOS/Pictures/Dick.pic")
 > .pic
 ```
 
-### filesystem.**hideExtension**(path): *string* path
+### filesystem.**hideExtension**(*string* path): *string* path
 
 Returns given path without it's extension:
 
@@ -167,7 +204,7 @@ filesystem.hideExtension("/MineOS/Pictures/Dick.pic")
 > /MineOS/Pictures/Dick
 ```
 
-### filesystem.**isHidden**(path): *boolean* isHidden
+### filesystem.**isHidden**(*string* path): *boolean* isHidden
 
 Hidden files are files which names starts of dot symbol. This method returns `true` if file is hidden or `false` otherwise:
 
@@ -181,7 +218,7 @@ filesystem.isHidden("/MineOS/Pictures/.Very big.pic")
 > true
 ```
 
-### filesystem.**removeSlashes**(path): *string* path
+### filesystem.**removeSlashes**(*string* path): *string* path
 
 Removes extra repeating slashes of path:
 
@@ -195,9 +232,9 @@ filesystem.removeSlashes("/MineOS///Pictures//Dick.pic")
 
 # Opening file handles
 
-If you need to write single byte to file, to read single line or to read N bytes from file in big/little-endian format, then methods below is what you're looking for.
+If you need to open file to write single byte, to read line or to read N bytes in big/little-endian format, then methods below is what you're looking for:
 
-### filesystem.**open**(path[, mode]): *table* handle
+### filesystem.**open**(*string* path[, *string* mode]): *table* handle
 
 Opens a file at the specified path for reading or writing with specified `string` mode. By default, mode is `r`. Possible modes are: `r`, `rb`, `w`, `wb`, `a` and `ab`. If file has been opened, returns file handle `table` or `nil` and `string` error otherwise.
 
@@ -207,7 +244,7 @@ Independent of `mode`, every handle will have a **close** and **seek** methods:
 
 Closes file stream, flushes internal buffer and releases the handle.
 
-### handle:**seek**(whence, offset): *int* or *nil* position, *string* reason
+### handle:**seek**(*string* whence, *int* offset): *int* or *nil* position, *string* reason
 
 Sets or gets the handle position, measured from the beginning of the file, to the position given by  `offset`  plus a base specified by the string  `whence`, as follows:
 
@@ -221,11 +258,11 @@ The default value for  `whence`  is  `"cur"`, and for  `offset`  is `0`. If **se
 
 If file was open in `r` or `rb` mode, it will have following methods:
 
-### handle:**readString**(count): *string* or *nil* value
+### handle:**readString**(*int* count): *string* or *nil* value
 
 Reads string with length of given `count` of bytes. Returns `string` value or `nil` if EOF has reached.
 
-### handle:**readBytes**(count[, littleEndian]): *int* or *nil* value
+### handle:**readBytes**(*int* count[, *boolean* littleEndian]): *int* or *nil* value
 
 Reads number represented by `count` of bytes in `big endian` format by default or `little endian` if desired. Returns `int` value or `nil` if EOF has reached.
 
@@ -271,15 +308,15 @@ for proxy, path in filesystem.mounts() do
 end
 ```
 
-### filesystem.**mount**(proxy, path)
+### filesystem.**mount**(*table* proxy, *string* path)
 
 Mounts passed filesystem component proxy `table` to specified path.
 
-### filesystem.**unmount**(proxy or address)
+### filesystem.**unmount**(*table* proxy or *string* address)
 
 Unmounts passed filesystem component proxy `table` or it's `string` address from mounted path.
 
-### filesystem.**get**(path): *table* proxy, *string* proxyPath
+### filesystem.**get**(*string* path): *table* proxy, *string* proxyPath
 
 Determines correct filesystem component proxy from given path and returns it with rest path part:
 
