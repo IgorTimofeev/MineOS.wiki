@@ -1,5 +1,11 @@
 This library provides an event system for registering specific event handlers. For example, it's used to automatically mount added filesystem components or to run some tasks regularly with specified interval. There's also important `interrupting`  feature for instant killing not responding scripts.
 
+| Contents |
+| - |
+| [event.pull](#eventpull-) |
+| [event.addHandler](#eventaddhandlerfunction-func-int-interval-int-times-table-handler) |
+| [event.removeHandler](#eventremovehandlertable-handler-boolean-success) |
+
 ### event.**pull**(...): ...
 
 Works the same way as **computer.pullSignal(...)** do, but also calls registered event handlers if needed and check interrupting status:
