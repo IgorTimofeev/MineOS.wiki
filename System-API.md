@@ -1,0 +1,1 @@
+This library is designed for precise MineOS controlling. 
