@@ -1,5 +1,13 @@
 This library provides most commonly used MineOS system and user paths. For example, it's very useful to save something on your desktop directory without any special knowledge of program locations.
 
+| Contents |
+| - |
+| [System paths](#system-paths) |
+| [User paths](#user-paths) |
+| [Library methods](#library-methods) |
+| [  paths.getUser](#pathsgetuserstring-username-table-userpaths) |
+| [  paths.updateUser](#pathsupdateuserstring-username) |
+
 # System paths
 
 | Key | Value | Description |
