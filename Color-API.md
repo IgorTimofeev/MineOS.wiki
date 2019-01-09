@@ -3,14 +3,14 @@ This library is made for color manipulations. It allows you to extrude and pack 
 | Contents |
 | - |
 | [Color channels](#color-channels) |
-| [   color.RGBToInteger](#colorrgbtointeger8-bit-int-red-8-bit-int-green-8-bit-int-blue-24-bit-int-result) |
-| [   color.integerToRGB](#colorintegertorgb24-bit-int-color-8-bit-int-red-8-bit-int-green-8-bit-int-blue) |
-| [   color.blend](#colorblend24-bit-int-firstcolor-24-bit-int-secondcolor-float-00-10-secondcolortransparency-24-bit-int-result) |
-| [   color.transition](#colortransition24-bit-int-firstcolor-24-bit-int-secondcolor-float-00-10-position-24-bit-int-transitioncolor) |
-| [   color.RGBToHSB](#colorrgbtohsb8-bit-int-red-8-bit-int-green-8-bit-int-blue-int-0-360-hue-float-00-10-saturation-float-00-10-brightness) |
-| [   color.HSBToRGB](#colorhsbtorgbint-0-360-hue-float-00-10-saturation-float-00-10-brightness-8-bit-int-red-8-bit-int-green-8-bit-int-blue) |
-| [   color.to8Bit](#colorto8bit24-bit-int-value-8-bit-int-value) |
-| [   color.to24Bit](#colorto24bit8-bit-int-value-24-bit-int-value) |
+| [  color.RGBToInteger](#colorrgbtointeger8-bit-int-red-8-bit-int-green-8-bit-int-blue-24-bit-int-result) |
+| [  color.integerToRGB](#colorintegertorgb24-bit-int-color-8-bit-int-red-8-bit-int-green-8-bit-int-blue) |
+| [  color.blend](#colorblend24-bit-int-firstcolor-24-bit-int-secondcolor-float-00-10-secondcolortransparency-24-bit-int-result) |
+| [  color.transition](#colortransition24-bit-int-firstcolor-24-bit-int-secondcolor-float-00-10-position-24-bit-int-transitioncolor) |
+| [  color.RGBToHSB](#colorrgbtohsb8-bit-int-red-8-bit-int-green-8-bit-int-blue-int-0-360-hue-float-00-10-saturation-float-00-10-brightness) |
+| [  color.HSBToRGB](#colorhsbtorgbint-0-360-hue-float-00-10-saturation-float-00-10-brightness-8-bit-int-red-8-bit-int-green-8-bit-int-blue) |
+| [  color.to8Bit](#colorto8bit24-bit-int-value-8-bit-int-value) |
+| [  color.to24Bit](#colorto24bit8-bit-int-value-24-bit-int-value) |
 
 # Color channels
 
