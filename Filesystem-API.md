@@ -1,7 +1,7 @@
 
 This library allows developer to interact with filesystem components, to mount them on virtual directories, to perform buffered I/O operations and to process string paths for extraction of their parts.
 
-## Easy-peasy methods
+# Easy-peasy methods
 
 Want to read whole file contents with one line of code? Or, for example, to save table as serialized string on external HDD? No problem: library has some really convenient stuff for file manipulations.
 
@@ -104,7 +104,7 @@ Test.txt:
 {"Primitive creature", "Wonderful being"}
 ```
 
-## Path processing methods
+# Path processing methods
 
 Need to extract file name or extension from path? Or to remove extra slashes? These methods are for you:
 
@@ -182,7 +182,7 @@ filesystem.removeSlashes("/MineOS///Pictures//Dick.pic")
 > /MineOS/Pictures/Dick.pic
 ```
 
-## Mounted filesystems
+# Mounted filesystems
 
 Want to copy file from one filesystem component to another? Mounts system was designed for that: when you add any filesystem component to computer, it's being "mounted" to virtual path.
 
@@ -216,7 +216,7 @@ filesystem.get("/MineOS/Mounts/478ABF/Test.pic")
 > table, "Test.pic"
 ```
 
-## Opening file handles
+# Opening file handles
 
 If you need to write single byte to file, to read single line or to read N bytes from file in big/little-endian format, then methods below is what you're looking for.
 
@@ -228,7 +228,7 @@ Independent of `mode`, every handle will have a **close** and **seek** methods:
 
 ### handle:**close**()
 
-Closes file stream, clears internal buffer and releases the handle.
+Closes file stream, flushes internal buffer and releases the handle.
 
 ### handle:**seek**(whence, offset): *int* or *nil* position, *string* reason
 
@@ -264,11 +264,15 @@ Reads next line from file without `\n` character. Returns `string` line or `nil`
 
 Reads whole file as string. Returns `string` data if reading operation was successful, `nil` and `reason` message otherwise.
 
-## Writing to handles
+# Writing to handles
 
 If file was open in `w` , `wb`, `a` or `ab` mode, it will have following methods:
 
-### handle:**readString**(count): *string* or *nil* value
+### handle:**write**(...): *boolean* success, *string* reason
 
-Reads string with length of given `count` of bytes. Returns `string` value or `nil` if EOF has reached.
+Writes passed arguments to file. Returns `true` on success, `false` and `reason` message otherwise.
+
+### handle:**writeBytes**(...): *boolean* success, *string* reason
+
+Writes passed numbers in `[0; 255]` range to file. Returns `true` on success, `false` and `reason` message otherwise.
 
