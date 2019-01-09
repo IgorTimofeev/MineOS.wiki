@@ -102,8 +102,8 @@ Serializes given table as string and writes it to file. Multiple arguments are p
 
 ```lua
 filesystem.writeTable("/Test.txt", {
-	"Primitive creature",
-	"Wonderful being"
+  "Primitive creature",
+  "Wonderful being"
 })
 ```
 
