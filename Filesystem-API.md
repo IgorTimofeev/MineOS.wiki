@@ -1,4 +1,5 @@
 
+
 This library allows developer to interact with filesystem components, to mount them on virtual directories, to perform buffered I/O operations and to process string paths for extraction of their parts.
 
 | Contents |
@@ -290,7 +291,7 @@ Writes passed arguments to file. Returns `true` on success, `false` and `reason`
 
 ### handle:**writeBytes**(...): *boolean* success, *string* reason
 
-Writes passed numbers in `[0; 255]` range to file. Returns `true` on success, `false` and `reason` message otherwise.
+Writes passed numbers in `[0; 255]` range as bytes to file. Returns `true` on success, `false` and `reason` message otherwise.
 
 ---
 
