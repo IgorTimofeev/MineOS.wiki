@@ -241,7 +241,11 @@ Reads next line from file without `\n` character. Returns `string` line or `nil`
 
 Reads whole file as string. Returns `string` data if reading operation was successful, `nil` and `reason` message otherwise.
 
----
+
+
+
+
+
 
 # Writing to handles
 
