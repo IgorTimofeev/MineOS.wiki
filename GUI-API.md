@@ -8,6 +8,57 @@ MineOS and every its application is created using this library:
 
 Let the abundance of text below not frighten you: this documentation has many illustrated examples with fully working code.
 
+| Contents |
+| - |
+| [Objects](#objects) |
+| [  GUI.object](#guiobjectx-y-width-height) |
+| [Containers](#containers) |
+| [  GUI.container](#guicontainerx-y-width-height-extends-guiobject) |
+| [Workspaces](#workspaces) |
+| [  GUI.workspace](#guiworkspacex-y-width-height-extends-guicontainer) |
+| [Animations](#animations) |
+| [Constants](#constants) |
+| [Ready-to-use objects](#ready-to-use-objects) |
+| [  GUI.panel](#guipanelx-y-width-height-color-transparency-extends-guiobject) |
+| [  GUI.text](#guitextx-y-textcolor-text-extends-guiobject) |
+| [  GUI.label](#guilabelx-y-width-height-textcolor-text-extends-guiobject) |
+| [  GUI.image](#guiimage-x-y-loadedimage--extends-guiobject) |
+| [  GUI.button](#guibuttonx-y-width-height-buttoncolor-textcolor-buttonpressedcolor-textpressedcolor-text-extends-guiobject) |
+| [  GUI.actionButtons](#guiactionbuttonsx-y-fat-extends-guiobject) |
+| [  GUI.input](#guiinputx-y-width-height-backgroundcolor-textcolor-placeholdertextcolor-backgroundfocusedcolor-textfocusedcolor-text-placeholdertext-erasetextonfocus-textmask-extends-guiobject) |
+| [  GUI.slider](#guisliderx-y-width-primarycolor-secondarycolor-pipecolor-valuecolor-minimumvalue-maximumvalue-value-showcornervalues-currentvalueprefix-currentvaluepostfix-extends-guiobject) |
+| [  GUI.switch](#guiswitchx-y-width-primarycolor-secondarycolor-pipecolor-state-extends-guiobject) |
+| [  GUI.switchAndLabel](#guiswitchandlabelx-y-width-switchwidth-primarycolor-secondarycolor-pipecolor-textcolor-text-switchstate-extends-guicontainer) |
+| [  GUI.colorSelector](#guicolorselectorx-y-width-height-color-text-extends-guiobject) |
+| [  GUI.list](#guilistx-y-width-height-itemsize-spacing-backgroundcolor-textcolor-alternatebackgroundcolor-alternatetextcolor-backgroundselectedcolor-textselectedcolor-offsetmode-extends-guilayout) |
+| [  GUI.menu](#guimenux-y-width-backgroundcolor-textcolor-backgroundpressedcolor-textpressedcolor-backgroundtransparency-extends-guilayout) |
+| [  GUI.comboBox](#guicomboboxx-y-width-elementheight-backgroundcolor-textcolor-arrowbackgroundcolor-arrowtextcolor-extends-guiobject) |
+| [  GUI.resizer](#guiresizerx-y-width-height-resizercolor-arrowcolor-extends-guiobject) |
+| [  GUI.progressBar](#guiprogressbarx-y-width-primarycolor-secondarycolor-valuecolor-value-thin-showvalue-valueprefix-valuepostfix-extends-guiobject) |
+| [  GUI.filesystemTree](#guifilesystemtreex-y-width-height-backgroundcolor-directorycolor-filecolor-arrowcolor-backgroundselectioncolor-textselectioncolor-arrowselectioncolor-disabledcolor-scrollbarbackground-scrollbarforeground-showmode-selectionmode-extends-guiobject) |
+| [  GUI.filesystemChooser](#guifilesystemchooserx-y-width-height-backgroundcolor-textcolor-tipbackgroundcolor-tiptextcolor-initialtext-sumbitbuttontext-cancelbuttontext-placeholdertext-filesystemdialogmode-filesystemdialogpath-extends-guiobject) |
+| [  GUI.codeView](#guicodeviewx-y-width-height-fromsymbol-fromline-maximumlinelength-selections-highlights-syntaxpatterns-syntaxcolorscheme-syntaxhighlight-lines-extends-guiobject) |
+| [  GUI.chart](#guichartx-y-width-height-axiscolor-axisvaluecolor-axishelperscolor-chartcolor-xaxisvalueinterval-yaxisvalueinterval-xaxispostfix-yaxispostfix-fillchartarea-values-extends-guiobject) |
+| [  GUI.brailleCanvas](#guibraillecanvasx-y-width-height-extends-guiobject) |
+| [  GUI.scrollBar](#guiscrollbarx-y-width-height-backgroundcolor-foregroundcolor-minimumvalue-maximumvalue-value-shownvaluecount-onscrollvalueincrement-thinmode-extends-guiobject) |
+| [  GUI.textBox](#guitextboxx-y-width-height-backgroundcolor-textcolor-lines-currentline-horizontaloffset-verticaloffset-autowrap-autoheight-extends-guiobject) |
+| [Ready-to-use containers](#ready-to-use-containers) |
+| [  GUI.layout](#guilayoutx-y-width-height-columncount-rowcount-extends-guicontainer) |
+| [  GUI.window](#guiwindowx-y-width-height-extends-guicontainer) |
+| [  GUI.filledWindow](#guifilledwindowx-y-width-height-fillcolor-extends-guiwindow) |
+| [  GUI.titledWindow](#guititledwindowx-y-width-height-title-addtitlepanel-extends-guiwindow) |
+| [  GUI.tabbedWindow](#guitabbedwindowx-y-width-height-extends-guiwindow) |
+| [  GUI.palette](#guipalettex-y-initialcolor-extends-guiwindow) |
+| [Standalone methods](#standalone-methods) |
+| [  GUI.alert](#guialertvarargs) |
+| [  GUI.addContextMenu](#guiaddcontextmenuparentcontainer-x-y-backgroundcolor-textcolor-backgroundpressedcolor-textpressedcolor-disabledcolor-separatorcolor-backgroundtransparency-shadowtransparency) |
+| [  GUI.addFilesystemDialog](#guiaddfilesystemdialogparentcontainer-addpanel-) |
+| [  GUI.addBackgroundContainer](#guiaddbackgroundcontainerparentcontainer-addpanel-addlayout-title) |
+| [  GUI.highlightString](#guihighlightstringx-y-width-fromsymbol-indentationwidth-syntaxpatterns-syntaxcolorscheme-data) |
+| [  GUI.getAlignmentCoordinates](#guigetalignmentcoordinatesfirstobjectx-firstobjecty-firstobjectwidth-firstobjectheight-firstobjecthorizontalalignment-firstobjectverticalalignment-secondobjectwidth-secondobjectheight-int-x-int-y) |
+| [  GUI.getMarginCoordinates](#guigetmargincoordinatesx-y-horizontalalignment-verticalalignment-horizontalmargin-verticalmargin-int-x-int-y) |
+| [Practical example # 1: Creating an animated widget](#practical-example--1-creating-an-animated-widget) |
+
 # Objects
 
 The library is divided into three main concepts: workspaces, containers and widgets. Workspaces are designed for launching your cool interfaces and handling computer events when user touches the screen, presses some keys, etc. Containers are designed for grouping widgets and processing their positions. Widgets are designed for displaying different stuff: they can represent buttons, scrollbars, sliders, etc. 
@@ -104,7 +155,7 @@ After adding any object to container using :**addChild()** method, the object wi
 
 Let's pay attention on object.**localX** and object.**localY** properties. They're represents local position of child object inside parent container. There's a difference from object.**x** and object.**y**: they're represents *current position of object on screen* and are being calculated automatically for performing drawing operations. But most of the time the developer will work with local position. The hierarchy and positioning of container's children is well presented in the following image:
 
-![](https://i.imgur.com/MQCNRbd.png?1
+![](https://i.imgur.com/MQCNRbd.png?1)
 
 Containers also have an important feature: any child that extends beyond the bounds of the container will be rendered only within the size of this container:
 
