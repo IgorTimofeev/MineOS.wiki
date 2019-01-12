@@ -11,11 +11,8 @@ Let the abundance of text below not frighten you: this documentation has many il
 | Contents |
 | - |
 | [Objects](#objects) |
-| [  GUI.object](#guiobjectx-y-width-height) |
 | [Containers](#containers) |
-| [  GUI.container](#guicontainerx-y-width-height-extends-guiobject) |
 | [Workspaces](#workspaces) |
-| [  GUI.workspace](#guiworkspacex-y-width-height-extends-guicontainer) |
 | [Animations](#animations) |
 | [Constants](#constants) |
 | [Ready-to-use objects](#ready-to-use-objects) |
@@ -84,7 +81,7 @@ Every created object and it's extended classes have several universal properties
 | *boolean* | .**hidden** | Whether the object is hidden. If the object is hidden, then its rendering and analysis of system events are ignored |
 | *boolean* | .**disabled** | Whether the object is disabled. If the object is disabled, then it can be rendered, but all system events are ignored |
 | *boolean* | .**passScreenEvents** | Optional variable that allows screen events to pass througs objects withount being processed |
-| *function* | :**draw**(*table* object) | Main method that is called to render this object on the screen. It can be defined by the user in any convenient way |
+| *function* | :**draw**() | Main method that is called to render this object on the screen. It can be defined by the user in any convenient way |
 
 Here is example of implementation of simple rectangle object. Don't worry if you don't understand what "workspace" or "container" means, it's just an template for copy-pasting, just read two sections below and everything will be OK:
 
@@ -155,7 +152,7 @@ After adding any object to container using :**addChild()** method, the object wi
 
 Let's pay attention on object.**localX** and object.**localY** properties. They're represents local position of child object inside parent container. There's a difference from object.**x** and object.**y**: they're represents *current position of object on screen* and are being calculated automatically for performing drawing operations. But most of the time the developer will work with local position. The hierarchy and positioning of container's children is well presented in the following image:
 
-![](https://i.imgur.com/MQCNRbd.png?1)
+![](https://i.imgur.com/dOlprBs.png?1)
 
 Containers also have an important feature: any child that extends beyond the bounds of the container will be rendered only within the size of this container:
 
@@ -223,7 +220,7 @@ There is also an option to make any object **transparent** for screen events: ju
 
 And if the event does not belong to the screen, or the object **does not have** event handler method, the processing of the remaining child elements will continue as always. You can see the logic and the order of event processing in the following image:
 
-![](https://i.imgur.com/iLYlSBo.png?1)
+![](https://i.imgur.com/3z7I5b9.png?1)
 
 Every workspace has following properties:
 
