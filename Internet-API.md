@@ -1,5 +1,13 @@
 This library allows to simplify internet requests, to serialize Lua tables as POST-data, to perform URL-safe encoding, to instantly download or run files on HDD.
 
+| Contents |
+| - |
+| [internet.request](#internetrequeststring-url-string-postdata-table-headers-string-or-nil-response-string-reason) |
+| [internet.download](#internetdownloadstring-url-string-path-boolean-success-string-reason) |
+| [internet.encode](#internetencodestring-data-string-result) |
+| [internet.serialize](#internetserializetable-data-string-result) |
+| [internet.rawRequest](#internetrawrequeststring-url-string-or-nil-postdata-table-or-nil-headers-function-chunkhandler-int-chunksize-boolean-response-string-reason) |
+
 ### internet.**request**(*string* url[, *string* postData, *table* headers]): *string* or *nil* response, *string* reason
 
 Performs an request to given `url`. By default, request method is GET, but if `postData` was given, it switches to POST. You can also pass optional headers if desired. Returns an `string` server response on success, `nil` and `reason` message otherwise.
