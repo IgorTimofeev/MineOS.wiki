@@ -8,62 +8,11 @@ MineOS and every its application is created using this library:
 
 Let the abundance of text below not frighten you: this documentation has many illustrated examples with fully working code.
 
-| Contents |
-| - |
-| [Objects](#objects) |
-| [  GUI.object](#guiobjectx-y-width-height) |
-| [Containers](#containers) |
-| [  GUI.container](#guicontainerx-y-width-height-extends-guiobject) |
-| [Applications](#applications) |
-| [  GUI.application](#guiapplicationx-y-width-height-extends-guicontainer) |
-| [Animations](#animations) |
-| [Constants](#constants) |
-| [Ready-to-use objects](#ready-to-use-objects) |
-| [  GUI.panel](#guipanelx-y-width-height-color-transparency-extends-guiobject) |
-| [  GUI.text](#guitextx-y-textcolor-text-extends-guiobject) |
-| [  GUI.label](#guilabelx-y-width-height-textcolor-text-extends-guiobject) |
-| [  GUI.image](#guiimage-x-y-loadedimage--extends-guiobject) |
-| [  GUI.button](#guibuttonx-y-width-height-buttoncolor-textcolor-buttonpressedcolor-textpressedcolor-text-extends-guiobject) |
-| [  GUI.actionButtons](#guiactionbuttonsx-y-fat-extends-guiobject) |
-| [  GUI.input](#guiinputx-y-width-height-backgroundcolor-textcolor-placeholdertextcolor-backgroundfocusedcolor-textfocusedcolor-text-placeholdertext-erasetextonfocus-textmask-extends-guiobject) |
-| [  GUI.slider](#guisliderx-y-width-primarycolor-secondarycolor-pipecolor-valuecolor-minimumvalue-maximumvalue-value-showcornervalues-currentvalueprefix-currentvaluepostfix-extends-guiobject) |
-| [  GUI.switch](#guiswitchx-y-width-primarycolor-secondarycolor-pipecolor-state-extends-guiobject) |
-| [  GUI.switchAndLabel](#guiswitchandlabelx-y-width-switchwidth-primarycolor-secondarycolor-pipecolor-textcolor-text-switchstate-extends-guicontainer) |
-| [  GUI.colorSelector](#guicolorselectorx-y-width-height-color-text-extends-guiobject) |
-| [  GUI.list](#guilistx-y-width-height-itemsize-spacing-backgroundcolor-textcolor-alternatebackgroundcolor-alternatetextcolor-backgroundselectedcolor-textselectedcolor-offsetmode-extends-guilayout) |
-| [  GUI.menu](#guimenux-y-width-backgroundcolor-textcolor-backgroundpressedcolor-textpressedcolor-backgroundtransparency-extends-guilayout) |
-| [  GUI.comboBox](#guicomboboxx-y-width-elementheight-backgroundcolor-textcolor-arrowbackgroundcolor-arrowtextcolor-extends-guiobject) |
-| [  GUI.resizer](#guiresizerx-y-width-height-resizercolor-arrowcolor-extends-guiobject) |
-| [  GUI.progressBar](#guiprogressbarx-y-width-primarycolor-secondarycolor-valuecolor-value-thin-showvalue-valueprefix-valuepostfix-extends-guiobject) |
-| [  GUI.filesystemTree](#guifilesystemtreex-y-width-height-backgroundcolor-directorycolor-filecolor-arrowcolor-backgroundselectioncolor-textselectioncolor-arrowselectioncolor-disabledcolor-scrollbarbackground-scrollbarforeground-showmode-selectionmode-extends-guiobject) |
-| [  GUI.filesystemChooser](#guifilesystemchooserx-y-width-height-backgroundcolor-textcolor-tipbackgroundcolor-tiptextcolor-initialtext-sumbitbuttontext-cancelbuttontext-placeholdertext-filesystemdialogmode-filesystemdialogpath-extends-guiobject) |
-| [  GUI.codeView](#guicodeviewx-y-width-height-fromsymbol-fromline-maximumlinelength-selections-highlights-syntaxpatterns-syntaxcolorscheme-syntaxhighlight-lines-extends-guiobject) |
-| [  GUI.chart](#guichartx-y-width-height-axiscolor-axisvaluecolor-axishelperscolor-chartcolor-xaxisvalueinterval-yaxisvalueinterval-xaxispostfix-yaxispostfix-fillchartarea-values-extends-guiobject) |
-| [  GUI.brailleCanvas](#guibraillecanvasx-y-width-height-extends-guiobject) |
-| [  GUI.scrollBar](#guiscrollbarx-y-width-height-backgroundcolor-foregroundcolor-minimumvalue-maximumvalue-value-shownvaluecount-onscrollvalueincrement-thinmode-extends-guiobject) |
-| [  GUI.textBox](#guitextboxx-y-width-height-backgroundcolor-textcolor-lines-currentline-horizontaloffset-verticaloffset-autowrap-autoheight-extends-guiobject) |
-| [Ready-to-use containers](#ready-to-use-containers) |
-| [  GUI.layout](#guilayoutx-y-width-height-columncount-rowcount-extends-guicontainer) |
-| [  GUI.window](#guiwindowx-y-width-height-extends-guicontainer) |
-| [  GUI.filledWindow](#guifilledwindowx-y-width-height-fillcolor-extends-guiwindow) |
-| [  GUI.titledWindow](#guititledwindowx-y-width-height-title-addtitlepanel-extends-guiwindow) |
-| [  GUI.tabbedWindow](#guitabbedwindowx-y-width-height-extends-guiwindow) |
-| [  GUI.palette](#guipalettex-y-initialcolor-extends-guiwindow) |
-| [Standalone methods](#standalone-methods) |
-| [  GUI.alert](#guialertvarargs) |
-| [  GUI.addContextMenu](#guiaddcontextmenuparentcontainer-x-y-backgroundcolor-textcolor-backgroundpressedcolor-textpressedcolor-disabledcolor-separatorcolor-backgroundtransparency-shadowtransparency) |
-| [  GUI.addFilesystemDialog](#guiaddfilesystemdialogparentcontainer-addpanel-) |
-| [  GUI.addBackgroundContainer](#guiaddbackgroundcontainerparentcontainer-addpanel-addlayout-title) |
-| [  GUI.highlightString](#guihighlightstringx-y-width-fromsymbol-indentationwidth-syntaxpatterns-syntaxcolorscheme-data) |
-| [  GUI.getAlignmentCoordinates](#guigetalignmentcoordinatesfirstobjectx-firstobjecty-firstobjectwidth-firstobjectheight-firstobjecthorizontalalignment-firstobjectverticalalignment-secondobjectwidth-secondobjectheight-int-x-int-y) |
-| [  GUI.getMarginCoordinates](#guigetmargincoordinatesx-y-horizontalalignment-verticalalignment-horizontalmargin-verticalmargin-int-x-int-y) |
-| [Practical example # 1: Creating an animated widget](#practical-example--1-creating-an-animated-widget) |
-
 # Objects
 
-The library is divided into three main concepts: applications, containers and widgets. Applications are designed for launching your cool interfaces and handling computer events when user touches the screen, presses some keys, etc. Containers are designed for grouping widgets and processing their positions. Widgets are designed for displaying different stuff: they can represent buttons, scrollbars, sliders, etc. 
+The library is divided into three main concepts: workspaces, containers and widgets. Workspaces are designed for launching your cool interfaces and handling computer events when user touches the screen, presses some keys, etc. Containers are designed for grouping widgets and processing their positions. Widgets are designed for displaying different stuff: they can represent buttons, scrollbars, sliders, etc. 
 
-First let's talk about objects. Every GUI.**object** is a rectangular entity with it's own width and height, it's used as a template for any other stuff like containers and applications. You can easily create object via this method:
+First let's talk about objects. Every GUI.**object** is a rectangular entity with it's own width and height, it's used as a template for any other stuff like containers and workspaces. You can easily create object via this method:
 
 ### GUI.**object**(x, y, width, height)
 | Type | Parameter | Description |
@@ -86,7 +35,7 @@ Every created object and it's extended classes have several universal properties
 | *boolean* | .**passScreenEvents** | Optional variable that allows screen events to pass througs objects withount being processed |
 | *function* | :**draw**(*table* object) | Main method that is called to render this object on the screen. It can be defined by the user in any convenient way |
 
-Here is example of implementation of simple rectangle object. Don't worry if you don't understand what "application" or "container" means, it's just an template for copy-pasting, just read two sections below and everything will be OK:
+Here is example of implementation of simple rectangle object. Don't worry if you don't understand what "workspace" or "container" means, it's just an template for copy-pasting, just read two sections below and everything will be OK:
 
 ```lua
 -- Import this library
@@ -96,11 +45,11 @@ local buffer = require("doubleBuffering")
 
 --------------------------------------------------------------------------------
 
--- Create new application
-local application = GUI.application()
+-- Create new workspace
+local workspace = GUI.workspace()
 
--- Create and add template object to application
-local object = application:addChild(GUI.object(3, 2, 50, 10))
+-- Create and add template object to workspace
+local object = workspace:addChild(GUI.object(3, 2, 50, 10))
 -- Create own :draw() method and make it render green rectangle
 object.draw = function(object)
 	buffer.drawRectangle(object.x, object.y, object.width, object.height, 0x33FF80, 0x0, " ")
@@ -108,10 +57,10 @@ end
 
 --------------------------------------------------------------------------------
 
--- Draw application content once on screen when program starts
-application:draw(true)
--- Start processing events for application
-application:start()
+-- Draw workspace content once on screen when program starts
+workspace:draw(true)
+-- Start processing events for workspace
+workspace:start()
 ```
 
 As a result, we will get a nice green rectangle:
@@ -141,7 +90,7 @@ After adding any object to container using :**addChild()** method, the object wi
 | Type | Property | Description |
 | ------ | ------ | ------ |
 | *table* | .**parent** | A pointer to the parent container of the object |
-| *table* | .**firstParent** | A pointer to the first created container in children hierarchy. For exmaple, if there are many nested containers on screen, this field corresponds to the first of them (most of the time it's an GUI.**application**) |
+| *table* | .**firstParent** | A pointer to the first created container in children hierarchy. For exmaple, if there are many nested containers on screen, this field corresponds to the first of them (most of the time it's an GUI.**workspace**) |
 | *int* | .**localX** | Local position on the x-axis in the parent container |
 | *int* | .**localY** | Local position on the y-axis in the parent container |
 | *function* | :**indexOf**() | Get the index of this object in the parent container (iterative method) |
@@ -151,7 +100,7 @@ After adding any object to container using :**addChild()** method, the object wi
 | *function* | :**moveToBack**() | Move the object to the beginning of the container children hierarchy |
 | *function* | :**remove**() | Remove this object from the parent container. Roughly speaking, this is a convenient way of self-destruction |
 | *function* | :**addAnimation**(*function* frameHandler, *function* onFinish): *table* animation | Add an animation to this object, see below |
-| [*callback-function* | .**eventHandler**(*container* application, *object* object, ... *varargs* eventData) ]| An optional method for handling system events, called by the parent container handler. If it exists in the object under consideration, it will be called with the appropriate arguments |
+| [*callback-function* | .**eventHandler**(*container* workspace, *object* object, ... *varargs* eventData) ]| An optional method for handling system events, called by the parent container handler. If it exists in the object under consideration, it will be called with the appropriate arguments |
 
 Let's pay attention on object.**localX** and object.**localY** properties. They're represents local position of child object inside parent container. There's a difference from object.**x** and object.**y**: they're represents *current position of object on screen* and are being calculated automatically for performing drawing operations. But most of the time the developer will work with local position. The hierarchy and positioning of container's children is well presented in the following image:
 
@@ -171,11 +120,11 @@ Every container has following properties:
 | *function* | :**addChild**(*table* child[, *int* atIndex]): *table* child| Add specified object to the container as a child. When you do this, the object's global coordinates will become local. If the optional parameter **atIndex** is specified, then the element will be added to the corresponding position in container.**children** table |
 | *function* | :**removeChildren**([*int* fromIndex, *int* toIndex]) | Remove all child elements of the container. If the optional parameters of the element indices are specified, the deletion will be performed in the appropriate range |
 
-# Applications
+# Workspaces
 
-Finally, let's talk about applications. Every application is full screen container that can automatically handle computer events. For example, it allows buttons to be pressed when user interacts with screen and it allows text fields receive data from the keyboard.
+Finally, let's talk about workspaces. Every workspace is full screen container that can automatically handle computer events. For example, it allows buttons to be pressed when user interacts with screen and it allows text fields receive data from the keyboard.
 
-### GUI.**application**([x, y, width, height]) extends GUI.**container**
+### GUI.**workspace**([x, y, width, height]) extends GUI.**container**
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | [*int* | x] | Optional coordinate by x-axis |
@@ -183,30 +132,30 @@ Finally, let's talk about applications. Every application is full screen contain
 | [*int* | width] | Optional width |
 | [*int* | height] | Optional height |
 
-Every application can be launched and start processing events. To do this, use the following:
+Every workspace can be launched and start processing events. To do this, use the following:
 
 ```lua
-application:start([delay])
+workspace:start([delay])
 ```
 
-If event application should be terminated, use the following:
+If event handling should be terminated, use the following:
 ```lua
-application:stop()
+workspace:stop()
 ```
 
-Once the application receives the event, it recursively analyzes itself and all child objects for the .**eventHandler** function. If the child object has this function, then it runs with following parameters:
+Once the workspace receives the event, it recursively analyzes itself and all child objects for the .**eventHandler** function. If the child object has this function, then it runs with following parameters:
 
 ```lua
-object.eventHandler = function(application, object, ...eventData)
+object.eventHandler = function(workspace, object, ...eventData)
     ...
 end
 ```
 
-The first parameter is a pointer to the application, the second is a pointer to the child object event handler belongs to, and the rest is the set of event parameters just like computer.**pullSignal**() do. For example, the "touch" event will call .**eventHandler** with 8 arguments:
+The first parameter is a pointer to the workspace, the second is a pointer to the child object event handler belongs to, and the rest is the set of event parameters just like computer.**pullSignal**() do. For example, the "touch" event will call .**eventHandler** with 8 arguments:
 
 | Argument | Description |
 | ------ | ------ |
-| table | Pointer to application object |
+| table | Pointer to workspace object |
 | table | Pointer to event handler object |
 | "touch" | Event type |
 | "7842f8..." | Screen address |
@@ -225,16 +174,16 @@ And if the event does not belong to the screen, or the object **does not have** 
 
 ![](https://i.imgur.com/iLYlSBo.png?1)
 
-Every application has following properties:
+Every workspace has following properties:
 
 | Type | Property | Description |
 | ------ | ------ | ------ |
 | *function* | :**start**([*float* delay]) | Run the event processing for this container and analyse events for all it's child objects. The  **delay** parameter is similar to computer.**pullSignal** one |
 | *function* | :**stop**() | Stop processing events for this container |
 | *function* | :**consumeEvent**() | Consume currently processing event and skip it's handling for rest unprocessed child objects |
-| *function* | :**draw**(*table* application) | This method behaviour is similar to any object.**draw**, but after drawing application widgets it will also render changed pixels from buffer to computer screen. Most of the time you should use it to draw any changed visual data of your application |
+| *function* | :**draw**(*boolean* force) | This method behaviour is similar to any object.**draw**, but after drawing workspace widgets it will also render changed pixels from buffer to computer screen. Most of the time you should use it to draw any changed visual data of your workspace |
 
-Below is a classic example of the implementation of the application:
+Below is a classic example of the implementation of the workspace:
 
 ```lua
 -- Import the library
@@ -242,18 +191,18 @@ local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
 
--- Create new application
-local application = GUI.application()
+-- Create new workspace
+local workspace = GUI.workspace()
 
 -- Create simple event handler for it
-application.eventHandler = function(application, object, ...)
+workspace.eventHandler = function(workspace, object, ...)
     print("It works! The event data was: ", ...)
 end
 
 --------------------------------------------------------------------------------
 
--- Start processing events for application
-application:start()
+-- Start processing events for workspace
+workspace:start()
 ```
 
 As a result, you will get an amusing output of event data to the terminal:
@@ -272,7 +221,7 @@ As described above, to add an animation to object, call <object>:**addAnimation*
 | ------ | ------ | ------ |
 | *table* | .**object** | A pointer to the widget which contains this animation |
 | *float* | .**position** | Current animation playback position. It is always in **[0.0; 1.0]** range, where **0.0** is animation starting and **1.0** is animation ending |
-| *function* | :**start**() | Start animation playback. Interesting detail: during animation playing an application which has some animated objects will temporary handle events with maximum available speed (i.e. like computer.**pullSignal**(0)). After finishing all animations, event handling delay will be the same it was in beginning |
+| *function* | :**start**() | Start animation playback. Interesting detail: during animation playing an workspace which has some animated objects will temporary handle events with maximum available speed (i.e. like computer.**pullSignal**(0)). After finishing all animations, event handling delay will be the same it was in beginning |
 | *function* | :**stop**() | Stop animation playback |
 | *function* | :**remove**() | Remove animation from it's widget |
 | *callback-function* | .**frameHandler**(*table* animation) | An animation frame handler. It is called every frame before drawing stuff to screen buffer. A single parameter is a pointer to animation object |
@@ -356,18 +305,18 @@ local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
 
--- Create new application
-local application = GUI.application()
+-- Create new workspace
+local workspace = GUI.workspace()
 
--- Add panel that fits application
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x262626))
+-- Add panel that fits workspace
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x262626))
 -- Add smaller red panel
-application:addChild(GUI.panel(10, 10, application.width - 20, application.height - 20, 0x880000))
+workspace:addChild(GUI.panel(10, 10, workspace.width - 20, workspace.height - 20, 0x880000))
 
 --------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -392,16 +341,16 @@ local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
 
-local application = GUI.application()
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x2D2D2D))
+local workspace = GUI.workspace()
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x2D2D2D))
 
-application:addChild(GUI.text(3, 2, 0xFFFFFF, "Hello, world!"))
-application:addChild(GUI.text(3, 3, 0xFFFFFF, "How are you? Wanna cast some EEWRD meatballs?"))
+workspace:addChild(GUI.text(3, 2, 0xFFFFFF, "Hello, world!"))
+workspace:addChild(GUI.text(3, 3, 0xFFFFFF, "How are you? Wanna cast some EEWRD meatballs?"))
 
 --------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -431,23 +380,23 @@ local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
 
-local application = GUI.application()
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x2D2D2D))
+local workspace = GUI.workspace()
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x2D2D2D))
 
-application:addChild(GUI.label(1, 1, application.width, application.height, 0xFFFFFF, "Label with [left, top] alighment")):setAlignment(GUI.ALIGNMENT_HORIZONTAL_LEFT, GUI.ALIGNMENT_VERTICAL_TOP)
-application:addChild(GUI.label(1, 1, application.width, application.height, 0xFFFFFF, "Label with [center, top] alighment")):setAlignment(GUI.ALIGNMENT_HORIZONTAL_CENTER, GUI.ALIGNMENT_VERTICAL_TOP)
-application:addChild(GUI.label(1, 1, application.width, application.height, 0xFFFFFF, "Label with [right, top] alighment")):setAlignment(GUI.ALIGNMENT_HORIZONTAL_RIGHT, GUI.ALIGNMENT_VERTICAL_TOP)
-application:addChild(GUI.label(1, 1, application.width, application.height, 0xFFFFFF, "Label with [left, center] alighment")):setAlignment(GUI.ALIGNMENT_HORIZONTAL_LEFT, GUI.ALIGNMENT_VERTICAL_CENTER)
-application:addChild(GUI.label(1, 1, application.width, application.height, 0xFFFFFF, "Label with [center, center] alighment")):setAlignment(GUI.ALIGNMENT_HORIZONTAL_CENTER, GUI.ALIGNMENT_VERTICAL_CENTER)
-application:addChild(GUI.label(1, 1, application.width, application.height, 0xFFFFFF, "Label with [right, center] alighment")):setAlignment(GUI.ALIGNMENT_HORIZONTAL_RIGHT, GUI.ALIGNMENT_VERTICAL_CENTER)
-application:addChild(GUI.label(1, 1, application.width, application.height, 0xFFFFFF, "Label with [left, bottom] alighment")):setAlignment(GUI.ALIGNMENT_HORIZONTAL_LEFT, GUI.ALIGNMENT_VERTICAL_BOTTOM)
-application:addChild(GUI.label(1, 1, application.width, application.height, 0xFFFFFF, "Label with [center, bottom] alighment")):setAlignment(GUI.ALIGNMENT_HORIZONTAL_CENTER, GUI.ALIGNMENT_VERTICAL_BOTTOM)
-application:addChild(GUI.label(1, 1, application.width, application.height, 0xFFFFFF, "Label with [right, bottom] alighment")):setAlignment(GUI.ALIGNMENT_HORIZONTAL_RIGHT, GUI.ALIGNMENT_VERTICAL_BOTTOM)
+workspace:addChild(GUI.label(1, 1, workspace.width, workspace.height, 0xFFFFFF, "Label with [left, top] alighment")):setAlignment(GUI.ALIGNMENT_HORIZONTAL_LEFT, GUI.ALIGNMENT_VERTICAL_TOP)
+workspace:addChild(GUI.label(1, 1, workspace.width, workspace.height, 0xFFFFFF, "Label with [center, top] alighment")):setAlignment(GUI.ALIGNMENT_HORIZONTAL_CENTER, GUI.ALIGNMENT_VERTICAL_TOP)
+workspace:addChild(GUI.label(1, 1, workspace.width, workspace.height, 0xFFFFFF, "Label with [right, top] alighment")):setAlignment(GUI.ALIGNMENT_HORIZONTAL_RIGHT, GUI.ALIGNMENT_VERTICAL_TOP)
+workspace:addChild(GUI.label(1, 1, workspace.width, workspace.height, 0xFFFFFF, "Label with [left, center] alighment")):setAlignment(GUI.ALIGNMENT_HORIZONTAL_LEFT, GUI.ALIGNMENT_VERTICAL_CENTER)
+workspace:addChild(GUI.label(1, 1, workspace.width, workspace.height, 0xFFFFFF, "Label with [center, center] alighment")):setAlignment(GUI.ALIGNMENT_HORIZONTAL_CENTER, GUI.ALIGNMENT_VERTICAL_CENTER)
+workspace:addChild(GUI.label(1, 1, workspace.width, workspace.height, 0xFFFFFF, "Label with [right, center] alighment")):setAlignment(GUI.ALIGNMENT_HORIZONTAL_RIGHT, GUI.ALIGNMENT_VERTICAL_CENTER)
+workspace:addChild(GUI.label(1, 1, workspace.width, workspace.height, 0xFFFFFF, "Label with [left, bottom] alighment")):setAlignment(GUI.ALIGNMENT_HORIZONTAL_LEFT, GUI.ALIGNMENT_VERTICAL_BOTTOM)
+workspace:addChild(GUI.label(1, 1, workspace.width, workspace.height, 0xFFFFFF, "Label with [center, bottom] alighment")):setAlignment(GUI.ALIGNMENT_HORIZONTAL_CENTER, GUI.ALIGNMENT_VERTICAL_BOTTOM)
+workspace:addChild(GUI.label(1, 1, workspace.width, workspace.height, 0xFFFFFF, "Label with [right, bottom] alighment")):setAlignment(GUI.ALIGNMENT_HORIZONTAL_RIGHT, GUI.ALIGNMENT_VERTICAL_BOTTOM)
 
 --------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -477,16 +426,16 @@ local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
 
-local application = GUI.application()
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x2D2D2D))
+local workspace = GUI.workspace()
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x2D2D2D))
 
--- Load image, create widget from it and add it to application
-application:addChild(GUI.image(2, 2, image.load("/Furnance.pic")))
+-- Load image, create widget from it and add it to workspace
+workspace:addChild(GUI.image(2, 2, image.load("/Furnance.pic")))
 
 --------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -537,47 +486,47 @@ local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
 
-local application = GUI.application()
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x2D2D2D))
+local workspace = GUI.workspace()
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x2D2D2D))
 
 -- Add a regular button
-local regularButton = application:addChild(GUI.button(2, 2, 30, 3, 0xFFFFFF, 0x555555, 0x880000, 0xFFFFFF, "Regular button"))
+local regularButton = workspace:addChild(GUI.button(2, 2, 30, 3, 0xFFFFFF, 0x555555, 0x880000, 0xFFFFFF, "Regular button"))
 regularButton.onTouch = function()
 	GUI.alert("Regular button was pressed")
 end
 
 -- Add a regular button with disabled state
-local disabledButton = application:addChild(GUI.button(2, 6, 30, 3, 0xFFFFFF, 0x555555, 0x880000, 0xFFFFFF, "Disabled button"))
+local disabledButton = workspace:addChild(GUI.button(2, 6, 30, 3, 0xFFFFFF, 0x555555, 0x880000, 0xFFFFFF, "Disabled button"))
 disabledButton.disabled = true
 
 -- Add a regular button with switchMode state
-local switchButton = application:addChild(GUI.button(2, 10, 30, 3, 0xFFFFFF, 0x555555, 0x880000, 0xFFFFFF, "Switch button"))
+local switchButton = workspace:addChild(GUI.button(2, 10, 30, 3, 0xFFFFFF, 0x555555, 0x880000, 0xFFFFFF, "Switch button"))
 switchButton.switchMode = true
 switchButton.onTouch = function()
 	GUI.alert("Switch button was pressed")
 end
 
 -- Add a regular button with disabled animation
-local notAnimatedButton = application:addChild(GUI.button(2, 14, 30, 3, 0xFFFFFF, 0x555555, 0x880000, 0xFFFFFF, "Not animated button"))
+local notAnimatedButton = workspace:addChild(GUI.button(2, 14, 30, 3, 0xFFFFFF, 0x555555, 0x880000, 0xFFFFFF, "Not animated button"))
 notAnimatedButton.animated = false
 notAnimatedButton.onTouch = function()
 	GUI.alert("Not animated button was pressed")
 end
 
 -- Add a rounded button
-application:addChild(GUI.roundedButton(2, 18, 30, 3, 0xFFFFFF, 0x555555, 0x880000, 0xFFFFFF, "Rounded button")).onTouch = function()
+workspace:addChild(GUI.roundedButton(2, 18, 30, 3, 0xFFFFFF, 0x555555, 0x880000, 0xFFFFFF, "Rounded button")).onTouch = function()
 	GUI.alert("Rounded button was pressed")
 end
 
 -- Add a framed button
-application:addChild(GUI.framedButton(2, 22, 30, 3, 0xFFFFFF, 0xFFFFFF, 0x880000, 0x880000, "Framed button")).onTouch = function()
+workspace:addChild(GUI.framedButton(2, 22, 30, 3, 0xFFFFFF, 0xFFFFFF, 0x880000, 0x880000, "Framed button")).onTouch = function()
 	GUI.alert("Framed button was pressed")
 end
 
 --------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -608,11 +557,11 @@ local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
 
-local application = GUI.application()
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x2D2D2D))
+local workspace = GUI.workspace()
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x2D2D2D))
 
-local actionButtonsRegular = application:addChild(GUI.actionButtons(3, 2, false))
-local actionButtonsFat = application:addChild(GUI.actionButtons(3, 4, true))
+local actionButtonsRegular = workspace:addChild(GUI.actionButtons(3, 2, false))
+local actionButtonsFat = workspace:addChild(GUI.actionButtons(3, 4, true))
 
 actionButtonsRegular.close.onTouch = function()
 	-- Do something when "close" button was touched
@@ -620,8 +569,8 @@ end
 
 --------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -664,17 +613,17 @@ local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
 
-local application = GUI.application()
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x2D2D2D))
+local workspace = GUI.workspace()
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x2D2D2D))
 
-application:addChild(GUI.input(2, 2, 30, 3, 0xEEEEEE, 0x555555, 0x999999, 0xFFFFFF, 0x2D2D2D, "Hello world", "Placeholder text")).onInputFinished = function()
+workspace:addChild(GUI.input(2, 2, 30, 3, 0xEEEEEE, 0x555555, 0x999999, 0xFFFFFF, 0x2D2D2D, "Hello world", "Placeholder text")).onInputFinished = function()
 	GUI.alert("Input finished!")
 end
 
 --------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -715,10 +664,10 @@ local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
 
-local application = GUI.application()
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x2D2D2D))
+local workspace = GUI.workspace()
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x2D2D2D))
 
-local slider = application:addChild(GUI.slider(4, 2, 30, 0x66DB80, 0x0, 0xFFFFFF, 0xAAAAAA, 0, 100, 50, true, "Prefix: ", " postfix"))
+local slider = workspace:addChild(GUI.slider(4, 2, 30, 0x66DB80, 0x0, 0xFFFFFF, 0xAAAAAA, 0, 100, 50, true, "Prefix: ", " postfix"))
 slider.roundValues = true
 slider.onValueChanged = function()
 	-- Do something when slider's value changed
@@ -726,8 +675,8 @@ end
 
 --------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -762,19 +711,19 @@ local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
 
-local application = GUI.application()
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x2D2D2D))
+local workspace = GUI.workspace()
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x2D2D2D))
 
-local switch1 = application:addChild(GUI.switch(3, 2, 8, 0x66DB80, 0x1D1D1D, 0xEEEEEE, true))
-local switch2 = application:addChild(GUI.switch(3, 4, 8, 0x66DB80, 0x1D1D1D, 0xEEEEEE, false))
+local switch1 = workspace:addChild(GUI.switch(3, 2, 8, 0x66DB80, 0x1D1D1D, 0xEEEEEE, true))
+local switch2 = workspace:addChild(GUI.switch(3, 4, 8, 0x66DB80, 0x1D1D1D, 0xEEEEEE, false))
 switch2.onStateChanged = function(state)
 	GUI.alert("Switch state changed!")
 end
 
 --------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -810,16 +759,16 @@ local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
 
-local application = GUI.application()
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x2D2D2D))
+local workspace = GUI.workspace()
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x2D2D2D))
 
-application:addChild(GUI.switchAndLabel(2, 2, 25, 8, 0x66DB80, 0x1D1D1D, 0xEEEEEE, 0x999999, "Sample text 1:", true))
-application:addChild(GUI.switchAndLabel(2, 4, 25, 8, 0x66DB80, 0x1D1D1D, 0xEEEEEE, 0x999999, "Sample text 2:", false))
+workspace:addChild(GUI.switchAndLabel(2, 2, 25, 8, 0x66DB80, 0x1D1D1D, 0xEEEEEE, 0x999999, "Sample text 1:", true))
+workspace:addChild(GUI.switchAndLabel(2, 4, 25, 8, 0x66DB80, 0x1D1D1D, 0xEEEEEE, 0x999999, "Sample text 2:", false))
 
 --------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -851,17 +800,17 @@ local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
 
-local application = GUI.application()
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x2D2D2D))
+local workspace = GUI.workspace()
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x2D2D2D))
 
-application:addChild(GUI.colorSelector(2, 2, 30, 3, 0xFF55FF, "Choose color")).onColorSelected = function()
+workspace:addChild(GUI.colorSelector(2, 2, 30, 3, 0xFF55FF, "Choose color")).onColorSelected = function()
 	-- Do something after choosing color
 end
 
 --------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -907,11 +856,11 @@ local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
 
-local application = GUI.application()
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x2D2D2D))
+local workspace = GUI.workspace()
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x2D2D2D))
 
 -- Create vertically oriented list
-local verticalList = application:addChild(GUI.list(3, 2, 25, 30, 3, 0, 0xE1E1E1, 0x4B4B4B, 0xD2D2D2, 0x4B4B4B, 0x3366CC, 0xFFFFFF, false))
+local verticalList = workspace:addChild(GUI.list(3, 2, 25, 30, 3, 0, 0xE1E1E1, 0x4B4B4B, 0xD2D2D2, 0x4B4B4B, 0x3366CC, 0xFFFFFF, false))
 verticalList:addItem("Hello world")
 verticalList:addItem("This is test").onTouch = function()
 	GUI.alert("Selected item: " .. verticalList.selectedItem)
@@ -920,7 +869,7 @@ verticalList:addItem("Beautiful")
 verticalList:addItem("Like a shit")
 
 -- Create horizontally oriented list
-local horizontalList = application:addChild(GUI.list(34, 2, 100, 3, 2, 0, 0xE1E1E1, 0x4B4B4B, 0xE1E1E1, 0x4B4B4B, 0x696969, 0xFFFFFF, true))
+local horizontalList = workspace:addChild(GUI.list(34, 2, 100, 3, 2, 0, 0xE1E1E1, 0x4B4B4B, 0xE1E1E1, 0x4B4B4B, 0x696969, 0xFFFFFF, true))
 horizontalList:setDirection(GUI.DIRECTION_HORIZONTAL)
 horizontalList:setAlignment(GUI.ALIGNMENT_HORIZONTAL_CENTER, GUI.ALIGNMENT_VERTICAL_TOP)
 horizontalList:addItem("Applications")
@@ -930,8 +879,8 @@ horizontalList:addItem("Wallpapers")
 
 --------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -966,11 +915,11 @@ local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
 
-local application = GUI.application()
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x2D2D2D))
+local workspace = GUI.workspace()
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x2D2D2D))
 
--- Add menu object to application
-local menu = application:addChild(GUI.menu(1, 1, application.width, 0xEEEEEE, 0x666666, 0x3366CC, 0xFFFFFF))
+-- Add menu object to workspace
+local menu = workspace:addChild(GUI.menu(1, 1, workspace.width, 0xEEEEEE, 0x666666, 0x3366CC, 0xFFFFFF))
 -- Add first item with black color. Attack a callback-function to it
 menu:addItem("MineCode IDE", 0x0).onTouch = function()
 	GUI.alert("Hello world!")
@@ -991,8 +940,8 @@ menu:addItem("About")
 
 --------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -1032,10 +981,10 @@ local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
 
-local application = GUI.application()
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x2D2D2D))
+local workspace = GUI.workspace()
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x2D2D2D))
 
-local comboBox = application:addChild(GUI.comboBox(3, 2, 30, 3, 0xEEEEEE, 0x2D2D2D, 0xCCCCCC, 0x888888))
+local comboBox = workspace:addChild(GUI.comboBox(3, 2, 30, 3, 0xEEEEEE, 0x2D2D2D, 0xCCCCCC, 0x888888))
 comboBox:addItem(".PNG")
 comboBox:addItem(".JPG").onTouch = function()
 	-- Do something when .JPG was selected
@@ -1045,8 +994,8 @@ comboBox:addItem(".PIC")
 
 --------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -1079,20 +1028,20 @@ local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
 
-local application = GUI.application()
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x2D2D2D))
+local workspace = GUI.workspace()
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x2D2D2D))
 
 -- Add a panel that symbolizes the system window, the size of which we will change
-local panel = application:addChild(GUI.panel(3, 2, 30, 10, 0xE1E1E1))
+local panel = workspace:addChild(GUI.panel(3, 2, 30, 10, 0xE1E1E1))
 -- Add a resizer, by default located in the right part of the window. Make the width of the resizer at least 3 to handle the drag/drop events in both directions
-local resizer = application:addChild(GUI.resizer(panel.localX + panel.width - 2, panel.localY + math.floor(panel.height / 2 - 2), 3, 4, 0xAAAAAA, 0x0))
+local resizer = workspace:addChild(GUI.resizer(panel.localX + panel.width - 2, panel.localY + math.floor(panel.height / 2 - 2), 3, 4, 0xAAAAAA, 0x0))
 
 -- This function will be called during the "drag" event, when the user moves over the resizer
 resizer.onResize = function(dragWidth, dragHeight)
 	panel.width = panel.width + dragWidth
 	resizer.localX = resizer.localX + dragWidth
 
-	application:draw()
+	workspace:draw()
 end
 
 -- This function will be called on "drop" event
@@ -1102,8 +1051,8 @@ end
 
 --------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -1140,15 +1089,15 @@ local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
 
-local application = GUI.application()
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x2D2D2D))
+local workspace = GUI.workspace()
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x2D2D2D))
 
-application:addChild(GUI.progressBar(2, 2, 80, 0x3366CC, 0xEEEEEE, 0xEEEEEE, 80, true, true, "Value prefix: ", " value postfix"))
+workspace:addChild(GUI.progressBar(2, 2, 80, 0x3366CC, 0xEEEEEE, 0xEEEEEE, 80, true, true, "Value prefix: ", " value postfix"))
 
 --------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -1196,22 +1145,22 @@ local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
 
-local application = GUI.application()
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x262626))
+local workspace = GUI.workspace()
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x262626))
 
-local tree1 = application:addChild(GUI.filesystemTree(3, 2, 30, 41, 0xCCCCCC, 0x3C3C3C, 0x3C3C3C, 0x999999, 0x3C3C3C, 0xE1E1E1, 0xBBBBBB, 0xAAAAAA, 0xBBBBBB, 0x444444, GUI.IO_MODE_BOTH, GUI.IO_MODE_FILE))
+local tree1 = workspace:addChild(GUI.filesystemTree(3, 2, 30, 41, 0xCCCCCC, 0x3C3C3C, 0x3C3C3C, 0x999999, 0x3C3C3C, 0xE1E1E1, 0xBBBBBB, 0xAAAAAA, 0xBBBBBB, 0x444444, GUI.IO_MODE_BOTH, GUI.IO_MODE_FILE))
 tree1:updateFileList()
 tree1.onItemSelected = function(path)
 	GUI.alert("Something was selected, the path is: \"" .. path .. "\"")
 end
 
-local tree2 = application:addChild(GUI.filesystemTree(34, 2, 30, 41, 0xCCCCCC, 0x3C3C3C, 0x3C3C3C, 0x999999, 0x3C3C3C, 0xE1E1E1, 0xBBBBBB, 0xAAAAAA, 0xBBBBBB, 0x444444, GUI.IO_MODE_FILE, GUI.IO_MODE_FILE))
+local tree2 = workspace:addChild(GUI.filesystemTree(34, 2, 30, 41, 0xCCCCCC, 0x3C3C3C, 0x3C3C3C, 0x999999, 0x3C3C3C, 0xE1E1E1, 0xBBBBBB, 0xAAAAAA, 0xBBBBBB, 0x444444, GUI.IO_MODE_FILE, GUI.IO_MODE_FILE))
 tree2:updateFileList()
 tree2.onItemSelected = function(path)
 	GUI.alert("File was selected, the path is: \"" .. path .. "\"")
 end
 
-local tree3 = application:addChild(GUI.filesystemTree(66, 2, 30, 41, 0xCCCCCC, 0x3C3C3C, 0x3C3C3C, 0x999999, 0x3C3C3C, 0xE1E1E1, 0xBBBBBB, 0xAAAAAA, 0xBBBBBB, 0x444444, GUI.IO_MODE_DIRECTORY, GUI.IO_MODE_DIRECTORY))
+local tree3 = workspace:addChild(GUI.filesystemTree(66, 2, 30, 41, 0xCCCCCC, 0x3C3C3C, 0x3C3C3C, 0x999999, 0x3C3C3C, 0xE1E1E1, 0xBBBBBB, 0xAAAAAA, 0xBBBBBB, 0x444444, GUI.IO_MODE_DIRECTORY, GUI.IO_MODE_DIRECTORY))
 tree3:updateFileList()
 tree3.onItemSelected = function(path)
 	GUI.alert("Directory was selected, the path is: \"" .. path .. "\"")
@@ -1219,8 +1168,8 @@ end
 
 --------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -1263,10 +1212,10 @@ local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
 
-local application = GUI.application()
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x262626))
+local workspace = GUI.workspace()
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x262626))
 
-local filesystemChooser = application:addChild(GUI.filesystemChooser(2, 2, 30, 3, 0xE1E1E1, 0x888888, 0x3C3C3C, 0x888888, nil, "Open", "Cancel", "Choose", "/"))
+local filesystemChooser = workspace:addChild(GUI.filesystemChooser(2, 2, 30, 3, 0xE1E1E1, 0x888888, 0x3C3C3C, 0x888888, nil, "Open", "Cancel", "Choose", "/"))
 filesystemChooser:setMode(GUI.IO_MODE_OPEN, GUI.IO_MODE_FILE)
 filesystemChooser.onSubmit = function(path)
 	GUI.alert("File \"" .. path .. "\" was selected")
@@ -1274,8 +1223,8 @@ end
 
 --------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -1320,11 +1269,11 @@ local unicode = require("unicode")
 
 --------------------------------------------------------------------------------
 
-local application = GUI.application()
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x0))
+local workspace = GUI.workspace()
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x0))
 
--- Add codeView object to application
-local codeView = application:addChild(GUI.codeView(2, 2, 72, 22, 1, 1, 1, {}, {}, GUI.LUA_SYNTAX_PATTERNS, GUI.LUA_SYNTAX_COLOR_SCHEME, true, {}))
+-- Add codeView object to workspace
+local codeView = workspace:addChild(GUI.codeView(2, 2, 72, 22, 1, 1, 1, {}, {}, GUI.LUA_SYNTAX_PATTERNS, GUI.LUA_SYNTAX_COLOR_SCHEME, true, {}))
 
 -- Open file and read it's lines
 local counter = 1
@@ -1342,8 +1291,8 @@ end
 
 --------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -1377,18 +1326,18 @@ local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
 
-local application = GUI.application()
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x2D2D2D))
+local workspace = GUI.workspace()
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x2D2D2D))
 
-local chart = application:addChild(GUI.chart(2, 2, 100, 30, 0xEEEEEE, 0xAAAAAA, 0x888888, 0xFFDB40, 0.25, 0.25, "s", "t", true, {}))
+local chart = workspace:addChild(GUI.chart(2, 2, 100, 30, 0xEEEEEE, 0xAAAAAA, 0x888888, 0xFFDB40, 0.25, 0.25, "s", "t", true, {}))
 for i = 1, 100 do
 	table.insert(chart.values, {i, math.random(0, 80)})
 end
 
 --------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -1420,13 +1369,13 @@ local GUI = dofile("/lib/GUI.lua")
 
 --------------------------------------------------------------------------------
 
-local application = GUI.application()
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x262626))
+local workspace = GUI.workspace()
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x262626))
 
 -- Add a text label for size comparison
-application:addChild(GUI.label(3, 2, 30, 1, 0xFFFFFF, "Text for size comparison"))
+workspace:addChild(GUI.label(3, 2, 30, 1, 0xFFFFFF, "Text for size comparison"))
 -- Add BrailleCanvas with 30x15 screen pixels
-local brailleCanvas = application:addChild(GUI.brailleCanvas(3, 4, 30, 15))
+local brailleCanvas = workspace:addChild(GUI.brailleCanvas(3, 4, 30, 15))
 
 -- Let's draw! First we will create "border" around object with two vertical lines
 local canvasWidthInBraillePixels = brailleCanvas.width * 2
@@ -1454,8 +1403,8 @@ brailleCanvas:fill(25, 25, 10, 10, false)
 
 --------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -1495,25 +1444,25 @@ local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
 
-local application = GUI.application()
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x2D2D2D))
+local workspace = GUI.workspace()
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x2D2D2D))
 
--- Add vertical scrollBar to application
-local verticalScrollBar = application:addChild(GUI.scrollBar(2, 3, 1, 15, 0x444444, 0x888888, 1, 100, 1, 10, 1, true))
+-- Add vertical scrollBar to workspace
+local verticalScrollBar = workspace:addChild(GUI.scrollBar(2, 3, 1, 15, 0x444444, 0x888888, 1, 100, 1, 10, 1, true))
 verticalScrollBar.onTouch = function()
 	GUI.alert("Vertical scrollbar was touched")
 end
 
 -- Add horizontal too
-local horizontalScrollBar = application:addChild(GUI.scrollBar(3, 2, 60, 1, 0x444444, 0x888888, 1, 100, 1, 10, 1, true))
+local horizontalScrollBar = workspace:addChild(GUI.scrollBar(3, 2, 60, 1, 0x444444, 0x888888, 1, 100, 1, 10, 1, true))
 horizontalScrollBar.onTouch = function()
 	-- Do something on scrollBar touch
 end
 
 --------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -1560,10 +1509,10 @@ local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
 
-local application = GUI.application()
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x2D2D2D))
+local workspace = GUI.workspace()
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x2D2D2D))
 
-local textBox = application:addChild(GUI.textBox(2, 2, 32, 16, 0xEEEEEE, 0x2D2D2D, {}, 1, 1, 0))
+local textBox = workspace:addChild(GUI.textBox(2, 2, 32, 16, 0xEEEEEE, 0x2D2D2D, {}, 1, 1, 0))
 table.insert(textBox.lines, {text = "Sample colored line ", color = 0x880000})
 for i = 1, 100 do
 	table.insert(textBox.lines, "Sample line " .. i)
@@ -1571,8 +1520,8 @@ end
 
 --------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -1634,11 +1583,11 @@ local GUI = require("GUI")
 
 ------------------------------------------------------------------------------------------
 
-local application = GUI.application()
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x2D2D2D))
+local workspace = GUI.workspace()
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x2D2D2D))
 
--- Add an layout with 5x1 grid size to application
-local layout = application:addChild(GUI.layout(1, 1, application.width, application.height, 5, 1))
+-- Add an layout with 5x1 grid size to workspace
+local layout = workspace:addChild(GUI.layout(1, 1, workspace.width, workspace.height, 5, 1))
 
 -- Add 9 buttons to layout and assign specified grid position to them
 -- As you can see, button object is being created first - after that it's being added as child object to layout
@@ -1670,13 +1619,13 @@ layout.children[1].onTouch = function()
 	-- Enable automatic children width calculation for last column with offset of 4 pixels (2 on each side)
 	layout:setFitting(3, 1, true, false, 4, 0)
 	-- Draw changes on screen
-	application:draw()
+	workspace:draw()
 end
 
 ------------------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -1764,17 +1713,17 @@ local GUI = require("GUI")
 
 ------------------------------------------------------------------------------------------
 
-local application = GUI.application()
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x1E1E1E))
+local workspace = GUI.workspace()
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x1E1E1E))
 
--- First, add an empty window to application
-local window1 = application:addChild(GUI.window(90, 6, 60, 20))
+-- First, add an empty window to workspace
+local window1 = workspace:addChild(GUI.window(90, 6, 60, 20))
 -- Add a background panel and text widget to it
 window1:addChild(GUI.panel(1, 1, window1.width, window1.height, 0xF0F0F0))
 window1:addChild(GUI.text(3, 2, 0x2D2D2D, "Regular window example"))
 
 -- Next add tabbed window
-local window2 = application:addChild(GUI.tabbedWindow(4, 3, 60, 20))
+local window2 = workspace:addChild(GUI.tabbedWindow(4, 3, 60, 20))
 -- Use pointer to GUI.tabBar object to add some tabs
 window2.tabBar:addItem("Apps")
 window2.tabBar:addItem("Libs")
@@ -1783,23 +1732,23 @@ window2.tabBar:addItem("Updates")
 -- Add and .onTouch() method to close button to make window be able to close
 window2.actionButtons.close.onTouch = function()
 	window2:close()
-	application:draw()
+	workspace:draw()
 end
 -- Do the same with maximize button
 window2.actionButtons.maximize.onTouch = function()
 	window2:maximize()
-	application:draw()
+	workspace:draw()
 end
 -- Add callback method which is called on window resize. Use passed parameters to set sizes of window child objects
 window2.onResize = function(newWidth, newHeight)
 	window2.tabBar.width = newWidth
 	window2.backgroundPanel.width = newWidth
 	window2.backgroundPanel.height = newHeight - window2.tabBar.height
-	application:draw()
+	workspace:draw()
 end
 
 -- Finally add titled window
-local window3 = application:addChild(GUI.titledWindow(50, 22, 60, 20, "Titled window example", true))
+local window3 = workspace:addChild(GUI.titledWindow(50, 22, 60, 20, "Titled window example", true))
 -- Attach an single cell layout to it
 local layout = window3:addChild(GUI.layout(1, 2, window3.width, window3.height - 1, 1, 1))
 -- Add some stuff to layout
@@ -1808,8 +1757,8 @@ layout:addChild(GUI.button(1, 1, 36, 3, 0xB4B4B4, 0xFFFFFF, 0x969696, 0xB4B4B4, 
 
 ------------------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -1839,11 +1788,11 @@ local GUI = require("GUI")
 
 ------------------------------------------------------------------------------------------
 
-local application = GUI.application()
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x1E1E1E))
+local workspace = GUI.workspace()
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x1E1E1E))
 
--- Add a palette window to application
-local palette = application:addChild(GUI.palette(3, 2, 0x9900FF))
+-- Add a palette window to workspace
+local palette = workspace:addChild(GUI.palette(3, 2, 0x9900FF))
 -- Specify an .onTouch() callback-function to submit button
 palette.submitButton.onTouch = function()
 	GUI.alert("You've been selected a color: " .. string.format("0x%X", palette.color.integer))
@@ -1851,8 +1800,8 @@ end
 
 ------------------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -1922,13 +1871,13 @@ local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
 
-local application = GUI.application()
+local workspace = GUI.workspace()
 
 -- Add an background panel and attack event handler to it
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x2D2D2D)).eventHandler = function(application, object, e1, e2, e3, e4)
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x2D2D2D)).eventHandler = function(workspace, object, e1, e2, e3, e4)
 	if e1 == "touch" then
-		-- Add context menu object to application and some items to it
-		local contextMenu = GUI.addContextMenu(application, e3, e4)
+		-- Add context menu object to workspace and some items to it
+		local contextMenu = GUI.addContextMenu(workspace, e3, e4)
 		contextMenu:addItem("New")
 		contextMenu:addItem("Open").onTouch = function()
 			-- Do something to open file or whatever
@@ -1952,14 +1901,14 @@ application:addChild(GUI.panel(1, 1, application.width, application.height, 0x2D
 			contextMenu:addItem("Do something " .. i)
 		end
 
-		application:draw()
+		workspace:draw()
 	end
 end
 
 --------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -1989,10 +1938,10 @@ local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
 
-local application = GUI.application()
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x2D2D2D))
+local workspace = GUI.workspace()
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x2D2D2D))
 
-local filesystemDialog = GUI.addFilesystemDialog(application, false, 50, math.floor(application.height * 0.8), "Open", "Cancel", "File name", "/")
+local filesystemDialog = GUI.addFilesystemDialog(workspace, false, 50, math.floor(workspace.height * 0.8), "Open", "Cancel", "File name", "/")
 filesystemDialog:setMode(GUI.IO_MODE_OPEN, GUI.IO_MODE_FILE)
 filesystemDialog:addExtensionFilter(".pic")
 filesystemDialog.onSubmit = function(path)
@@ -2003,8 +1952,8 @@ filesystemDialog:show()
 
 --------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -2036,21 +1985,21 @@ local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
 
-local application = GUI.application()
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x2D2D2D))
+local workspace = GUI.workspace()
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x2D2D2D))
 
--- Add a button to application and .onTouch() method
-application:addChild(GUI.button(3, 2, 36, 3, 0xE1E1E1, 0x4B4B4B, 0xA5A5A5, 0x0, "Add container")).onTouch = function()
-	-- Add a background container to application with background panel and layout
-	local container = GUI.addBackgroundContainer(application, true, true, "Hello world")
+-- Add a button to workspace and .onTouch() method
+workspace:addChild(GUI.button(3, 2, 36, 3, 0xE1E1E1, 0x4B4B4B, 0xA5A5A5, 0x0, "Add container")).onTouch = function()
+	-- Add a background container to workspace with background panel and layout
+	local container = GUI.addBackgroundContainer(workspace, true, true, "Hello world")
 	-- Add a switch and label to it's layout
 	container.layout:addChild(GUI.switchAndLabel(1, 1, 36, 8, 0x66DB80, 0x2D2D2D, 0xE1E1E1, 0x878787, "I like to suck big dicks:", true))
 end
 
 --------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result:
@@ -2160,7 +2109,7 @@ end
 
 -- Create a switch event handler that is called after clicking on it.
 -- Again, use local functions for stuff like this
-local function switchEventHandler(application, switch, event)
+local function switchEventHandler(workspace, switch, event)
 	if event == "touch" then
 		-- Change switch state to opposite
 		switch.state = not switch.state
@@ -2169,7 +2118,7 @@ local function switchEventHandler(application, switch, event)
 			-- As an animation frame handler you need a function that will set "pipe" position dependent of current animation position
 			-- Remember that animation.position is always in [0.0; 1.0] range
 			-- If switch state has a false value, you need to invert animation position to play it reversed visually
-			function(application, animation)
+			function(workspace, animation)
 				if switch.state then
 					switch.pipePosition = math.round(1 + animation.position * (switch.bodyWidth - 2))
 				else	
@@ -2177,7 +2126,7 @@ local function switchEventHandler(application, switch, event)
 				end
 			end,
 			-- Specify a function that is called after animation finishing
-			function(application, animation)
+			function(workspace, animation)
 				-- Remove animation object from switch
 				animation:remove()
 				-- You can also create callback-functions support like this
@@ -2219,9 +2168,9 @@ end
 
 --------------------------------------------------------------------------------
 
--- Now let's create application and fill it with our cool widget
-local application = GUI.application()
-application:addChild(GUI.panel(1, 1, application.width, application.height, 0x2D2D2D))
+-- Now let's create workspace and fill it with our cool widget
+local workspace = GUI.workspace()
+workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x2D2D2D))
 
 -- First, specify required switch count
 -- Next, create some variables dependent of it: HUE from HSB color space, coordinates and animation duration
@@ -2235,10 +2184,10 @@ local animationDurationMax = 1.5
 local animationDuration = animationDurationMin
 local animationDurationStep = (animationDurationMax - animationDurationMin) / count
 
--- Add specified count of swithes to application
+-- Add specified count of swithes to workspace
 for i = 1, count do
 	local switchColor = color.HSBToInteger(hue, 1, 1)
-	local switch = application:addChild(
+	local switch = workspace:addChild(
 		newSwitch(x, y, 19, 7,
 			switchColor,
 			0x1D1D1D,
@@ -2255,15 +2204,15 @@ for i = 1, count do
 	hue = hue + hueStep
 	animationDuration = animationDuration + animationDurationStep
 
-	if y >= application.height then
+	if y >= workspace.height then
 		x, y = x + switch.width + 3, 2
 	end
 end
 
 --------------------------------------------------------------------------------
 
-application:draw(true)
-application:start()
+workspace:draw(true)
+workspace:start()
 ```
 
 Result: 
