@@ -5,10 +5,13 @@ This library is made for color manipulations. It allows you to extrude and pack 
 | [Color channels](#color-channels) |
 | [  color.RGBToInteger](#colorrgbtointeger8-bit-int-red-8-bit-int-green-8-bit-int-blue-24-bit-int-result) |
 | [  color.integerToRGB](#colorintegertorgb24-bit-int-color-8-bit-int-red-8-bit-int-green-8-bit-int-blue) |
+| [Color mixing](#color-mixing) |
 | [  color.blend](#colorblend24-bit-int-firstcolor-24-bit-int-secondcolor-float-00-10-secondcolortransparency-24-bit-int-result) |
 | [  color.transition](#colortransition24-bit-int-firstcolor-24-bit-int-secondcolor-float-00-10-position-24-bit-int-transitioncolor) |
+| [Color models conversion](#color-models-conversion) |
 | [  color.RGBToHSB](#colorrgbtohsb8-bit-int-red-8-bit-int-green-8-bit-int-blue-int-0-360-hue-float-00-10-saturation-float-00-10-brightness) |
 | [  color.HSBToRGB](#colorhsbtorgbint-0-360-hue-float-00-10-saturation-float-00-10-brightness-8-bit-int-red-8-bit-int-green-8-bit-int-blue) |
+| [Color compression](#color-compression) |
 | [  color.to8Bit](#colorto8bit24-bit-int-value-8-bit-int-value) |
 | [  color.to24Bit](#colorto24bit8-bit-int-value-24-bit-int-value) |
 
@@ -38,8 +41,7 @@ color.integerToRGB(0xFF00FF)
 > 255, 0, 255
 ```
 
-Color mixing
-======
+# Color mixing
 
 ### color.**blend**(*24-bit int* firstColor, *24-bit int* secondColor, *float [0.0; 1.0]* secondColorTransparency): *24-bit int* result
 
@@ -65,8 +67,7 @@ color.transition(0x000000, 0xFFFFFF, 0.5)
 > 0x7F7F7F
 ```
 
-Color models conversion
-======
+# Color models conversion
 
 ### color.**RGBToHSB**(*8-bit int* red, *8-bit int* green, *8-bit int* blue): *int [0; 360]* hue, *float [0.0; 1.0]* saturation, *float [0.0; 1.0]* brightness
 
@@ -97,8 +98,7 @@ color.HSBToRGB(360, 1.0, 1.0)
 
 For convenience, there is also a method color.**HSBToInteger**(int [0; 360]* hue, *float [0.0; 1.0]* saturation, *float [0.0; 1.0]* brightness): *24-bit int* value
 
-Color compression
-======
+# Color compression
 
 ### color.**to8Bit**(*24-bit int* value): *8-bit int* value
 
