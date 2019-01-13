@@ -18,28 +18,28 @@ MineOS has been developed for several years by a small, but cohesive group of pe
 
 **Developers:**
 
-Igor Timofeev, vk.com/id7799889
-Gleb Trifonov, vk.com/id88323331
-Alexey Smirnov, vk.com/id23897419
-Yakov Verevkin, vk.com/id60991376
-Timofey Shestakov, vk.com/id113499693
+Igor Timofeev, [vk.com/id7799889](https://vk.com/id7799889)
+Gleb Trifonov, [vk.com/id88323331](https://vk.com/id88323331)
+Alexey Smirnov, [vk.com/id23897419](https://vk.com/id23897419)
+Yakov Verevkin, [vk.com/id60991376](https://vk.com/id60991376)
+Timofey Shestakov, [vk.com/id113499693](https://vk.com/id113499693)
 
 **UX-advisers:**
 
-Nikita Yarichev, vk.com/id65873873
-Andrey Kakoito, vk.com/id201043162
-Dmitrii Tiunov, vk.com/id151541414
-Maksim Pakin, vk.com/id100687922
-Vyacheslav Sazonov, vk.com/id21321257
-Michail Prosin, vk.com/id75667079
-Egor Paliev, vk.com/id83795932
-Maksim Omelaenko, vk.com/id54662296
-Konstantin Mayakovskiy, vk.com/id10069748
-Ruslan Isaev, vk.com/id181265169
-Eugene8388608, vk.com/id287247631
+Nikita Yarichev, [vk.com/id65873873](https://vk.com/id65873873)
+Andrey Kakoito, [vk.com/id201043162](https://vk.com/id201043162)
+Dmitrii Tiunov, [vk.com/id151541414](https://vk.com/id151541414)
+Maksim Pakin, [vk.com/id100687922](https://vk.com/id100687922)
+Vyacheslav Sazonov, [vk.com/id21321257](https://vk.com/id21321257)
+Michail Prosin, [vk.com/id75667079](https://vk.com/id75667079)
+Egor Paliev, [vk.com/id83795932](https://vk.com/id83795932)
+Maksim Omelaenko, [vk.com/id54662296](https://vk.com/id54662296)
+Konstantin Mayakovskiy, [vk.com/id10069748](https://vk.com/id10069748)
+Ruslan Isaev, [vk.com/id181265169](https://vk.com/id181265169)
+Eugene8388608, [vk.com/id287247631](https://vk.com/id287247631)
 
 **Translators:**
 
-06Games, github.com/06Games
-Xenia Mazneva, vk.com/id5564402
-Yana Dmitrieva, vk.com/id155326634
+06Games, [github.com/06Games](https://github.com/06Games)
+Xenia Mazneva, [vk.com/id5564402](https://vk.com/id5564402)
+Yana Dmitrieva, [vk.com/id155326634](https://vk.com/id155326634)
