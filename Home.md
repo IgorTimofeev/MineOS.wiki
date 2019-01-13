@@ -28,12 +28,16 @@ MineOS has been developed for several years by a small, but cohesive group of pe
 
 - Nikita Yarichev, [vk.com/id65873873](https://vk.com/id65873873)
 - Andrey Kakoito, [vk.com/id201043162](https://vk.com/id201043162)
-- Dmitrii Tiunov, [vk.com/id151541414](https://vk.com/id151541414)
-- Maksim Pakin, [vk.com/id100687922](https://vk.com/id100687922)
 - Vyacheslav Sazonov, [vk.com/id21321257](https://vk.com/id21321257)
 - Michail Prosin, [vk.com/id75667079](https://vk.com/id75667079)
 - Egor Paliev, [vk.com/id83795932](https://vk.com/id83795932)
+- Victoria Bogushevich, [vk.com/id171497518](https://vk.com/id171497518)
+- Polya Rizhaya, [vk.com/id226251826](https://vk.com/id226251826)
+- Dmitrii Tiunov, [vk.com/id151541414](https://vk.com/id151541414)
+- Maksim Pakin, [vk.com/id100687922](https://vk.com/id100687922)
+- Yana Vitvitskaya, [vk.com/id183425349](https://vk.com/id183425349)
 - Maksim Omelaenko, [vk.com/id54662296](https://vk.com/id54662296)
+- Anastasia Pasternak, [vk.com/id218484766](https://vk.com/id218484766)
 - Konstantin Mayakovskiy, [vk.com/id10069748](https://vk.com/id10069748)
 - Ruslan Isaev, [vk.com/id181265169](https://vk.com/id181265169)
 - Eugene8388608, [vk.com/id287247631](https://vk.com/id287247631)
@@ -41,5 +45,5 @@ MineOS has been developed for several years by a small, but cohesive group of pe
 **Translators:**
 
 - 06Games, [github.com/06Games](https://github.com/06Games)
-- Xenia Mazneva, [vk.com/id5564402](https://vk.com/id5564402
-- Yana Dmitrieva, [vk.com/id155326634](https://vk.com/id155326634
+- Xenia Mazneva, [vk.com/id5564402](https://vk.com/id5564402)
+- Yana Dmitrieva, [vk.com/id155326634](https://vk.com/id155326634)
