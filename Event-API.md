@@ -1,8 +1,10 @@
+
 This library provides an event system for registering specific event handlers. For example, it's used to automatically mount added filesystem components or to run some tasks regularly with specified interval. There's also important `interrupting`  feature for instant killing not responding scripts.
 
 | Contents |
 | - |
 | [event.pull](#eventpull-) |
+| [event.sleep](#eventsleepfloat-delay) |
 | [event.addHandler](#eventaddhandlerfunction-func-int-interval-int-times-table-handler) |
 | [event.removeHandler](#eventremovehandlertable-handler-boolean-success) |
 
@@ -17,6 +19,14 @@ while true do
     -- Do something when touch event was received
   end
 end
+```
+
+### event.**sleep**(*float* delay)
+
+Sleeps `delay` seconds via busy-wait concept. This method allows event handlers to be processed if any event occurs during sleeping.
+
+```lua
+event.sleep(0.5)
 ```
 
 ### event.**addHandler**(*function* func[, *int* interval, *int* times]): *table* handler
