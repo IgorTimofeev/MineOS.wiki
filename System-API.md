@@ -1,5 +1,7 @@
+
 This library is the core of the operating system and allows you to manage it at a basic level. Below are only the most necessary methods due to my laziness to create documentation, however, those that are available will be quite enough for most developers.
 
+## Auxiliary methods
 
 ### system.**getTime**(): *float* timestamp
 
@@ -13,6 +15,45 @@ os.date("%d %b %Y %H:%M:%S" system.getTime())
 > 13 Jan 2019 05:10:32
 ```
 
+### system.**getCurrentScript**(): *string* path
+
+Returns path to currently running script. For example, if you create file named `/MineOS/Scripts/Test.lua` and call this function from it, the following string will be returned:
+
+```lua
+> /MineOS/Scripts/Test.lua
+```
+
+
+
+
+### system.**parseArguments**(...): *table* arguments, *table* options
+
+Method for programs to parse their arguments. Returns two tables, the first one containing all incoming `arguments`, the second containing `options`. Options must be indicated by a leading `-`, and all options must only be a single character, since multiple characters following a single `-` will be interpreted as multiple options. Options specified with 2 dashes are not split and can have multiple letters. Also, 2-dash options can be given values by using an equal sign. The following example will show how this function works:
+
+```lua
+system.parseArguments("meow", "-purr", "--purr", "--meow=purr", "-meow=purr")
+```
+
+```lua
+> {
+    "meow"
+  },
+  {
+    "p"
+    "u"
+    "r"
+    "purrr"
+    meow = "purr",
+    "m"
+    "e"
+    "o"
+    "w"
+    "="
+  }
+```
+
+## User methods
+
 ### system.**getUser**(): *string* username
 
 Returns currently logged in user name.
@@ -25,13 +66,24 @@ system.getUser()
 > Herobrine1488
 ```
 
-### system.**getCurrentScript**(): *string* path
+### system.**saveUserSettings**()
 
-Returns path to currently running script. For example, if you create file named `/MineOS/Scripts/Test.lua` and call this function from it, the following string will be returned:
+Writes currently logged in user settings table to a `%user_path%/Settings.cfg` file.
+
+### system.**getUserSettings**(): *table* settings
+
+Returns currently logged in user settings table. You can change it's keys and values whatever you want and call **system.saveUserSettings**() method.
 
 ```lua
-> /MineOS/Scripts/Test.lua
+local settings = system.getUserSettings()
+
+settings.interfaceWallpaperPath = "/Dick.pic"
+settings.localizationLanguage = "Russian"
+
+system.saveUserSettings()
 ```
+
+## Localization methods
 
 ### system.**getLocalization**(*string* path): *table* localization
 
@@ -60,31 +112,10 @@ Sample.app/
 		Russian.lang
 ```
 
-### system.**parseArguments**(...): *table* arguments, *table* options
+### system.**getSystemLocalization**(): *table* localization
 
-Auxiliary method for programs to parse their arguments. Returns two tables, the first one containing all incoming parameters, the second containing “options”. Options must be indicated by a leading `-`, and all options must only be a single character, since multiple characters following a single `-` will be interpreted as multiple options. Options specified with 2 dashes are not split and can have multiple letters. Also, 2-dash options can be given values by using an equal sign. The following examples will show how this function works:
+Returns currently logged in user system localization table.
 
-```lua
-system.parseArguments("meow", "-purr", "--purr", "--meow=purr", "-meow=purr")
-```
-
-```lua
-> {
-    "meow"
-  },
-  {
-    "p"
-    "u"
-    "r"
-    "purrr"
-    meow = "purr",
-    "m"
-    "e"
-    "o"
-    "w"
-    "="
-  }
-```
 
 ## How to develop MineOS applications?
 
