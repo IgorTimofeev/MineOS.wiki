@@ -1,7 +1,7 @@
 
 This library is the core of the operating system and allows you to manage it at a basic level. Below are only the most necessary methods due to my laziness to create documentation, however, those that are available will be quite enough for most developers.
 
-## Auxiliary methods
+# Auxiliary methods
 
 ### system.**getTime**(): *float* timestamp
 
