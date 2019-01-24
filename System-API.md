@@ -1,7 +1,7 @@
 
 This library is the core of the operating system and allows you to manage it at a basic level. Below are only the most necessary methods due to my laziness to create documentation, however, those that are available will be quite enough for most developers.
 
-## Auxiliary methods
+# Auxiliary methods
 
 ### system.**getTime**(): *float* timestamp
 
@@ -53,7 +53,7 @@ system.parseArguments("meow", "-purr", "--purr", "--meow=purr", "-meow=purr")
   }
 ```
 
-## Shortcuts
+# Shortcuts
 
 ### system.**createShortcut**(*string* wherePath, *string* forWhatPath)
 
@@ -80,8 +80,7 @@ system.readShortcut("/MineOS/Users/MyName/Desktop/MyShortcut.lnk")
 > "/MineOS/Pictures/Dick.pic"
 ```
 
-
-## User methods
+# Users
 
 ### system.**getUser**(): *string* username
 
@@ -118,7 +117,7 @@ Moves user to authorization interface stage:
 
 ![](https://i.imgur.com/6oxhgJc.png)
 
-## Localization methods
+# Localizations
 
 ### system.**getLocalization**(*string* path): *table* localization
 
@@ -151,12 +150,11 @@ Sample.app/
 
 Returns currently logged in user system localization table.
 
-## Interface methods
+# Graphical interface
 
 ### system.**getWorkspace**(): *table* workspace
 
 Returns pointer to main **GUI.workspace** object that is currently being used by MineOS. This workspace contains every OS visual element: top menu object, windows container, dock widget, icon field, icons, etc.
-
 
 ### system.**addWindow**(*table* window[, *boolean* keepCoordinates]): *table* workspace, *table* window, *table* menu
 
@@ -211,8 +209,56 @@ Result:
 
 ![](https://i.imgur.com/5a3RVo7.png)
 
+# Launching functions and files
 
-## How to develop MineOS applications?
+### system.**call**(*function* f, *varargs* ...): *boolean* success, *string* errorPath, *int* errorLine, *string* traceback
+
+Safely calls given `function` and passes every given argument to it. Returns boolean `success` of calling, string `path` to file where error got caught, integer error `line` of this file and detailed string stack `traceback`.
+
+For example, here is `Test.lua` file:
+
+```lua
+local function f(senpaiName)
+	error("I'm no nasty error... Spank me, senpai " .. senpaiName)
+end
+
+system.call(f, "Computrix")
+```
+
+```lua
+> false, "/Test.lua", 2, stdin:1: I'm no nasty error... Spank me, senpai Computrix
+stack traceback:
+[C]: in function 'error'
+stdin:1: in function 'f'
+(...tail calls...)
+[C]: in ?
+```
+
+### system.**error**(*string* path, *int* errorLine, *string* traceback)
+
+Shows error window over MineOS workspace with source code of file by given `path`, with highlighted `errorLine` and detailed stack `traceback`:
+
+```lua
+system.error("/Test.lua", 2, [[stdin:1: I'm no nasty error... Spank me, senpai Computrix
+stack traceback:
+[C]: in function 'error'
+stdin:1: in function 'f'
+(...tail calls...)
+[C]: in ?]]
+)
+```
+
+![](https://i.imgur.com/q4ikDBc.png)
+
+### system.**execute**(*string* path, *varargs* ...)
+
+Safely launches a file from given `path` and passes given `arguments` to it. If some error occurs during execution, shows an error window in MineOS workspace. In fact, this method just applies **system.call**() and **system.error**() by automatic way:
+
+```lua
+system.execute("/Test.lua")
+```
+
+# How to develop MineOS applications?
 
 Every MineOS application is a directory with  **.app**  extension, which has the following contents:
 
