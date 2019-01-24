@@ -1,6 +1,34 @@
 
 This library is the core of the operating system and allows you to manage it at a basic level. Below are only the most necessary methods due to my laziness to create documentation, however, those that are available will be quite enough for most developers.
 
+| Contents |
+| - |
+| [Auxiliary methods](#auxiliary-methods) |
+| [  system.getTime](#systemgettime-float-timestamp) |
+| [  system.getCurrentScript](#systemgetcurrentscript-string-path) |
+| [  system.getTemporaryPath](#systemgettemporarypath-string-path) |
+| [  system.parseArguments](#systemparsearguments-table-arguments-table-options) |
+| [Shortcuts](#shortcuts) |
+| [  system.createShortcut](#systemcreateshortcutstring-wherepath-string-forwhatpath) |
+| [  system.readShortcut](#systemreadshortcutstring-shortcutpath-string-targetpath) |
+| [Users](#users) |
+| [  system.getUser](#systemgetuser-string-username) |
+| [  system.saveUserSettings](#systemsaveusersettings) |
+| [  system.getUserSettings](#systemgetusersettings-table-settings) |
+| [  system.authorize](#systemauthorize) |
+| [Localizations](#localizations) |
+| [  system.getLocalization](#systemgetlocalizationstring-path-table-localization) |
+| [  system.getCurrentScriptLocalization](#systemgetcurrentscriptlocalization-table-localization) |
+| [  system.getSystemLocalization](#systemgetsystemlocalization-table-localization) |
+| [Graphical interface](#graphical-interface) |
+| [  system.getWorkspace](#systemgetworkspace-table-workspace) |
+| [  system.addWindow](#systemaddwindowtable-window-boolean-keepcoordinates-table-workspace-table-window-table-menu) |
+| [Launching functions and files](#launching-functions-and-files) |
+| [  system.call](#systemcallfunction-f-varargs--boolean-success-string-errorpath-int-errorline-string-traceback) |
+| [  system.error](#systemerrorstring-path-int-errorline-string-traceback) |
+| [  system.execute](#systemexecutestring-path-varargs-) |
+| [How to develop MineOS applications?](#how-to-develop-mineos-applications) |
+
 # Auxiliary methods
 
 ### system.**getTime**(): *float* timestamp
