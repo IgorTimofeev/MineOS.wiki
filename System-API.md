@@ -8,7 +8,7 @@ This library is the core of the operating system and allows you to manage it at 
 Returns real world Unix timestamp of current system using timezone defined in user properties.
 
 ```lua
-os.date("%d %b %Y %H:%M:%S" system.getTime())
+os.date("%d %b %Y %H:%M:%S", system.getTime())
 ```
 
 ```lua
@@ -22,6 +22,10 @@ Returns path to currently running script. For example, if you create file named 
 ```lua
 > /MineOS/Scripts/Test.lua
 ```
+
+### system.**getTemporaryPath**(): *string* path
+
+Returns temporary directory with random name. It will be erased on next MineOS boot.
 
 ### system.**parseArguments**(...): *table* arguments, *table* options
 
@@ -49,11 +53,7 @@ system.parseArguments("meow", "-purr", "--purr", "--meow=purr", "-meow=purr")
   }
 ```
 
-## Files-oriented methods
-
-### system.**getTemporaryPath**(): *string* path
-
-Returns path to temporary directory. It's being erased on every MineOS boot.
+## Shortcuts
 
 ### system.**createShortcut**(*string* wherePath, *string* forWhatPath)
 
@@ -67,6 +67,19 @@ system.createShortcut(
 ```
 
 ![](https://i.imgur.com/ODp4lHP.png)
+
+### system.**readShortcut**(*string* shortcutPath): *string* targetPath
+
+Reads shortcut located by given ` shortcutPath` and returns a string `targetPath` it points to:
+
+```lua
+system.readShortcut("/MineOS/Users/MyName/Desktop/MyShortcut.lnk")
+```
+
+```lua
+> "/MineOS/Pictures/Dick.pic"
+```
+
 
 ## User methods
 
@@ -98,7 +111,6 @@ settings.localizationLanguage = "Russian"
 
 system.saveUserSettings()
 ```
-
 
 ### system.**authorize**()
 
@@ -138,6 +150,67 @@ Sample.app/
 ### system.**getSystemLocalization**(): *table* localization
 
 Returns currently logged in user system localization table.
+
+## Interface methods
+
+### system.**getWorkspace**(): *table* workspace
+
+Returns pointer to main **GUI.workspace** object that is currently being used by MineOS. This workspace contains every OS visual element: top menu object, windows container, dock widget, icon field, icons, etc.
+
+
+### system.**addWindow**(*table* window[, *boolean* keepCoordinates]): *table* workspace, *table* window, *table* menu
+
+Adds instance of **GUI.window** object to MineOS windows container, adds corresponding icon to dock and adds window menu data. If `keepCoordinates` argument is set, window coordinates will be kept, otherwise window will be centered. Returns pointer to main system **GUI.workspace** object, a pointer to given `window` object and a pointer to system **GUI.menu** object:
+
+```lua
+-- Import libraries
+local GUI = require("GUI")
+local system = require("System")
+
+---------------------------------------------------------------------------------
+
+-- Add a new window to MineOS workspace
+local workspace, window, menu = system.addWindow(GUI.filledWindow(1, 1, 60, 20, 0xE1E1E1))
+
+-- Add single cell layout to window
+local layout = window:addChild(GUI.layout(1, 1, window.width, window.height, 1, 1))
+
+-- Add nice gray text object to layout
+layout:addChild(GUI.text(1, 1, 0x4B4B4B, "Hello, " .. system.getUser()))
+
+-- Customize MineOS menu for this application by your will
+local contextMenu = menu:addContextMenuItem("File")
+contextMenu:addItem("New")
+contextMenu:addSeparator()
+contextMenu:addItem("Open")
+contextMenu:addItem("Save", true)
+contextMenu:addItem("Save as")
+contextMenu:addSeparator()
+contextMenu:addItem("Close").onTouch = function()
+	window:remove()
+end
+
+-- You can also add items without context menu
+menu:addItem("Example item").onTouch = function()
+	GUI.alert("It works!")
+end
+
+-- Create callback function with resizing rules when window changes its' size
+window.onResize = function(newWidth, newHeight)
+  window.backgroundPanel.width, window.backgroundPanel.height = newWidth, newHeight
+  layout.width, layout.height = newWidth, newHeight
+end
+
+---------------------------------------------------------------------------------
+
+-- Draw changes on screen after customizing your window
+workspace:draw()
+```
+
+Result:
+
+![](https://i.imgur.com/5a3RVo7.png)
+
 
 ## How to develop MineOS applications?
 
