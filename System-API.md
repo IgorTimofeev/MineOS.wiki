@@ -1,7 +1,7 @@
 
 This library is the core of the operating system and allows you to manage it at a basic level. Below are only the most necessary methods due to my laziness to create documentation, however, those that are available will be quite enough for most developers.
 
-# Auxiliary methods
+## Auxiliary methods
 
 ### system.**getTime**(): *float* timestamp
 
@@ -49,7 +49,7 @@ system.parseArguments("meow", "-purr", "--purr", "--meow=purr", "-meow=purr")
   }
 ```
 
-# User methods
+## User methods
 
 ### system.**getUser**(): *string* username
 
@@ -87,7 +87,7 @@ Moves user to authorization interface stage:
 
 ![](https://i.imgur.com/6oxhgJc.png)
 
-# Localization methods
+## Localization methods
 
 ### system.**getLocalization**(*string* path): *table* localization
 
@@ -120,7 +120,7 @@ Sample.app/
 
 Returns currently logged in user system localization table.
 
-# How to develop MineOS applications?
+## How to develop MineOS applications?
 
 Every MineOS application is a directory with  **.app**  extension, which has the following contents:
 
