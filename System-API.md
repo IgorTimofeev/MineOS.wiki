@@ -49,6 +49,25 @@ system.parseArguments("meow", "-purr", "--purr", "--meow=purr", "-meow=purr")
   }
 ```
 
+## Files-oriented methods
+
+### system.**getTemporaryPath**(): *string* path
+
+Returns path to temporary directory. It's being erased on every MineOS boot.
+
+### system.**createShortcut**(*string* wherePath, *string* forWhatPath)
+
+Creates an shortcut with `.lnk` extension by given `where` path. Shortcut points to a file or directory located on given `forWhat` path.
+
+```lua
+system.createShortcut(
+	"/MineOS/Users/MyName/Desktop/MyShortcut",
+	"/MineOS/Pictures/Dick.pic"
+)
+```
+
+![](https://i.imgur.com/ODp4lHP.png)
+
 ## User methods
 
 ### system.**getUser**(): *string* username
