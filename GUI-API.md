@@ -89,7 +89,7 @@ Here is example of implementation of simple rectangle object. Don't worry if you
 -- Import this library
 local GUI = require("GUI")
 -- We will also need downloaded double buffering library to render rectangles
-local buffer = require("Screen")
+local screen = require("Screen")
 
 --------------------------------------------------------------------------------
 
@@ -106,7 +106,7 @@ end
 --------------------------------------------------------------------------------
 
 -- Draw workspace content once on screen when program starts
-workspace:draw(true)
+workspace:draw()
 -- Start processing events for workspace
 workspace:start()
 ```
@@ -363,7 +363,7 @@ workspace:addChild(GUI.panel(10, 10, workspace.width - 20, workspace.height - 20
 
 --------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -397,7 +397,7 @@ workspace:addChild(GUI.text(3, 3, 0xFFFFFF, "How are you? Wanna cast some EEWRD 
 
 --------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -431,6 +431,7 @@ local GUI = require("GUI")
 local workspace = GUI.workspace()
 workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x2D2D2D))
 
+-- Add 10 labels with different alignment states
 workspace:addChild(GUI.label(1, 1, workspace.width, workspace.height, 0xFFFFFF, "Label with [left, top] alighment")):setAlignment(GUI.ALIGNMENT_HORIZONTAL_LEFT, GUI.ALIGNMENT_VERTICAL_TOP)
 workspace:addChild(GUI.label(1, 1, workspace.width, workspace.height, 0xFFFFFF, "Label with [center, top] alighment")):setAlignment(GUI.ALIGNMENT_HORIZONTAL_CENTER, GUI.ALIGNMENT_VERTICAL_TOP)
 workspace:addChild(GUI.label(1, 1, workspace.width, workspace.height, 0xFFFFFF, "Label with [right, top] alighment")):setAlignment(GUI.ALIGNMENT_HORIZONTAL_RIGHT, GUI.ALIGNMENT_VERTICAL_TOP)
@@ -443,7 +444,7 @@ workspace:addChild(GUI.label(1, 1, workspace.width, workspace.height, 0xFFFFFF, 
 
 --------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -482,7 +483,7 @@ workspace:addChild(GUI.image(2, 2, image.load("/Furnance.pic")))
 
 --------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -573,7 +574,7 @@ end
 
 --------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -617,7 +618,7 @@ end
 
 --------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -670,7 +671,7 @@ end
 
 --------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -723,7 +724,7 @@ end
 
 --------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -770,7 +771,7 @@ end
 
 --------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -815,7 +816,7 @@ workspace:addChild(GUI.switchAndLabel(2, 4, 25, 8, 0x66DB80, 0x1D1D1D, 0xEEEEEE,
 
 --------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -857,7 +858,7 @@ end
 
 --------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -927,7 +928,7 @@ horizontalList:addItem("Wallpapers")
 
 --------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -988,7 +989,7 @@ menu:addItem("About")
 
 --------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -1042,7 +1043,7 @@ comboBox:addItem(".PIC")
 
 --------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -1099,7 +1100,7 @@ end
 
 --------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -1144,7 +1145,7 @@ workspace:addChild(GUI.progressBar(2, 2, 80, 0x3366CC, 0xEEEEEE, 0xEEEEEE, 80, t
 
 --------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -1216,7 +1217,7 @@ end
 
 --------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -1271,7 +1272,7 @@ end
 
 --------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -1338,7 +1339,7 @@ end
 
 --------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -1383,7 +1384,7 @@ end
 
 --------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -1450,7 +1451,7 @@ brailleCanvas:fill(25, 25, 10, 10, false)
 
 --------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -1508,7 +1509,7 @@ end
 
 --------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -1567,7 +1568,7 @@ end
 
 --------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -1671,7 +1672,7 @@ end
 
 ------------------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -1804,7 +1805,7 @@ layout:addChild(GUI.button(1, 1, 36, 3, 0xB4B4B4, 0xFFFFFF, 0x969696, 0xB4B4B4, 
 
 ------------------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -1825,9 +1826,9 @@ This object has following properties:
 
 | Type | Property | Description |
 | ------ | ------ | ------ |
-| *table* | .**color** )| A table with currently selected color value with different color spaces. For example, if you need integer (hexadecimal) color value, use palette.**color**.**integer**. Otherwise there's also palette.**color**.**hsb**.**hue**, palette.**color**.**hsb**.**saturation**, palette.**color**.**hsb**.**brightness** and palette.**color**.**rgb**.**red**, palette.**color**.**rgb**.**green**, palette.**color**.**rgb**.**blue** values |
-| *table* | .**submitButton** )| A pointer to submit GUI.**button** object |
-| *table* | .**cancelButton** )| A pointer to cancel GUI.**button** object |
+| *table* | .**color**| A table with currently selected color value with different color spaces. For example, if you need integer (hexadecimal) color value, use **palette**.**color**.**integer**. Otherwise there's also **palette**.**color**.**hsb**.**hue**, **palette**.**color**.**hsb**.**saturation**, **palette**.**color**.**hsb**.**brightness** and **palette**.**color**.**rgb**.**red**, **palette**.**color**.**rgb**.**green**, **palette**.**color**.**rgb**.**blue** values |
+| *table* | .**submitButton**| A pointer to submit GUI.**button** object |
+| *table* | .**cancelButton**| A pointer to cancel GUI.**button** object |
 
 Example of implementation:
 ```lua
@@ -1847,7 +1848,7 @@ end
 
 ------------------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -1869,7 +1870,7 @@ This method displays a debug window with text information. The line that is too 
 Example of implementation:
 
 ```lua
-local buffer = require("Screen")
+local screen = require("Screen")
 local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
@@ -1954,7 +1955,7 @@ end
 
 --------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -1999,7 +2000,7 @@ filesystemDialog:show()
 
 --------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -2045,7 +2046,7 @@ end
 
 --------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
@@ -2071,7 +2072,7 @@ Example of implementation:
 
 ```lua
 local GUI = require("GUI")
-local buffer = require("Screen")
+local screen = require("Screen")
 
 --------------------------------------------------------------------------------
 
@@ -2131,7 +2132,7 @@ To demonstrate how to work with animations, here is the source code with detaile
 
 ```lua
 local color = require("Color")
-local buffer = require("Screen")
+local screen = require("Screen")
 local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
@@ -2258,7 +2259,7 @@ end
 
 --------------------------------------------------------------------------------
 
-workspace:draw(true)
+workspace:draw()
 workspace:start()
 ```
 
