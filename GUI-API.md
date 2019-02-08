@@ -81,7 +81,7 @@ Every created object and it's extended classes have several universal properties
 | *boolean* | .**hidden** | Whether the object is hidden. If the object is hidden, then its rendering and analysis of system events are ignored |
 | *boolean* | .**disabled** | Whether the object is disabled. If the object is disabled, then it can be rendered, but all system events are ignored |
 | *boolean* | .**passScreenEvents** | Optional variable that allows screen events to pass througs objects withount being processed |
-| *function* | :**draw**() | Main method that is called to render this object on the screen. It can be defined by the user in any convenient way |
+| *function* | :**draw**() | Main method that is called to render this object to the screen buffer. It can be defined by the user in any convenient way |
 
 Here is example of implementation of simple rectangle object. Don't worry if you don't understand what "workspace" or "container" means, it's just an template for copy-pasting, just read two sections below and everything will be OK:
 
@@ -89,7 +89,7 @@ Here is example of implementation of simple rectangle object. Don't worry if you
 -- Import this library
 local GUI = require("GUI")
 -- We will also need downloaded double buffering library to render rectangles
-local buffer = require("doubleBuffering")
+local buffer = require("Screen")
 
 --------------------------------------------------------------------------------
 
@@ -100,7 +100,7 @@ local workspace = GUI.workspace()
 local object = workspace:addChild(GUI.object(3, 2, 50, 10))
 -- Create own :draw() method and make it render green rectangle
 object.draw = function(object)
-	buffer.drawRectangle(object.x, object.y, object.width, object.height, 0x33FF80, 0x0, " ")
+	screen.drawRectangle(object.x, object.y, object.width, object.height, 0x33FF80, 0x0, " ")
 end
 
 --------------------------------------------------------------------------------
@@ -469,7 +469,7 @@ This object has following properties:
 Example of implementation:
 
 ```lua
-local image = require("image")
+local image = require("Image")
 local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
@@ -1313,7 +1313,6 @@ Example of implementation:
 
 ```lua
 local GUI = require("GUI")
-local unicode = require("unicode")
 
 --------------------------------------------------------------------------------
 
@@ -1626,7 +1625,7 @@ This object has following properties:
 Example of implementation:
 
 ```lua
-local image = require("image")
+local image = require("Image")
 local GUI = require("GUI")
 
 ------------------------------------------------------------------------------------------
@@ -1756,7 +1755,7 @@ This object has following properties:
 Example of windows implementation:
 
 ```lua
-local image = require("image")
+local image = require("Image")
 local GUI = require("GUI")
 
 ------------------------------------------------------------------------------------------
@@ -1870,12 +1869,12 @@ This method displays a debug window with text information. The line that is too 
 Example of implementation:
 
 ```lua
-local buffer = require("doubleBuffering")
+local buffer = require("Screen")
 local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
 
-buffer.clear(0x2D2D2D)
+screen.clear(0x2D2D2D)
 GUI.alert("Something went wrong here, my friend")
 ```
 
@@ -2072,11 +2071,11 @@ Example of implementation:
 
 ```lua
 local GUI = require("GUI")
-local buffer = require("doubleBuffering")
+local buffer = require("Screen")
 
 --------------------------------------------------------------------------------
 
-buffer.clear(0x1E1E1E)
+screen.clear(0x1E1E1E)
 
 -- Open file and read it's lines
 local y = 1
@@ -2084,15 +2083,15 @@ for line in io.lines("/lib/advancedLua.lua") do
 	-- Replace tab symbols to 2 whitespaces and Windows line endings to UNIX line endings
 	line = line:gsub("\t", "  "):gsub("\r\n", "")
 	-- Highlight result
-	GUI.highlightString(3, y, buffer.getWidth(), 1, 2, GUI.LUA_SYNTAX_PATTERNS, GUI.LUA_SYNTAX_COLOR_SCHEME, line)
+	GUI.highlightString(3, y, screen.getWidth(), 1, 2, GUI.LUA_SYNTAX_PATTERNS, GUI.LUA_SYNTAX_COLOR_SCHEME, line)
 	
 	y = y + 1
-	if y > buffer.getHeight() then
+	if y > screen.getHeight() then
 		break
 	end
 end
 
-buffer.drawChanges(true)
+screen.drawChanges(true)
 ```
 
 Result:
@@ -2131,8 +2130,8 @@ This method calculates the global (screen) coordinates inside the object, based 
 To demonstrate how to work with animations, here is the source code with detailed comments, allowing you to create the **switch** widget and add a motion animation to it. Of course, to understand all this shit, it is **highly** recommended to read information about GUI.**object** and methods of **Double buffering** library.
 
 ```lua
-local color = require("color")
-local buffer = require("doubleBuffering")
+local color = require("Color")
+local buffer = require("Screen")
 local GUI = require("GUI")
 
 --------------------------------------------------------------------------------
@@ -2142,17 +2141,17 @@ local GUI = require("GUI")
 local function switchDraw(switch)
 	local bodyX = switch.x + switch.width - switch.bodyWidth
 	-- Draw a switch text
-	buffer.drawText(switch.x, switch.y, switch.colors.text, switch.text)
+	screen.drawText(switch.x, switch.y, switch.colors.text, switch.text)
 	-- Draw a background with passive color
-	buffer.drawRectangle(bodyX, switch.y, switch.bodyWidth, 1, switch.colors.passive, 0x0, " ")
-	buffer.drawText(bodyX + switch.bodyWidth, switch.y, switch.colors.passive, "⠆")
+	screen.drawRectangle(bodyX, switch.y, switch.bodyWidth, 1, switch.colors.passive, 0x0, " ")
+	screen.drawText(bodyX + switch.bodyWidth, switch.y, switch.colors.passive, "⠆")
 	-- Draw a background with active color
-	buffer.drawText(bodyX - 1, switch.y, switch.colors.active, "⠰")
-	buffer.drawRectangle(bodyX, switch.y, switch.pipePosition - 1, 1, switch.colors.active, 0x0, " ")
+	screen.drawText(bodyX - 1, switch.y, switch.colors.active, "⠰")
+	screen.drawRectangle(bodyX, switch.y, switch.pipePosition - 1, 1, switch.colors.active, 0x0, " ")
 	-- Draw a switch "pipe"
-	buffer.drawText(bodyX + switch.pipePosition - 2, switch.y, switch.colors.pipe, "⠰")
-	buffer.drawRectangle(bodyX + switch.pipePosition - 1, switch.y, 2, 1, switch.colors.pipe, 0x0, " ")
-	buffer.drawText(bodyX + switch.pipePosition + 1, switch.y, switch.colors.pipe, "⠆")
+	screen.drawText(bodyX + switch.pipePosition - 2, switch.y, switch.colors.pipe, "⠰")
+	screen.drawRectangle(bodyX + switch.pipePosition - 1, switch.y, 2, 1, switch.colors.pipe, 0x0, " ")
+	screen.drawText(bodyX + switch.pipePosition + 1, switch.y, switch.colors.pipe, "⠆")
 end
 
 -- Create a switch event handler that is called after clicking on it.
