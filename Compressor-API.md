@@ -15,5 +15,5 @@ compressor.pack("/Archive.pkg", {
 
 Unpacks an package file from given `packagePath` into a `outputPath` directory. Overwrites existing files with the same names. Returns `true` on success, `false` and `reason` message otherwise.
 ```lua
-compressor.unpack("/Archive.pkg")
+compressor.unpack("/Archive.pkg", "/UnpackedFiles/")
 ```
