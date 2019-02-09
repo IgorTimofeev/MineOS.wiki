@@ -51,7 +51,7 @@ Let the abundance of text below not frighten you: this documentation has many il
 | [  GUI.addContextMenu](#guiaddcontextmenuparentcontainer-x-y-backgroundcolor-textcolor-backgroundpressedcolor-textpressedcolor-disabledcolor-separatorcolor-backgroundtransparency-shadowtransparency) |
 | [  GUI.addFilesystemDialog](#guiaddfilesystemdialogparentcontainer-addpanel-) |
 | [  GUI.addBackgroundContainer](#guiaddbackgroundcontainerparentcontainer-addpanel-addlayout-title) |
-| [  GUI.highlightString](#guihighlightstringx-y-width-fromsymbol-indentationwidth-syntaxpatterns-syntaxcolorscheme-data) |
+| [  GUI.highlightString](#guihighlightstringx-y-fromsymbol-indentationwidth-syntaxpatterns-syntaxcolorscheme-data) |
 | [  GUI.getAlignmentCoordinates](#guigetalignmentcoordinatesfirstobjectx-firstobjecty-firstobjectwidth-firstobjectheight-firstobjecthorizontalalignment-firstobjectverticalalignment-secondobjectwidth-secondobjectheight-int-x-int-y) |
 | [  GUI.getMarginCoordinates](#guigetmargincoordinatesx-y-horizontalalignment-verticalalignment-horizontalmargin-verticalmargin-int-x-int-y) |
 | [Practical example # 1: Creating an animated widget](#practical-example--1-creating-an-animated-widget) |
@@ -2054,12 +2054,11 @@ Result:
 
 ![](https://i.imgur.com/VOX9BzY.gif)
 
-### GUI.**highlightString**(x, y, width, fromSymbol, indentationWidth, syntaxPatterns, syntaxColorScheme, data)
+### GUI.**highlightString**(x, y, fromSymbol, indentationWidth, syntaxPatterns, syntaxColorScheme, data)
 | Type | Parameter | Description |
 | ------ | ------ | ------ |
 | *int* | x | Coordinate by x-axis to draw from |
 | *int* | y | Coordinate by y-axis to draw from |
-| *int* | width | Width of highlighting area  |
 | *int* | fromSymbol | Symbol index to draw from |
 | *int* | indentationWidth | Width of indentation that will be added instead on whitespace symbols in string starting |
 | *table* | syntaxPatterns | Patterns for syntax highlighting |
@@ -2084,7 +2083,7 @@ for line in io.lines("/lib/advancedLua.lua") do
 	-- Replace tab symbols to 2 whitespaces and Windows line endings to UNIX line endings
 	line = line:gsub("\t", "  "):gsub("\r\n", "")
 	-- Highlight result
-	GUI.highlightString(3, y, screen.getWidth(), 1, 2, GUI.LUA_SYNTAX_PATTERNS, GUI.LUA_SYNTAX_COLOR_SCHEME, line)
+	GUI.highlightString(3, y, 1, 2, GUI.LUA_SYNTAX_PATTERNS, GUI.LUA_SYNTAX_COLOR_SCHEME, line)
 	
 	y = y + 1
 	if y > screen.getHeight() then
