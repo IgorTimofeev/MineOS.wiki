@@ -316,6 +316,46 @@ Reads next line from file without `\n` character. Returns `string` line or `nil`
 
 Reads whole file as string. Returns `string` data if reading operation was successful, `nil` and `reason` message otherwise.
 
+Here is example for text file:
+
+```
+Test.txt:
+--------------------------------------------
+Mid or feed
+```
+
+Reading all file contents:
+
+```lua
+local handle = filesystem.open("/Test.txt", "r")
+local data = handle:readAll()
+handle:close()
+```
+
+```lua
+data > "Mid or feed"
+```
+
+Reading file by strings or bytes:
+
+```lua
+local handle = filesystem.open("/Test.txt", "rb")
+local char = handle:readString(2)
+local byte = handle:readBytes(1)
+local bytes = handle:readBytes(2)
+handle:close()
+```
+
+```lua
+char > "T"
+byte > 101
+bytes > 29556
+```
+
+When reading single bytes, this library automatically performs **char** -> **int** conversion.
+
+Multiple bytes are being combined via pretty simple way: in this example we're reading part of file with **st** symbols as bytes. In ASCII encoding **"s"** symbol has value **155** and **"t"** has value **116**. After reading these two bytes are being combined by **115 << 8 | 116 = 29556** rule. If optional **littleEndian** parameter is set to **true**, bytes will be combined in reverse direction: **116 << 8 | 115 = 29811**.
+
 ---
 
 # Writing to handles
