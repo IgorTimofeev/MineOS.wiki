@@ -316,7 +316,7 @@ Reads next line from file without `\n` character. Returns `string` line or `nil`
 
 Reads whole file as string. Returns `string` data if reading operation was successful, `nil` and `reason` message otherwise.
 
-Here is example for text file:
+Here is example for reading text file:
 
 ```
 Test.txt:
@@ -336,11 +336,11 @@ handle:close()
 data > "Mid or feed"
 ```
 
-Reading file by strings or bytes:
+Reading file as strings or bytes:
 
 ```lua
 local handle = filesystem.open("/Test.txt", "rb")
-local char = handle:readString(2)
+local char = handle:readString(1)
 local byte = handle:readBytes(1)
 local bytes = handle:readBytes(2)
 handle:close()
