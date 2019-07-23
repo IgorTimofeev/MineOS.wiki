@@ -1,226 +1,199 @@
+This library is the primary renderer for Tamamo OS, utilizing a double-buffered technique to minimize GPU calls. The result is something many times faster than directly calling the native GPU, at the cost of higher RAM use (Around 20-40% of a T3.5 RAM stick).
+
+The idea is the same as any other double-buffered drawing algorithm: there are two buffers, one to store the current screen state and another to store changes to be made. When an update call is made, the change buffer is collapsed onto the current state buffer, which is then grouped by background/foreground categories and rendered onto the screen, minimizing color change gpu calls.
+
+![Animation of buffered vs non-buffered](https://media.giphy.com/media/MagIYaQQxbVFXBbBPS/giphy.gif)
+
+Furthermore, the screen lib comes with additional methods for basic drawing such as text and geometries, which can utilize color blending to mimic transparency.
+
+# Table of Contents
+- [Main Methods](#main-methods)
+    + [screen.setResolution](#screensetresolutionint-w-int-h)
+    + [screen.getResolution](#screengetresolution-int-width-int-height)
+    + [screen.bind](#screenbindstring-address-boolean-resetfalse)
+    + [screen.setDrawingBound](#screensetdrawingboundint-x1-int-y1-int-x2-int-y2-boolean-usecurrent)
+    + [screen.getDrawingBound](#screengetdrawingbound-int-x1-int-y1-int-x2-int-y2)
+    + [screen.resetDrawingBound](#screenresetdrawingbound)
+    + [screen.resetPalette](#screenresetpalette)
+    + [screen.setGPUProxy](#screensetgpuproxytable-gpu)
+    + [screen.getGPUProxy](#screengetgpuproxy-table-gpuproxy)
+- [Rendering Methods](#rendering-methods)
+    + [screen.clear](#screenclearint-color-float-alpha-00-10)
+    + [screen.setChar](#screensetcharint-x-int-y-int-fgcolor-int-bgcolor-int-symbol)
+    + [screen.update](#screenupdateboolean-force)
+- [Basic Drawing](#basic-drawing)
+    + [screen.setBackground](#screensetbackgroundint-color-boolean-ispalette-int-previouscolor-boolean-ispaletteindex)
+    + [screen.setForeground](#screensetforegroundint-color-boolean-ispalette-int-previouscolor-boolean-ispaletteindex)
+    + [screen.getBackground](#screengetbackground-int-previouscolor-boolean-ispaletteindex)
+    + [screen.getForeground](#screengetforeground-int-previouscolor-boolean-ispaletteindex)
+    + [screen.set](#screensetint-x-int-y-string-string-boolean-vertical-boolean-success)
+    + [screen.copy](#screencopyint-x-int-y-int-w-int-h-int-tx-int-ty-boolean-success)
+    + [screen.fill](#screenfillint-x-int-y-int-w-int-h-string-symbol-boolean-success)
+- [Higher level drawing](#higher-level-drawing)
+    + [screen.drawRectangle](#screendrawrectangleint-x-int-y-int-w-int-h-float-alpha-00-10-string-symbol-boolean-success)
+    + [screen.drawRectangleOutline](#screendrawrectangleoutlineint-x-int-y-int-w-int-h-float-alpha-00-10-string-symbol-boolean-success)
+    + [screen.drawBrailleRectangle](#screendrawbraillerectanglefloat-x-float-y-float-w-float-h-float-alpha-00-10-boolean-success)
+    + [screen.drawBrailleRectangleOutline](#screendrawbraillerectangleoutlinefloat-x-float-y-float-w-float-h-float-alpha-00-10-boolean-success)
+    + [screen.drawThinRectangleOutline](#screendrawthinrectangleoutlineint-x-int-y-int-w-int-h-float-alpha-00-10-boolean-success)
+    + [screen.drawText](#screendrawtextint-x-int-y-string-string--float-alpha-00-10-boolean-blendbg-boolean-success)
+    + [screen.drawEllipse](#screendrawellipseint-x-int-y-int-a-int-b-float-alpha-00-10-string-symbol-boolean-success)
+    + [screen.drawEllipseOutline](#screendrawellipseoutlineint-x-int-y-int-a-int-b-float-alpha-00-10-string-symbol-boolean-success)
+    + [screeen.drawBrailleEllipse](#screeendrawbrailleellipsefloat-x-float-y-float-a-float-b--float-alpha-00-10-boolean-success)
+    + [screeen.drawBrailleEllipseOutline](#screeendrawbrailleellipseoutlinefloat-x-float-y-float-a-float-b--float-alpha-00-10-boolean-success)
+    + [screen.drawLine](#screendrawlineint-x1-int-y1-int-x2-int-y2-float-alpha-00-10-string-symbol-boolean-success)
+    + [screen.drawBrailleLine](#screendrawbraillelinefloat-x1-float-y1-float-x2-float-y2-float-alpha-00-10-boolean-success)
+- [Auxiliary Methods](#auxiliary-methods)
+    + [screen.flush](#screenflushint-w-int-h)
+    + [screen.getRaw](#screengetrawint-x-int-y-boolean-dontnormalize-int-bgcolor-int-fgcolor-string-symbol)
+    + [screen.getIndex](#screengetindexint-x-int-y-int-index)
+    + [screen.getCoords](#screengetcoordsint-index-int-x-int-y)
+    + [screen.getCurrentBuffer](#screengetcurrentbuffer-table-backgroundbuffer-table-foregroundbuffer-table-symbolbuffer)
+    + [screen.getChangeBuffer](#screengetchangebuffer-table-backgroundbuffer-table-foregroundbuffer-table-symbolbuffer)
+    + [screen.rawSet](#screenrawsetint-index-int-background-int-foreground-string-symbol)
+    + [screen.rawGet](#screenrawgetint-index-int-background-int-foreground-string-symbol)
+- [Example](#example)
 
-This is library for efficient usage of GPU resources and rendering data on screen as fast as possible. MineOS, it's software and internal interface libraries are based on screen library.
 
-It's main concept is very simple: there are 6 tables stored in the RAM and containing information about pixels on the screen. The first 3 tables stores what is displayed at the moment, and the other 3 tables - what user is drawing to screen buffer in this moment. After performing all the drawing operations, user calls the **screen.update**() method: library will automatically detect changed pixels, group them into an temporary buffer by color values to reduce GPU calls, and finally will display result on screen.
+# Main Methods
+### screen.setResolution(*int* w, *int* h)
+Sets the screen resolution and buffer size to the given size, clearing the buffer by filling it with black and the whitespace symbol.
 
-Compared with standard linear rendering, the rendering with this library time is reduced by hundreds and thousands of times. The picture below shows this:
+### screen.getResolution(): *int* width, *int* height
+Returns the current screen resolution / buffer size in characters. There's also **screen.getWidth()** and **screen.getHeight()** for individual components of size.
 
-![1](https://user-images.githubusercontent.com/11760002/50896243-86cf9600-1419-11e9-877b-852ab6698488.png)
+### screen.bind(*string* address, **boolean* reset=false)
+Binds GPU to given screen component address. Buffer will be filled with black and whitespace symbol. If **reset** is true buffer will be resized to the current new screen resolution.
 
-The price of such speed is an increased consumption of RAM. To minimize it, library uses the one-dimensional structure of the pixel data tables instead of the three-dimensional one. To obtain pixel data, special methods are used that convert screen coordinates to screen buffer indices and vice versa, more about this is written below in **Auxiliary methods** section.
+### screen.setDrawingBound(*int* x1, *int* y1, *int* x2, *int* y2, *boolean* useCurrent)
+Defines the rectangle region of the screen that can be drawn in. Once set, rendering done outside of this region will be ignored. If the **useCurrent** flag is true, then it will take the intersection of the current drawing bound with the new one as the new drawing bound, otherwise it will override any previous drawing bounds.
 
-In addition, this library doesn't access any component table directly, replacing them with constants aliases and avoiding calculation of table hashes: for example, instead of instead of **gpu.setBackground**(...) library uses internal **GPUSetBackground**(...) function. With a competent implementation, this extremely increases performance without overloading Lua GC.
+Calling **setDrawingBound()** with no arguments sets the drawing bound to (1, 1) to (bufferWidth, bufferHeight), which is the default limit. 
 
-| Contents |
-| - |
-| [Main methods](#main-methods) |
-| [  screen.getResolution](#screengetresolution-int-width-int-height) |
-| [  screen.setResolution](#screensetresolutionint-width-int-height) |
-| [  screen.setGPUProxy](#screensetgpuproxytable-proxy) |
-| [  screen.getGPUProxy](#screengetgpuproxy-table-gpuproxy) |
-| [  screen.bind](#screenbindstring-address) |
-| [Rendering methods](#rendering-methods) |
-| [  screen.update](#screenupdateboolean-force) |
-| [  screen.setDrawLimit](#screensetdrawlimitint-x1-int-y1-int-x2-int-y2) |
-| [  screen.getDrawLimit](#screengetdrawlimit-int-x1-int-y1-int-x2-int-y2) |
-| [  screen.copy](#screencopyint-x-int-y-int-width-int-height-table-pixeldata) |
-| [  screen.paste](#screenpasteint-x-int-y-int-pixeldata) |
-| [  screen.set](#screensetint-x-int-y-24-bit-int-background-24-bit-int-foreground-string-symbol) |
-| [  screen.get](#screengetint-x-int-y-24-bit-int-background-24-bit-int-foreground-string-symbol) |
-| [  screen.drawRectangle](#screendrawrectangle24-bit-int-background-24-bit-int-foreground-string-symbol-float-00-10-transparency) |
-| [  screen.clear](#screenclear24-bit-int-color-float-00-10-transparency) |
-| [  screen.drawText](#screendrawtextint-x-int-y-24-bit-int-color-string-text-float-00-10-transparency) |
-| [  screen.drawImage](#screendrawimageint-x-int-y-table-picture) |
-| [  screen.drawLine](#screendrawlineint-x1-int-y1-int-x2-int-y2-24-bit-int-background-24-bit-int-foreground-string-symbol) |
-| [  screen.drawEllipse](#screendrawellipseint-centerx-int-centery-int-radiusx-int-radiusy-24-bit-int-foreground-string-symbol) |
-| [Semi-pixel rendering methods](#semi-pixel-rendering-methods) |
-| [  screen.semiPixelSet](#screensemipixelsetint-x-int-y-24-bit-int-color) |
-| [  screen.drawSemiPixelRectangle](#screendrawsemipixelrectangleint-x-int-y-int-width-int-height-24-bit-int-color) |
-| [  screen.drawSemiPixelLine](#screendrawsemipixellineint-x1-int-y1-int-x2-int-y2-24-bit-int-color) |
-| [  screen.drawSemiPixelEllipse](#screendrawsemipixelellipseint-centerx-int-centery-int-radiusx-int-radiusy-24-bit-int-color) |
-| [  screen.drawSemiPixelCurve](#screendrawsemipixelcurvetable-points-24-bit-int-color-float-accuracy) |
-| [Auxiliary methods](#auxiliary-methods) |
-| [  screen.flush](#screenflushint-width-int-height) |
-| [  screen.getIndex](#screengetindexint-x-int-y-int-index) |
-| [  screen.rawSet](#screenrawsetint-index-24-bit-int-background-24-bit-int-foreground-string-symbol) |
-| [  screen.rawGet](#screenrawgetint-index-24-bit-int-background-24-bit-int-foreground-string-symbol) |
-| [  screen.getCurrentFrameTables](#screengetcurrentframetables-table-currentframebackgrounds-table-currentframeforegrounds-table-currentframesymbols) |
-| [  screen.getNewFrameTables](#screengetnewframetables-table-newframebackgrounds-table-newframeforegrounds-table-newframesymbols) |
-| [Practical example](#practical-example) |
+#### Additional Behavior:
 
-# Main methods
+If any of the numbers are non-integer they will be rounded down. Coordinates cannot exceed screen bounds, and will be automatically rounded to nearest valid screen bound if they do. Code will throw an error if **(x1, y1)** is not the top-left corner of the rectangle defined, or if the area bounded is 0.
 
-### screen.**getResolution**(): *int* width, *int* height
+### screen.getDrawingBound(): *int* x1, *int* y1, *int* x2, *int* y2
+Returns the current drawing bound.
 
-Returns screen buffer resolution. There's also **screen.getWidth**() and **screen.getHeight**() methods for your convenience.
+### screen.resetDrawingBound()
+Sets the current drawing bound to (1, 1) to (bufferWidth, bufferHeight). Functionally identical to calling **setDrawingBound()** with no arguments.
 
-### screen.**setResolution**(*int* width, *int* height)
+### screen.resetPalette()
+Resets the GPU palette to the default OC gray colors.
 
-Sets screen buffer and GPU resolution. Content of buffer will be cleared with black pixels and whitespace symbol.
+### screen.setGPUProxy(*table* gpu)
+Switch the gpu proxy to given argument. Buffer will be filled with black whitespace symbols.
 
-### screen.**setGPUProxy**(*table* proxy)
+### screen.getGPUProxy(): *table* GPUProxy
+Returns current GPU component proxy.
 
-Sets the GPU component proxy is used by library to given one. Content of buffer will be cleared with black pixels and whitespace symbol.
 
-### screen.**getGPUProxy**(): *table* GPUProxy
+# Rendering Methods
 
-Returns a pointer to currently bound GPU component proxy.
+### screen.clear(*int* color, **float* alpha *[0.0; 1.0]*)
+Draw a rectangle across the entire screen with color and optional alpha value.
 
-### screen.**bind**(*string* address)
+### screen.setChar(*int* x, *int* y, *int* fgColor, *int* bgColor, *int* symbol)
+Quick "raw" set that respects drawing bounds. This method **does not do type checking of any kind**, use with caution! To specify a palette index instead of a direct color, make the number negative. For example, *fgColor = -1* would mean the palette index 0 (First palette color).
 
-Binds GPU used by library to given screen component address. Content of buffer will be cleared with black pixels and whitespace symbol.
+### screen.update(**boolean* force)
+Collapses the change buffer onto the current buffer and renders everything changes to the screen. If the optional **force** argument is enabled it will redraw the entire current buffer from scratch.
 
-# Rendering methods
+# Basic Drawing
+### screen.setBackground(*int* color, **boolean* isPalette): *int* previousColor, *boolean* isPaletteIndex
+Sets the current background color used for set and fill, works the same way as gpu.setBackground. Returns previous background color, and if it's a palette index.
 
-### screen.**update**([*boolean* force])
+### screen.setForeground(*int* color, **boolean* isPalette): *int* previousColor, *boolean* isPaletteIndex
+Sets the current foreground color used for set and fill, works the same way as gpu.setForeground. Returns previous foreground color, and if it's a palette index.
 
-Checks of what pixels need to be drawn and draws them on screen. If optional argument **force** is specified, then the contents of screen buffer will be drawn completely and without checking changes.
+### screen.getBackground(): *int* previousColor, *boolean* isPaletteIndex
+Gets the current background color used for set and fill, works the same way as gpu.getBackground. Returns the current background color, and if it's a palette index.
 
-### screen.**setDrawLimit**(*int* x1, *int* y1, *int* x2, *int* y2)
+### screen.getForeground(): *int* previousColor, *boolean* isPaletteIndex
+Gts the current foreground color used for set and fill, works the same way as gpu.getForeground. Returns the current foreground color, and if it's a palette index.
 
-Sets buffer draw limit to the specified values. In this case, any operations that go beyond the limits will be ignored. By default, the buffer always has a drawing limit in the ranges **x ∈ [1; screen.width]** and **y ∈ [1; screen.height]**.
+### screen.set(*int* x, *int* y, *string* string, **boolean* vertical): *boolean* success
+Writes a string to the screen with current background and foreground. All characters (including line breaks) will be displayed in a single row or column depending on if *vertical* is true. Returns `true` if buffer was updated, `false` if not. This method does not call update().
 
-### screen.**getDrawLimit**(): *int* x1, *int* y1, *int* x2, *int* y2
+*Note: returns `true` even if string is only partially written to buffer*
 
-Returns currently set draw limit.
+### screen.copy(*int* x, *int* y, *int* w, *int* h, *int* tx, *int* ty): *boolean* success
+Displaces a rectangular region of the screen defined by x, y, w and h (where x and y are the top left corner of a rectangle) by tx and ty. Returns `true` if buffer was updated, `false` if not.
 
-### screen.**copy**(*int* x, *int* y, *int* width, *int* height): *table* pixelData
+**Important: This method calls update() and will flush any changes made to the screen. This is due to the fact that it uses GPUCopy internally to maximize speed when copy() is needed. However, it will still respect any drawing bounds you have set.**
 
-Copies content of specified area from screen buffer and returns it as a table. Later it can be used with **screen.paste**(...).
+### screen.fill(*int* x, *int* y, *int* w, *int* h, *string* symbol): *boolean* success
+Fills a rectangle with the specified character. The fill character must be a string of length one, i.e. a single character. Returns `true` if buffer was updated, `false` if not. This method does not call update()
 
-### screen.**paste**(*int* x, *int* y, *int* pixelData)
+# Higher level drawing
+These methods use the current background color; use `screen.setBackground()` to set the color used to draw. Note that `screen.setBackground` is seperate from `gpu.setBackground`. In the methods that allow specifying a custom symbol, the current screen foreground color (not GPU foreground!) will also be applied to non-space symbols.
 
-Pastes the copied contents of screen buffer to the specified coordinates.
+Also as OpenComputer characters are twice as tall as they are wide, the height and y positions (and other corresponding variables) will "appear" twice their actual values. For example, a circle of radius five when drawn will appear to be an ellipse.
 
-### screen.**set**(*int* x, *int* y, *24-bit int* background, *24-bit int* foreground, *string* symbol)
+### screen.drawRectangle(*int* x, *int* y, *int* w, *int* h, **float* alpha *[0.0; 1.0]*, **string* symbol): *boolean* success
+Draws a rectangle, with optional alpha (default 1) and a symbol (default: " ").
 
-Sets values of specified pixel on screen to given ones.
+### screen.drawRectangleOutline(*int* x, *int* y, *int* w, *int* h, **float* alpha *[0.0; 1.0]*, **string* symbol): *boolean* success
+Draws a rectangle, but only the outer edge (interior is empty). This is done with optional alpha (default 1) and a symbol (default: " ").
 
-### screen.**get**(*int* x, *int* y): *24-bit int* background, *24-bit int* foreground, *string* symbol
+### screen.drawBrailleRectangle(*float* x, *float* y, *float* w, *float* h, **float* alpha *[0.0; 1.0]*): *boolean* success
+Draws a rectangle with braille characters, allowing sub-char precision. x values are accurate to the nearest 0.5, and y values are accurate to the nearest 0.25 (So for example I could do `screen.drawBrailleRectangle(1.5, 2.25, 2.5, 1.75)`). Alpha is optional (default: 1).
 
-Returns values of specified pixel on screen.
+### screen.drawBrailleRectangleOutline(*float* x, *float* y, *float* w, *float* h, **float* alpha *[0.0; 1.0]*): *boolean* success
+Draws a rectangle outline with braille characters, allowing sub-char precision. x values are accurate to the nearest 0.5, and y values are accurate to the nearest 0.25 (So for example I could do `screen.drawBrailleRectangleOutline(1.5, 2.25, 2.5, 1.75)`). Alpha is optional default: 1). The drawn rectangle has a thickness of 1 braille dot.
 
-### screen.**drawRectangle**(*24-bit int* background, *24-bit int* foreground, *string* symbol, *float [0.0; 1.0] transparency)
+### screen.drawThinRectangleOutline(*int* x, *int* y, *int* w, *int* h, **float* alpha *[0.0; 1.0]*): *boolean* success
+Draws a rectangle outline with box drawing characters. This creates a rectangle outline that's thinner than the braille outline, but does not support sub-char precision. Alpha is optional (default: 1).
 
-Draws the rectangular area with the specified pixel data. If optional transparency parameter is specified, the rectangle will "cover" existing pixel data like a glass with given transparency.
+### screen.drawText(*int* x, *int* y, *string* string,  **float* alpha *[0.0; 1.0]*, **boolean* blendBg): *boolean* success
+Draw text at specified location. All text will be on one row, newlines and such will be rendered as special characters. If blendBg is enabled (default: true) then the text will "camouflage" itself against whatever background is behind it, otherwise it will function identically to `screen.set` and use the current screen background color. Alpha is optional (default: 1).
 
-### screen.**clear**([*24-bit int* color, *float [0.0; 1.0] transparency])
+### screen.drawEllipse(*int* x, *int* y, *int* a, *int* b, **float* alpha *[0.0; 1.0]*, **string* symbol): *boolean* success
+Draws an ellipse centered at x, y with semi-axii of lengths a and b (along the x and y direction respectively). You can optionally specify an alpha (default 1) and a symbol (default: " ").
 
-Works like **screen.drawRectangle**(...), but applies immediately to all the pixels in the screen. If arguments are not passed, then the buffer is filled with the standard black color and the whitespace symbol.
+### screen.drawEllipseOutline(*int* x, *int* y, *int* a, *int* b, **float* alpha *[0.0; 1.0]*, **string* symbol): *boolean* success
+Draws a hollow ellipse centered at x, y with semi-axii of lengths a and b (along the x and y direction respectively). You can optionally specify an alpha (default 1) and a symbol (default: " ").
 
-### screen.**drawText**(*int* x, *int* y, *24-bit int* color, *string* text, *float [0.0; 1.0]* transparency)
+### screeen.drawBrailleEllipse(*float* x, *float* y, *float* a, *float* b, , **float* alpha *[0.0; 1.0]*): *boolean* success
+Draws an ellipse using braille characters, allowing sub-char precision. x values are accurate to the nearest 0.5, and y values are accurate to the nearest 0.25. The ellipse is centered at x, y with semi-axii of lengths a and b (along the x and y direction respectively). You can optionally specify an alpha (default 1).
 
-Draws the text with given color. The background color under text will remain the same. It is also possible to set the transparency of the text.
+### screeen.drawBrailleEllipseOutline(*float* x, *float* y, *float* a, *float* b, , **float* alpha *[0.0; 1.0]*): *boolean* success
+Draws an ellipse outline using braille characters, allowing sub-char precision. x values are accurate to the nearest 0.5, and y values are accurate to the nearest 0.25. The ellipse is centered at x, y with semi-axii of lengths a and b (along the x and y direction respectively). You can optionally specify an alpha (default 1). The drawn ellipse has a thickness of 1 braille dot.
 
-### screen.**drawImage**(*int* x, *int* y, *table* picture)
+### screen.drawLine(*int* x1, *int* y1, *int* x2, *int* y2, **float* alpha *[0.0; 1.0]*, **string* symbol): *boolean* success
+Draws a line from (x1, y1) to (x2, y2). You can optionally specify an alpha (default 1) and a symbol (default: " ").
 
-Draws image that was loaded earlier via **image.load**(...) method. The alpha channel of image is also supported.
+### screen.drawBrailleLine(*float* x1, *float* y1, *float* x2, *float* y2, **float* alpha *[0.0; 1.0]*): *boolean* success
+Draws a line from (x1, y1) to (x2, y2) using braille characters and an optional alpha (default: 1). x coordinates are accurate to the nearest 0.5, and y coordinates are accurate to the nearest 0.25. The line has a thickness of 1 braille dot.
 
-### screen.**drawLine**(*int* x1, *int* y1, *int* x2, *int* y2, *24-bit int* background, *24-bit int* foreground, *string* symbol)
 
-Draws a line with specified pixel data from first point to second.
+# Auxiliary Methods
+These methods are mostly used internally and will not be useful, but in case you need to use it in your program they are listed here.
 
-### screen.**drawEllipse**(*int* centerX, *int* centerY, *int* radiusX, *int* radiusY, *24-bit int* foreground, *string* symbol)
+### screen.flush(*int* w, *int* h)
+Clears the current screen buffer with black and whitespace symbols. Also resets any drawing bounds set. If either *w* or *h* are **not specified** w and h will be set to the current GPU resolution. Note this method does not change GPU resolution or actually fill the screen, it only re-creates the buffer.
 
-Draws an ellipse with specified pixel data.
+### screen.getRaw(*int* x, *int* y): *int* bgColor, *int* fgColor, *string* symbol
+Returns the background, foreground and symbol at a location. By default palette colors are normalized into a hex number rather than a palette index.
 
-# Semi-pixel rendering methods
+### screen.getIndex(*int* x, *int* y): *int* index
+Converts screen x,y coordinates into a buffer index. For example, if the buffer had a width of 10 and a height of 5, a coordinate of (1, 2) would have an index of 11, being the 11th character reading left to right, top down.
 
-All semi-pixel methods allow to avoid the effect of doubling pixel height of the console pseudographics using special symbols like "▄". In this case, the transmitted coordinates along the **Y** axis must belong to the interval **[1; screen.height * 2]**.
+### screen.getCoords(*int* index): *int* x, *int* y
+Inverse of **getIndex**, converts a buffer index into screen coordinates from (1, 1) to (bufferWidth, bufferHeight)
 
-### screen.**semiPixelSet**(*int* x, *int* y, *24-bit int* color)
+### screen.getCurrentBuffer(): *table* backgroundBuffer, *table* foregroundBuffer, *table* symbolBuffer
+Get the buffers representing what is currently on the screen. Each buffer is 1-dimensional, coordinates can be converted to a table index with **screen.getIndex**.
 
-Sets semi-pixel value in specified coordinates.
+### screen.getChangeBuffer(): *table* backgroundBuffer, *table* foregroundBuffer, *table* symbolBuffer
+Get the buffers representing changes to be applied in the next *update()* call. Each buffer is 1-dimensional, coordinates can be converted to a table index with **screen.getIndex**.
+ 
+### screen.rawSet(*int* index, *int* background, *int* foreground, *string* symbol)
+Directly update the change buffers at a index. **Does not do drawing bound checking.** 
 
-### screen.**drawSemiPixelRectangle**(*int* x, *int* y, *int* width, *int* height, *24-bit int* color)
+### screen.rawGet(*int* index): *int* background, *int* foreground, *string* symbol
+Get the data of the current buffer at the given index.
 
-Draws semi-pixel rectangle.
+# Example
 
-### screen.**drawSemiPixelLine**(*int* x1, *int* y1, *int* x2, *int* y2, *24-bit int* color)
-
-Rasterize a semi-pixel line witch specified color.
-
-### screen.**drawSemiPixelEllipse**(*int* centerX, *int* centerY, *int* radiusX, *int* radiusY, *24-bit int* color)
-
-Draws semi-pixel ellipse with specified color.
-
-### screen.**drawSemiPixelCurve**(*table* points, *24-bit int* color, *float* accuracy)
-
-Draws the [Bezier Curve](https://en.wikipedia.org/wiki/B%C3%A9zier_curve) with specified color. The given `points` table structure must be like following:
-```
-{{x = 32, y = 2}, {x = 2, y = 2}, {x = 2, y = 98}}
-```
-The accuracy argument means drawing iteration step. Less accuracy means more realistic curve.
-
-# Auxiliary methods
-
-The following methods are used by the library itself or by applications that require maximum performance and calculate the pixel data of the buffer manually. In most cases, they do not come in handy, but they are listed **just in case**.
-
-### screen.**flush**([*int* width, *int* height])
-
-Sets screen buffer resolution to the specified one and fill it with black pixels and whitespace symbol. Unlike **screen.setResolution**() it does not change the current resolution of the GPU. If optional arguments are **not specified**, then the buffer size becomes equivalent to the current GPU resolution.
-
-### screen.**getIndex**(*int* x, *int* y): *int* index
-
-Converts screen coordinates to the screen buffer index. For example, a **2x1** pixel has a buffer index equals **4**, and a pixel of **3x1** has a buffer index equals **7**.
-
-### screen.**rawSet**(*int* index, *24-bit int* background, *24-bit int* foreground, *string* symbol)
-
-Sets specified data values to pixel with specified index.
-
-### screen.**rawGet**(*int* index): *24-bit int* background, *24-bit int* foreground, *string* symbol
-
-Returns data values of pixel with specified index.
-
-### screen.**getCurrentFrameTables**(): *table* currentFrameBackgrounds, *table* currentFrameForegrounds, *table* currentFrameSymbols
-
-Returns current screen buffer frames (that is displayed on screen) that contains pixel data. This method is used in rare cases where maximum performance and manual buffer changing pixel-by-pixel is required.
-
-### screen.**getNewFrameTables**(): *table* newFrameBackgrounds, *table* newFrameForegrounds, *table* newFrameSymbols
-
-
-Works like **screen.getCurrentFrameTables**(), but returns frames that user is changing in realtime (before calling **screen.update**())
-
-# Practical example
-
-```lua
--- Import required libraries
-local screen = require("screen")
-local image = require("image")
-
---------------------------------------------------------------------------------
-
--- Load image from file and draw it to screen buffer
-screen.drawImage(1, 1, image.load("/MineOS/Pictures/Raspberry.pic"))
--- Fill buffer with black color and transparency set to 0.6 to make image "darker"
-screen.clear(0x0, 0.6)
-
--- Draw 10 rectangles filled with random color
-local x, y, xStep, yStep = 2, 2, 4, 2
-for i = 1, 10 do
-	screen.drawRectangle(x, y, 6, 3, math.random(0x0, 0xFFFFFF), 0x0, " ")
-	x, y = x + xStep, y + yStep
-end
-
--- Draw yellow semi-pixel ellipse
-screen.drawSemiPixelEllipse(22, 22, 10, 10, 0xFFDB40)
--- Draw yellow semi-pixel line
-screen.drawSemiPixelLine(2, 36, 35, 3, 0xFFFFFF)
--- Draw green bezier curve with accuracy set to 0.01
-screen.drawSemiPixelCurve(
-	{
-		{ x = 2, y = 63},
-		{ x = 63, y = 63},
-		{ x = 63, y = 2}
-	},
-	0x44FF44,
-	0.01
-)
-
--- Draw changed pixels on screen
-screen.update()
-```
-
-Result: 
-
-![](http://i.imgur.com/wvu0jeh.png?1)
