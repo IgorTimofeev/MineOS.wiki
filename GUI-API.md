@@ -1991,7 +1991,7 @@ This object has following properties:
 | *function* | :**addItem**(*string* text[, *boolean* disabled, *string* shortcut, *int* color]): *table* item | Add new item to context menu. If **disabled** parameter is specified, item will be shown but not available for clicking You can also specify .**onTouch**() function to added item to do some stuff if desired |
 | *function* | :**addSeparator**()| Add an separator to context menu |
 | *function* | :**removeItem**(*int* index): *table* item | Remove item from context menu by it's index |
-| *function* | :**addSubMenu**(*string* text[, *boolean* disabled]): *table* contextMenu| Add another context menu to this context menu. The returned menu object is independent and supports all the methods described above  |
+| *function* | :**addSubMenuItem**(*string* text[, *boolean* disabled]): *table* contextMenu| Add another context menu to this context menu. The returned menu object is independent and supports all the methods described above  |
 | *callback-function* | .**onMenuClosed**(*int* selectedIndex)| This function is called after user selects a menu item or closes it. If an element has been selected, this function will have and selected item index as a parameter |
 
 Example of implementation:
@@ -2014,7 +2014,7 @@ workspace:addChild(GUI.panel(1, 1, workspace.width, workspace.height, 0x2D2D2D))
 		end
 
 		-- Add a sub menu and some items to it
-		local subMenu = contextMenu:addSubMenu("Open with")
+		local subMenu = contextMenu:addSubMenuItem("Open with")
 		subMenu:addItem("Explorer.app")
 		subMenu:addItem("Viewer.app")
 		subMenu:addItem("Finder.app")
