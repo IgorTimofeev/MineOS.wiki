@@ -245,7 +245,7 @@ local workspace = GUI.workspace()
 
 -- Create simple event handler for it
 workspace.eventHandler = function(workspace, object, ...)
-    print("It works! The event data was: ", ...)
+    GUI.alert("It works! The event data was: ", ...)
 end
 
 --------------------------------------------------------------------------------
