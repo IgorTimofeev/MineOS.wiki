@@ -2161,7 +2161,7 @@ screen.clear(0x1E1E1E)
 
 -- Open file and read it's lines
 local y = 1
-for line in io.lines("/lib/advancedLua.lua") do
+for line in require("filesystem").lines("/Libraries/Number.lua") do
 	-- Replace tab symbols to 2 whitespaces and Windows line endings to UNIX line endings
 	line = line:gsub("\t", "  "):gsub("\r\n", "")
 	-- Highlight result
