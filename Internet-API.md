@@ -27,7 +27,7 @@ internet.request(
 
 -- HEAD request
 internet.request(
-    "http://httpbin.org/post",
+    "https://httpbin.org/headers",
     nil,
     nil,
     "HEAD"
