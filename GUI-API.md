@@ -1780,7 +1780,7 @@ This object has following properties:
 | *function* | :**close**() | Closes window and performs an self :**remove**() on it |
 | *function* | :**minimize**() | Toggles window hidden state. Call this function again to revert changes |
 | *function* | :**maximize**() | Toggles window size to full-screen (to fit parent container) or default size. Call this function again to set previous used size. This will call :**resize**(...) function and, of course, .**onResize**(...) callback-function if it exists |
-| *callback-function* | :**onResize**(*int* newWidth, *int* newHeight) | This function is called after window size hes been changed via :**resize**(...) function. Two parameters are new window size |
+| *callback-function* | .**onResize**(*int* newWidth, *int* newHeight) | This function is called after window size hes been changed via :**resize**(...) function. Two parameters are new window size |
 
 In addition to the empty window template, there are also several prepared window designs:
 
