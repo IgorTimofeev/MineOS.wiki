@@ -1,5 +1,6 @@
 This library is made for dealing with Images.
 
+Note: This wiki page needs help
 
 image.blend(picture, blendColor, transparency)
 Returns a new picture after blending the input picture with given blendColor arguments, with transparency. Transparency of 0 will be the original color of the picture, and a transparency of 1 will be the blendColor. This function could be useful for making fade-out effects.
@@ -50,7 +51,7 @@ image.copy(picture)
 Create and return a copy of a given picture
 
 image.create(width, height, background, foreground, alpha, symbol, random)
-Create a new image of dimensions width and height. If no background or foreground color is given, black color (0x000000) is automatically selected. If no alpha value is given, no alpha (0x000000) is automatically selected. If random argument is set to true, a random unicode character is selected (from character codes 65 to 90, or 'A' to 'Z') for every pixel of the image. If random is not true and ff no symbol is given, space character (' ') is automatically selected. Otherwise if random is not true and symbol is given that character will be used for the entire image.
+Create a new image of dimensions width and height. If random is true, foreground and background will be set to random colors for every pixel on the image. If random is false and if no background or foreground color is given, black color (0x000000) is automatically selected. If no alpha value is given, no alpha (0x000000) is automatically selected. If random argument is set to true, a random unicode character is selected (from character codes 65 to 90, or 'A' to 'Z') for every pixel of the image. If random is not true and ff no symbol is given, space character (' ') is automatically selected. Otherwise if random is not true and symbol is given that character will be used for the entire image.
 Returns created image
 
 image.getIndex(x, y, width)
