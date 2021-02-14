@@ -75,15 +75,15 @@ image.from("A03200BEAA0051...")
 ```
 ```lua
 > {
-	160,
-	50,
-	
-	0xDEDEDE,
-	0xBBBBBB,
-	0xFF,
-	0x00,
-	"Q",
-	...
+  160,
+  50,
+  
+  0xDEDEDE,
+  0xBBBBBB,
+  0xFF,
+  0x00,
+  "Q",
+  ...
 }
 ```
 
@@ -119,14 +119,17 @@ local to = image.getIndex(10, 2, width) -- to = 679
 -- Let's change picture background from 2x1 to 10x2 pixels to green and symbol to "@"
 -- Loop step is 4 because every pixel data contains 4 elements (background, foreground, alpha and symbol)
 for i = from, to, 4 do
-	picture[i] = 0x00FF00
-	picture[i + 3] = "@"
+  picture[i] = 0x00FF00
+  picture[i + 3] = "@"
 end
 ```
 
-image.create(width, height, background, foreground, alpha, symbol, random)
-Create a new image of dimensions width and height. If random is true, foreground and background will be set to random colors for every pixel on the image. If random is false and if no background or foreground color is given, black color (0x000000) is automatically selected. If no alpha value is given, no alpha (0x000000) is automatically selected. If random argument is set to true, a random unicode character is selected (from character codes 65 to 90, or 'A' to 'Z') for every pixel of the image. If random is not true and ff no symbol is given, space character (' ') is automatically selected. Otherwise if random is not true and symbol is given that character will be used for the entire image.
-Returns created image
+### image.**create**(*int* width, *int* height, [*int* background = 0x000000, *int* foreground = 0x000000, *int* alpha = 0x00, *string* symbol = " ", *boolean* random = false]): *table* picture
 
-image.getIndex(x, y, width)
-Returns the internal table position of a given pixel, given the xy coordinates of the target pixel and the width of the image you want pixel indexes from.
+Creates new picture instance by given `width` / `height` and pixel data. You can pass **nil** value to every pixel data - it will be automatically changed to default value.
+
+If optional `random` argument is **true**, then every pixel data (except of alpha channel) will be random. Why someone needs random feature? Who knows...
+
+### image.**copy**(*table* picture): *table* copy
+
+Performs deep copy of all pixel data of given `picture` and returns it as new picture. Of course, RAM usage will be doubled in this case
