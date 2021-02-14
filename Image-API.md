@@ -1,4 +1,5 @@
 
+
 This library implements its own image format for OpenComputers with a simple loseless compression algorithm. It allows you to load and save pictures in .pic format, as well as to perform simple operations like string serialization/deserialization/scaling/transforming.
 
 ## How does it work inside?
@@ -57,7 +58,7 @@ end
 
 ### image.**toString**(*table* picture): *string* result
 
-Serializes `picture` to string. It can be used for saving image on disk in **text** (not **binary**) format. Searialization is nearly **slow**, you **should avoid** this method if you don't really **know what you're doing**
+Serializes `picture` to string. Searialization is nearly **slow**, you **should avoid** this method if you don't really **know what you're doing**. It can be used for saving picture on disk in **text** (not **binary**) format and creating small standalone scripts that contains pictures directly in code with no need to load them from external file
 
 This method applies basic **24bit to 8bit** color compression, but doesn't apply color grouping compression to result, and it will be stored as linear sequence
 
@@ -70,10 +71,12 @@ image.toString(myImage)
 
 ### image.**fromString**(*string* string): *table* result
 
-Deserializes `string` as table
+Deserializes `string` as picture table. This method is not so fast as **image.load**(), but still useful for standalone scripts with directly included pictures instread of files
+
+Take a note: when using **very long** serialized strings in code, you should use **[[...]]** string syntax instead of **"..."**, because of lua machine can truncate them:
 
 ```lua
-image.fromString("A03200BEAA0051...")
+image.fromString([[A03200BEAA0051...]])
 ```
 ```lua
 > {
