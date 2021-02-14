@@ -13,7 +13,7 @@ Every picture stored in RAM as a one-dimensional table, where the first two elem
   -- Begin of pixel data
   0xFF0000, -- Red background color
   0x0000FF, -- Blue symbol color,
-  0x00, -- Alpha channel,
+  0x00, -- Transparency,
   "Q", -- Symbol,
   
   ... -- Same for every pixel from left to right / top to bottom
@@ -99,11 +99,11 @@ Returns pixel width of given `picture`. You can also access this value via `pict
 
 Returns pixel heightof given `picture`. You can also access this value via `picture[2]`
 
-### image.**get**(*table* picture, *int* x, *int* y): *int* background, *int* foreground, *int* alpha, *string* symbol
+### image.**get**(*table* picture, *int* x, *int* y): *int* background, *int* foreground, *byte* transparency, *string* symbol
 
 Returns single pixel data by given `x`/`y` from `picture`
 
-### image.**set**(*table* picture, *int* x, *int* y, *int* background, *int* foreground, *int* alpha, *string* symbol)
+### image.**set**(*table* picture, *int* x, *int* y, *int* background, *int* foreground, *byte* transparency, *string* symbol)
 
 Sets single pixel data by given `x`/`y` to `picture`
 
@@ -119,18 +119,18 @@ local from = image.getIndex(2, 1, width) -- from = 7
 local to = image.getIndex(10, 2, width) -- to = 679
 
 -- Let's change picture background from 2x1 to 10x2 pixels to green and symbol to "@"
--- Loop step is 4 because every pixel data contains 4 elements (background, foreground, alpha and symbol)
+-- Loop step is 4 because every pixel data contains 4 elements (background, foreground, transparency and symbol)
 for i = from, to, 4 do
   picture[i] = 0x00FF00
   picture[i + 3] = "@"
 end
 ```
 
-### image.**create**(*int* width, *int* height, [*int* background = 0x000000, *int* foreground = 0x000000, *int* alpha = 0x00, *string* symbol = " ", *boolean* random = false]): *table* picture
+### image.**create**(*int* width, *int* height, [*int* background = 0x000000, *int* foreground = 0x000000, *byte* transparency = 0x00, *string* symbol = " ", *boolean* random = false]): *table* picture
 
 Creates new picture instance by given `width` / `height` and pixel data. You can pass **nil** value to every pixel data - it will be automatically changed to default value.
 
-If optional `random` argument is **true**, then every pixel data (except of alpha channel) will be random. Why someone needs random feature? Who knows...
+If optional `random` argument is **true**, then every pixel data (except of transparency channel) will be random. Why someone needs random feature? Who knows...
 
 ### image.**copy**(*table* picture): *table* copy
 
