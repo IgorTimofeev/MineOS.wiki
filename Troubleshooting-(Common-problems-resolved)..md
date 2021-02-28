@@ -63,13 +63,12 @@ Create a issue, and I'll see what I can do!
 There is no official requirements (from my research.)
 So here is what I recommend!
 
-• 1 Tier 3 CPU
-• 2 Tier 3 Memory
-• Network Card
-• 1 Tier 3 Graphics Card
-• 1 Keyboard
-• 1 Tier 3 Monitor
-• 1 Tier 3 Computer-Case
-• OpenOS already installed
-• LuaBIOS
-
+* 1 Tier 3 CPU
+* 2 Tier 3 Memory
+* Network Card
+* 1 Tier 3 Graphics Card
+* 1 Keyboard
+* 1 Tier 3 Monitor
+* 1 Tier 3 Computer-Case
+* OpenOS already installed
+* LuaBIOS
