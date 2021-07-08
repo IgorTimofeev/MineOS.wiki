@@ -1,3 +1,4 @@
+
 This is a multifunctional user interface library, especially designed and optimized for low-performance computers. You can realize all of your most perverted fantasies using it: from regular buttons, sliders and charts to complex animated interfaces. Extreme performance of the library is achieved by using double buffering and complex color grouping and processing algorithms.
 
 MineOS and every its application is created using this library:
@@ -11,6 +12,7 @@ Let the abundance of text below not frighten you: this documentation has many il
 | Contents |
 | - |
 | [Objects](#objects) |
+| [Focusing](#focusing) |
 | [Containers](#containers) |
 | [Workspaces](#workspaces) |
 | [Animations](#animations) |
@@ -84,7 +86,9 @@ Every created object and it's extended classes have several universal properties
 | *boolean* | .**passScreenEvents** | Optional variable that allows screen events to pass througs objects withount being processed |
 | *function* | :**draw**() | Main method that is called to render this object to the screen buffer. It can be defined by the user in any convenient way |
 
-Here is example of implementation of simple rectangle object. Don't worry if you don't understand what "workspace" or "container" means, it's just an template for copy-pasting, just read two sections below and everything will be OK:
+### Example
+
+Let's implement the simple rectangle object. Don't worry if you don't understand what "workspace" or "container" means, it's just an template for copy-pasting,  you can read two sections below and everything will be OK:
 
 ```lua
 -- Import this library
@@ -275,6 +279,12 @@ As described above, to add an animation to object, call <object>:**addAnimation*
 | *function* | :**remove**() | Remove animation from it's widget |
 | *callback-function* | .**frameHandler**(*table* animation) | An animation frame handler. It is called every frame before drawing stuff to screen buffer. A single parameter is a pointer to animation object |
 | *callback-function* | .**onFinish**() | This function is called after finishing animation playback. Important: calling :**stop**() will **not** call this function |
+
+# Focusing
+
+There's a library variable named GUI.**focusedObject** (*nil* value by default), which contains a link to currently focused widget. This feature is mostly used by widgets that work with keyboard events - it allows you to clearly understand whether the widget must handle event or not
+
+For example, GUI.**window** widget has :**focus**() method which brings window in front of others and sets it to GUI.**focusedObject**. Also some system applications like **MineCode IDE** or **Console** handles text input using focusing feature. Feel free to check the source code!
 
 # Constants
 
@@ -1777,10 +1787,12 @@ This object has following properties:
 | Type | Property | Description |
 | ------ | ------ | ------ |
 | *function* | :**resize**(*int* newWidth, *int* newHeight) | Sets a new window size and calls .**onResize**(...) callback-function if it exists |
+| *callback-function* | .**onResize**(*int* newWidth, *int* newHeight) | This callback-function is called after window size has been changed via :**resize**(...) function. Two parameters are new window size |
 | *function* | :**close**() | Closes window and performs an self :**remove**() on it |
 | *function* | :**minimize**() | Toggles window hidden state. Call this function again to revert changes |
 | *function* | :**maximize**() | Toggles window size to full-screen (to fit parent container) or default size. Call this function again to set previous used size. This will call :**resize**(...) function and, of course, .**onResize**(...) callback-function if it exists |
-| *callback-function* | .**onResize**(*int* newWidth, *int* newHeight) | This function is called after window size hes been changed via :**resize**(...) function. Two parameters are new window size |
+| *function* | :**focus**() | Sets keyboard focus to this window, makes it **unhidden if it was**, moves in front of other windows and calls .**onFocus**() callback-function if it exists |
+| *callback-function* | .**onFocus**() | This callback-function is called after window focusing via :**focus**() function |
 
 In addition to the empty window template, there are also several prepared window designs:
 
