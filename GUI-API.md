@@ -387,8 +387,6 @@ Result:
 | ------ | ------ | ------ |
 | *int* | x | Object coordinate by x-axis |
 | *int* | y | Object coordinate by y-axis |
-| *int* | width | Object width |
-| *int* | height | Object height |
 | *int* | textColor | Object text color |
 | *string* | text | Object text |
 
