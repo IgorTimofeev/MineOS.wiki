@@ -1,5 +1,7 @@
 
 
+
+
 This is a multifunctional user interface library, especially designed and optimized for low-performance computers. You can realize all of your most perverted fantasies using it: from regular buttons, sliders and charts to complex animated interfaces. Extreme performance of the library is achieved by using double buffering and complex color grouping and processing algorithms.
 
 MineOS and every its application is created using this library:
@@ -43,6 +45,7 @@ Let the abundance of text below not frighten you: this documentation has many il
 | [  GUI.scrollBar](#guiscrollbarx-y-width-height-backgroundcolor-foregroundcolor-minimumvalue-maximumvalue-value-shownvaluecount-onscrollvalueincrement-thinmode-extends-guiobject) |
 | [  GUI.textBox](#guitextboxx-y-width-height-backgroundcolor-textcolor-lines-currentline-horizontaloffset-verticaloffset-autowrap-autoheight-extends-guiobject) |
 | [  GUI.progressIndicator](#guiprogressindicatorx-y-passivecolor-primarycolor-secondarycolor-extends-guiobject) |
+| [  GUI.blurredPanel](#guiblurredpanelx-y-width-height-radius-blendcolor-blendtransparency-extends-guiobject) |
 | [Ready-to-use containers](#ready-to-use-containers) |
 | [  GUI.layout](#guilayoutx-y-width-height-columncount-rowcount-extends-guicontainer) |
 | [  GUI.window](#guiwindowx-y-width-height-extends-guicontainer) |
@@ -393,7 +396,7 @@ Result:
 
 Another simpliest object is text. If you need to quickly display something in text form, then this widget is created for you. When you change the text, its width is automatically calculated to the desired value.
 
-Example of implementation:
+###Example
 ```lua
 local GUI = require("GUI")
 
@@ -431,7 +434,7 @@ A text label is an advanced version of the GUI.**text** that supports various al
 | ------ | ------ | ------ |
 | *function* | :**setAlignment**(*enum* horizontalAlignment, *enum* verticalAlignment): *table* label| Choose a text display option for label boundaries |
 
-Example of implementation:
+###Example
 
 ```lua
 local GUI = require("GUI")
@@ -477,7 +480,7 @@ This object has following properties:
 | ------ | ------ | ------ |
 | *table* | .**image**| Table with pixel data of loaded image |
 
-Example of implementation:
+###Example
 
 ```lua
 local image = require("Image")
@@ -538,7 +541,7 @@ This object has following properties:
 | *float* | .**animationDuration**| Duration of the animation of the button when the animation is enabled. The default value is **0.2** |
 | *callback-function* | .**onTouch**()| If this method exists, it is called after clicking on the button |
 
-Example of implementation:
+###Example
 
 ```lua
 local GUI = require("GUI")
@@ -609,7 +612,7 @@ This object has following properties:
 | *table* | .**minimize** | Pointer to an yellow button object |
 | *table* | .**maximize** | Pointer to an green button object |
 
-Example of implementation:
+###Example
 
 ```lua
 local GUI = require("GUI")
@@ -665,7 +668,7 @@ This object has following properties:
 | *callback-function* | .**validator**(*string* text) | The function that is called after the text is entered in the input field. If it returns **true**, the text in the text field will be changed to the entered text, otherwise the entered data will be ignored |
 | *callback-function* | .**onInputFinished**() | The function that is called after entering data in the input field: it's a handy thing if you want to do something after entering text. If the object has .**validator** function, and if the text does not pass the check through it, then .**onInputFinished** will not be called |
 
-Example of implementation:
+###Example
 
 ```lua
 local GUI = require("GUI")
@@ -718,7 +721,7 @@ This object has following properties:
 | *float* [0.0, 1.0] | .**scrollSensivity** | Determines how big part of content must be scrolled using mouse wheel. Note that property works as percentage, not pixels. The default value is **0.05** |
 | *callback-function* | .**onScroll**() | This function will be called after value changing by mouse wheel |
 
-Example of implementation:
+###Example
 
 ```lua
 local GUI = require("GUI")
@@ -765,7 +768,7 @@ This object has following properties:
 | *function* | :**setState**(*boolean* state)| Change switch state to specified one |
 | *callback-function* | .**onStateChanged**()| This function will be called when switch state is changed |
 
-Example of implementation:
+###Example
 
 ```lua
 local GUI = require("GUI")
@@ -813,7 +816,7 @@ This object has following properties:
 | *table* | .**switch**| Pointer to switch child object |
 | *table* | .**label**| Pointer to label child object |
 
-Example of implementation:
+###Example
 
 ```lua
 local GUI = require("GUI")
@@ -854,7 +857,7 @@ This object has following properties:
 | ------ | ------ | ------ |
 | *callback-function* | .**onColorSelected**() | This function will be called after choosing color from palette |
 
-Example of implementation:
+###Example
 
 ```lua
 local GUI = require("GUI")
@@ -910,7 +913,7 @@ This object has following properties:
 | *function* | :**setMargin**(*int* horizontalMargin, *int* verticalMargin): *table* list| Set margin in pixels depending on the current **alignment** of List |
 | *function* | :**getMargin**(): *int* row, *int* horizontalMargin, *int* verticalMargin | Get current margins in pixels of List |
 
-Example of implementation:
+###Example
 
 ```lua
 local GUI = require("GUI")
@@ -969,7 +972,7 @@ This object has following properties:
 | *function* | :**addItem**(*string* text[, *int* color]): *table* item | Add a new item to Menu. You can specify .**onTouch**() function to item if desired |
 | *function* | :**addContextMenu**(*string* text[, *int* color]): *table* contextMenu | Add a context menu to this menu. The behavior of returned object is the same as GUI.**addContextMenu**(...): *table* contextMenu |
 
-Example of implementation:
+###Example
 
 ```lua
 local GUI = require("GUI")
@@ -1035,7 +1038,7 @@ This object has following properties:
 | *function* | :**clear**()| Remove all items |
 | *function* | :**count**(): *int* count| Get items count |
 
-Example of implementation:
+###Example
 
 ```lua
 local GUI = require("GUI")
@@ -1082,7 +1085,7 @@ This object has following properties:
 | *callback-function* | .**onResize**(*int* dragWidth, *int* dragHeight) | This function is called while moving the mouse pointer with the left button pressed on the resizer. Two parameters are the distance traveled by the mouse pointer |
 | *callback-function* | .**onResizeFinished**() | This function is called after you stop moving the mouse pointer over the resizer |
 
-Example of implementation:
+###Example
 
 ```lua
 local GUI = require("GUI")
@@ -1143,7 +1146,7 @@ This object has following properties:
 | ------ | ------ | ------ |
 | *int* | .**value**| Current progressbar value |
 
-Example of implementation:
+###Example
 
 ```lua
 local GUI = require("GUI")
@@ -1199,7 +1202,7 @@ This object has following properties:
 | *callback-function* | .**onItemSelected**(*string* path) | This function is called when some item was selected |
 | *callback-function* | .**onItemExpanded**(*string* path) | This function is called when some directory was expanded |
 
-Example of implementation:
+###Example
 
 ```lua
 local GUI = require("GUI")
@@ -1266,7 +1269,7 @@ This object has following properties:
 | *function* | :**setMode**( *enum* IOMode, *enum* showMode ) | This is method for setting window mode. First parameter is needed to tell window what to do: to open or to save items. It can be GUI.**IO_MODE_OPEN**, GUI.**IO_MODE_SAVE** or GUI.**IO_MODE_BOTH**. The second one is needed to setting showing mode. It can be GUI.**IO_MODE_FILE**, GUI.**IO_MODE_DIRECTORY** or GUI.**IO_MODE_BOTH** |
 | *function* | :**addExtensionFilter**( *string* extension )| Add a filter to the specified file extension. After that, only files witch specified extension well be able to be selected |
 
-Example of implementation:
+###Example
 
 ```lua
 local GUI = require("GUI")
@@ -1322,7 +1325,7 @@ This object has following properties:
 | *table* | .**highlights** | Table with highlights |
 | *boolean* | .**syntaxHighlight** | Variable to set syntax highlighting |
 
-Example of implementation:
+###Example
 
 ```lua
 local GUI = require("GUI")
@@ -1379,7 +1382,7 @@ Result:
 
 This object is intended for the sorted display of data in the form of a two-dimensional graph with the signed coordinate axis. Both positive and negative values are supported, but the axes are always located on the left and the bottom edges of the object.
 
-Example of implementation:
+###Example
 
 ```lua
 local GUI = require("GUI")
@@ -1423,7 +1426,7 @@ This object has following properties:
 | *function* | :**fill**( *int* x, *int* y, *int* width, *int* height, *boolean* state, *int* color ) | Works similarly to the :**set**() method, however it allows editing entire canvas |
 | *function* | :**clear**() | Clear canvas content |
 
-Example of implementation:
+###Example
 ```lua
 local GUI = dofile("/lib/GUI.lua")
 
@@ -1497,7 +1500,7 @@ This object has following properties:
 | *callback-function* | .**onTouch**( )| This function is called after touching scrollBar. It's .**value** will be calculated automatically |
 | *callback-function* | .**onScroll**( )| This function is called on scrolling via mouse. Object .**value** will be changed by .**onScrollValueIncrement** |
 
-Example of implementation:
+###Example
 
 ```lua
 local GUI = require("GUI")
@@ -1562,7 +1565,7 @@ This object has following properties:
 | *function* | :**scrollToEnd**(): *table* textBox| Scroll textBox to end |
 | *function* | :**setAlignment**(*enum* horizontalAlignment, *enum* verticalAlignment): *table* textBox| Choose a text display option for textBox boundaries |
 
-Example of implementation:
+###Example
 
 ```lua
 local GUI = require("GUI")
@@ -1606,7 +1609,7 @@ This object has following properties:
 | *boolean* | .**active** | Enables or disables progress indicator **active** state |
 | *function* | :**roll**() | Performs a roll operation when indicator circle will be turned to a next iteration. It's visible only in **active** state |
 
-Example of implementation:
+###Example
 ```lua
 
 local GUI = require("GUI")
@@ -1669,6 +1672,64 @@ Result:
 
 ![](https://i.imgur.com/JNqzBza.gif)
 
+### GUI.**blurredPanel**(x, y, width, height, radius, [blendColor, blendTransparency]) extends GUI.**object**
+| Type | Parameter | Description |
+| ------ | ------ | ------ |
+| *int* | x | Panel coordinate by x-axis |
+| *int* | y | Panel coordinate by y-axis |
+| *int* | width| Panel width |
+| *int* | height| Panel height |
+| *int* | radius| Background blur radius |
+| [ *int* | blendColor]| Optional blending color that is applied after blurring |
+| [ *float [0.0; 1.0]* | blendTransparency] | Optional transparency of **blendColor** |
+
+Panel that applies blur effect to background pixels and, optionally, a blend color. The result is is very similar to Microsoft AcryllicBrush for Windows 10.
+
+Please note that this widget is **extremely slow** and requires **lot of RAM**. It should be used only for high-end computers (servers with 4x Tier3 RAM modules are preferred)
+
+### Example
+
+```lua
+local GUI = require("GUI")
+local image = require("Image")
+
+--------------------------------------------------------------------------------
+
+local workspace = GUI.workspace()
+
+-- Loading image and adding it as background for blur demo
+workspace:addChild(GUI.image(1, 1, image.load("3.pic")))
+
+-- Adding blurredPanel widget
+local blurredPanel = workspace:addChild(GUI.blurredPanel(1, 1, 60, 20, 3, 0x000000, 1.0))
+
+-- Moving it to center of workspace
+blurredPanel.localX, blurredPanel.localY = math.floor(workspace.width / 2 - blurredPanel.width / 2), math.floor(workspace.height / 2 - blurredPanel.height / 2)
+
+-- Adding sliders for controlling radius and blending color transparency
+local radiusSlider = workspace:addChild(GUI.slider(blurredPanel.localX + 2, blurredPanel.localY + 1, blurredPanel.width - 4, 0x66DB80, 0x0, 0xFFFFFF, 0xAAAAAA, 1, 10, blurredPanel.radius, false, "Radius: ", " px"))
+radiusSlider.roundValues = true
+radiusSlider.onValueChanged = function()
+	blurredPanel.radius = math.floor(radiusSlider.value)
+	workspace:draw()
+end
+
+local transparencySlider = workspace:addChild(GUI.slider(blurredPanel.localX + 2, blurredPanel.localY + 3, blurredPanel.width - 4, 0x66DB80, 0x0, 0xFFFFFF, 0xAAAAAA, 0, 1, blurredPanel.transparency, false, "Transparency: ", " px"))
+transparencySlider.onValueChanged = function()
+	blurredPanel.transparency = transparencySlider.value
+	workspace:draw()
+end
+
+--------------------------------------------------------------------------------
+
+workspace:draw()
+workspace:start()
+```
+
+Result:
+
+![](https://i.imgur.com/SReAADj.gif)
+
 # Ready-to-use containers
 
 There are various containers listed below that support all features of GUI.**container**, however they have a special functional and methods
@@ -1716,7 +1777,7 @@ This object has following properties:
 | *function* | :**setFitting**(*int* column, *int* row, *int* horizontalFitting, *int* verticalFitting[, *int* horizontalOffset, *int* verticalOffset] ): *table* layout | Assign the specified grid cell automatic resizing of child objects by horizonal, vertical or both directions. By default new child sizes will be equal the cell size. If optional parameters are specified, then it is possible to set an size reducing, i.e. the size of objects will be equal to **Cell size - Offset value** |
 | *function* | :**update**(): *table* layout | Forcibly recalculate child objects position. By default this function is being called automatically, but in some cases it can be helful |
 
-Example of implementation:
+###Example
 
 ```lua
 local image = require("Image")
@@ -1925,7 +1986,7 @@ This object has following properties:
 | *table* | .**submitButton**| A pointer to submit GUI.**button** object |
 | *table* | .**cancelButton**| A pointer to cancel GUI.**button** object |
 
-Example of implementation:
+###Example
 ```lua
 local GUI = require("GUI")
 
@@ -1962,7 +2023,7 @@ The library has several methods that can simplify the development of programs. F
 
 This method displays a debug window with text information. The line that is too long will be automatically wrapped. If parameter is a table, then it will be automatically serialized. To close the window, you must hit the Return key or click on the "OK" button
 
-Example of implementation:
+###Example
 
 ```lua
 local screen = require("Screen")
@@ -2007,7 +2068,7 @@ This object has following properties:
 | *function* | :**addSubMenuItem**(*string* text[, *boolean* disabled]): *table* contextMenu| Add another context menu to this context menu. The returned menu object is independent and supports all the methods described above  |
 | *callback-function* | .**onMenuClosed**(*int* selectedIndex)| This function is called after user selects a menu item or closes it. If an element has been selected, this function will have and selected item index as a parameter |
 
-Example of implementation:
+###Example
 
 ```lua
 local GUI = require("GUI")
@@ -2074,7 +2135,7 @@ This object has following properties:
 | *table* | .**filesystemDialog** | Pointer to internal filesystemDialog object |
 | *function* | :**show**() | This method will update internal file list and start drop-down animation. After that dialog will be available for user interactions |
 
-Example of implementation:
+###Example
 
 ```lua
 local GUI = require("GUI")
@@ -2121,7 +2182,7 @@ This object has following properties:
 | *table* | .**layout** | Pointer to background layout object. Doesn't exists if **addLayout** parameter is set to **false** |
 | *table* | .**label** | Pointer to title label object. Doesn't exists if **title** parameter is **nil** |
 
-Example of implementation:
+###Example
 
 ```lua
 local GUI = require("GUI")
@@ -2162,7 +2223,7 @@ Result:
 
 This method allows you to highlight specified string and draw the result to screen buffer using specified syntax patterns and specified color scheme. This library already comes with a set of patterns and color scheme for Lua syntax (see **Constants**), however you can easily write your own for any other programming language if you wish.
 
-Example of implementation:
+###Example
 
 ```lua
 local GUI = require("GUI")
