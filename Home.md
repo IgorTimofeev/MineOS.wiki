@@ -47,3 +47,4 @@ MineOS has been developed for several years by a small, but cohesive group of pe
 - 06Games, [github.com/06Games](https://github.com/06Games)
 - Xenia Mazneva, [vk.com/id5564402](https://vk.com/id5564402)
 - Yana Dmitrieva, [vk.com/id155326634](https://vk.com/id155326634)
+- CoolCat467, [github.com/CoolCat467](https://github.com/CoolCat467)
