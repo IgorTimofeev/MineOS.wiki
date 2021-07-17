@@ -1,5 +1,6 @@
 
 
+
 This library implements its own image format for OpenComputers with a simple lossless compression algorithm. It allows you to load and save pictures in .pic format, as well as to perform simple operations like string serialization/de-serialization/scaling/transforming.
 
 ## How does it work inside?
@@ -92,7 +93,7 @@ image.fromString([[A03200BEAA0051...]])
 }
 ```
 
-## Image processing
+## Manual pixels manipulation
 
 ### image.**getWidth**(*table* picture): *int* width
 
@@ -138,3 +139,78 @@ If optional `random` argument is **true**, then every pixel data (except of tran
 ### image.**copy**(*table* picture): *table* copy
 
 Performs deep copy of all pixel data of given `picture` and returns it as new picture. Of course, RAM usage will be doubled in this case
+
+## Convolution filters
+
+### image.**convolve**(*table* picture, *table* kernel): *table* processedPicture
+
+Applies convolution `kernel` to given `picture` and returns processed picture as result. Note: because of presudographical concept of OpenComputers, foreground color and symbol will be set to `0x000000` and `" "` respectively
+
+Every `kernel` is a **one-dismensional** table with first element belongs to  its **two-dismensional** row size. For example, 3x3 identity kernel table should look like that:
+
+```lua
+{
+  -- Row size
+  3,
+  -- Data
+  1, 0, 0
+  0, 1, 0,
+  0, 0, 1
+}
+```
+
+  If you want to develop your own kernel generator, make sure that first element exists. You can read about convolution process and kernels [here](https://en.wikipedia.org/wiki/Kernel_(image_processing))
+
+### image.**getGaussianBlurKernel**(*int* radius, *float [0.0; 1.0]* strength): *table* convolutionKernel
+
+Creates new instance of gaussian blur kernel that can be applied to image using image.**convolve**() method. There are 2 parameters: `radius` represents how blurry  result will be, and `strength` represents how blurred result will differ from original image
+
+### Example
+
+First, we need to load the example picture and draw it on the screen using [screen](https://github.com/IgorTimofeev/MineOS/wiki/Screen-API) library:
+
+```lua
+-- Import libraries
+local image = require("Image")
+local screen = require("Screen")
+
+----------------------------------------------------------------------
+
+-- Clear old screen data with black color
+screen.clear(0x0)
+-- Load picture from disk
+local picture = image.load("Example.pic")
+-- Draw loaded picture on screen
+screen.drawImage(1, 1, picture)
+-- Update screen buffers forcely to show changes
+screen.update(true)
+```
+
+![](https://i.imgur.com/KiY3xjj.png?1)
+
+As you can see, a nice raspberry basket shows on screen without any effects applied to the picture. Now let's use a convolution function and apply the blur effect:
+
+```lua
+-- Import libraries
+local image = require("Image")
+local screen = require("Screen")
+
+----------------------------------------------------------------------
+
+-- Clear old screen data with black color
+screen.clear(0x0)
+-- Load original picture from disk
+local picture = image.load("Example.pic")
+-- Create new gaussian blur convolution kernel with radius 5
+local kernel = image.getGaussianBlurKernel(5, 1)
+-- Apply blur filter
+picture = image.convolve(picture, kernel)
+-- Draw filtered picture on screen
+screen.drawImage(1, 1, picture)
+-- Update screen buffers forcely to show changes
+screen.update(true)
+```
+
+![](https://i.imgur.com/ZTJTrqt.png?1)
+
+Of course, some details were lost due to the limitations of the OpenComputers palette with 256 colors, as well as due to the pseudo-graphic system, but this still good enough for demonstration
