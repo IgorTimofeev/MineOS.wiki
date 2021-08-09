@@ -4,7 +4,7 @@
 
 This is a multifunctional user interface library, especially designed and optimized for low-performance computers. You can realize all of your most perverted fantasies using it: from regular buttons, sliders and charts to complex animated interfaces. Extreme performance of the library is achieved by using double buffering and complex color grouping and processing algorithms.
 
-MineOS and every its application is created using this library:
+MineOS and every one of its applications are created using this library:
 
 ![](https://i.imgur.com/Ki5bX0I.gif)
 
