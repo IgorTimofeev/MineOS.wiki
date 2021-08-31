@@ -45,7 +45,7 @@ You can specify an `interval`  in seconds between each run of given handler. By 
 You can also specify number of `times` that given handler will be run before being removed automatically. By default it's set to `infinity`.
 
 ```lua
-event.addHandler(function(e1, e2, e3, e4))
+event.addHandler(function(e1, e2, e3, e4)
   if e1 == "key_down" and e4 == 28 then
     -- Do someting every Return key press
   end
@@ -55,7 +55,7 @@ event.addHandler(function()
   -- Do someting every 5 seconds
 end, 5)
 
-event.addHandler(function())
+event.addHandler(function()
   -- Do someting every 5 seconds 10 times
 end, 5, 10)
 
