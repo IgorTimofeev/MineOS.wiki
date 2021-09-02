@@ -41,6 +41,7 @@ MineOS has been developed for several years by a small, but cohesive group of pe
 - Konstantin Mayakovskiy, [vk.com/id10069748](https://vk.com/id10069748)
 - Ruslan Isaev, [vk.com/id181265169](https://vk.com/id181265169)
 - Eugene8388608, [vk.com/id287247631](https://vk.com/id287247631)
+- Bs0Dd, [vk.com/id324195628](https://vk.com/id324195628)
 
 **Translators:**
 
