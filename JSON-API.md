@@ -1,5 +1,5 @@
 
-This library allows to simplify internet requests, to serialize Lua tables as POST-data, to perform URL-safe encoding, to instantly download or run files on HDD.
+This library allows to convert Lua objects to JSON strings and vice versa
 
 | Contents |
 | - |
