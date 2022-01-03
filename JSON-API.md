@@ -36,7 +36,7 @@ Result:
 > "{
  \"testString\": \"hello world\",
   \"testTable\": {
-   \ "testArray\": [
+   \"testArray\": [
 	  1,
 	  2,
 	  3
