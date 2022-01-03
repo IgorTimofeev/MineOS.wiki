@@ -48,7 +48,7 @@ Result:
 }
 ```
 
-### internet.**decode**(*string* data): *mixed* result
+### json.**decode**(*string* data): *mixed* result
 
 Attempts to interpret given `data` string as JSON object and convert it to Lua type
 
