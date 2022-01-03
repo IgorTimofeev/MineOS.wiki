@@ -25,7 +25,7 @@ json.encode({
     testArray = [1, 2, 3]
     testNumber = 123,
     testBool = true,
-    testNil = nil,
+    testNil = nil
   }
 })
 ```
@@ -43,7 +43,7 @@ Result:
     ],
     \"testNumber\": 123,
     \"testBool\": true,
-    \"testNil\": nil
+    \"testNil\": null
   }
 }"
 ```
