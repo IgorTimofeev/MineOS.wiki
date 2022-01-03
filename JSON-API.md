@@ -33,19 +33,19 @@ json.encode({
 Result:
 
 ```lua
-> {
- "testString": "hello world",
-  "testTable": {
-    "testArray": [
+> "{
+ \"testString\": \"hello world\",
+  \"testTable\": {
+   \ "testArray\": [
 	  1,
 	  2,
 	  3
     ],
-    "testNumber": 123,
-    "testBool": true,
-    "testNil": nil
+    \"testNumber\": 123,
+    \"testBool\": true,
+    \"testNil\": nil
   }
-}
+}"
 ```
 
 ### json.**decode**(*string* data): *mixed* result
@@ -55,7 +55,7 @@ Attempts to interpret given `data` string as JSON object and convert it to Lua t
 Example:
 
 ```lua
-json.decode("{
+json.decode({
   \"test\": 123,
   \"hello\": \"world\"
 }")
@@ -64,8 +64,8 @@ json.decode("{
 Result:
 
 ```lua
-> "{
+> {
  test = 123,
- hell = "world"
-}"
+ hello = "world"
+}
 ```
