@@ -4,7 +4,7 @@ This library allows to simplify internet requests, to serialize Lua tables as PO
 | Contents |
 | - |
 | [json.encode](#jsonencodemixed-data-string-result) |
-| [json.decode](#jsonencodestring-data-mixed-result) |
+| [json.decode](#jsondecodestring-data-mixed-result) |
 
 ### json.**encode**(*mixed* data): *string* result
 
