@@ -2,6 +2,7 @@
 
 
 
+
 This is a multifunctional user interface library, especially designed and optimized for low-performance computers. You can realize all of your most perverted fantasies using it: from regular buttons, sliders and charts to complex animated interfaces. Extreme performance of the library is achieved by using double buffering and complex color grouping and processing algorithms.
 
 MineOS and every one of its applications are created using this library:
@@ -238,7 +239,7 @@ Every workspace has following properties:
 | *function* | :**start**([*float* delay]) | Run the event processing for this container and analyse events for all it's child objects. The  **delay** parameter is similar to computer.**pullSignal** one |
 | *function* | :**stop**() | Stop processing events for this container |
 | *function* | :**consumeEvent**() | Consume currently processing event and skip it's handling for rest unprocessed child objects |
-| *function* | :**draw**(*boolean* force) | This method behaviour is similar to any object.**draw**, but after drawing workspace widgets it will also render changed pixels from buffer to computer screen. Most of the time you should use it to draw any changed visual data of your workspace |
+| *function* | :**draw**([*boolean* force = false]) | This method works like similar to container:**draw**(). First, it will draw every child object of workspace to screen buffer. Then it will render changed pixels from buffer to physical computer screen. In short words, call it every time **when you need to see** visual updates. The optional `force` argument tells screen buffer to draw *all* pixels, not just *changed* pixels. It is useful for work with legacy applications that uses GPU directly without screen buffer concept, but in 99% cases you won't need it |
 
 Below is a classic example of the implementation of the workspace:
 
