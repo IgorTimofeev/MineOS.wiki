@@ -1,5 +1,5 @@
 # Troubleshooting!
-Hello ^w^ welcome too the troubleshooting guide!
+Hello ^w^ welcome to the troubleshooting guide!
 If something goes wrong, check out THIS guide!
 
 
