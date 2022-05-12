@@ -1,7 +1,8 @@
 
+
 This is library for efficient usage of GPU resources and rendering data on screen as fast as possible. MineOS, it's software and internal interface libraries are based on screen library.
 
-It's main concept is very simple: there are 6 tables stored in the RAM and containing information about pixels on the screen. The first 3 tables stores what is displayed at the moment, and the other 3 tables - what user is drawi
+It's main concept is very simple: there are 6 tables stored in the RAM and containing information about pixels on the screen. The first 3 tables stores what is displayed at the moment, and the other 3 tables - what user is drawing at the moment
 
 This is library for efficient usage of GPU resources and rendering data on screen as fast as possible. MineOS, it's software and internal interface libraries are based on screen library.
 
@@ -17,13 +18,22 @@ In addition, this library doesn't access any component table directly, replacing
 
 | Contents |
 | - |
-| [Main methods](#main-methods) |
+| [Components bindings](#components-bindings) |
+| [  screen.setGPUAddress](#screensetgpuaddressstring-address) |
+| [  screen.getGPUAddress](#screengetgpuaddress-string-address) |
+| [  screen.setScreenAddress](#screensetscreenaddressstring-address) |
+| [  screen.getScreenAddress](#screengetscreenaddress-string-address) |
+| [Screen resolution](#screen-resolution) |
 | [  screen.getResolution](#screengetresolution-int-width-int-height) |
 | [  screen.setResolution](#screensetresolutionint-width-int-height) |
-| [  screen.setGPUProxy](#screensetgpuproxytable-proxy) |
-| [  screen.getGPUProxy](#screengetgpuproxy-table-gpuproxy) |
-| [  screen.bind](#screenbindstring-address) |
-| [Rendering methods](#rendering-methods) |
+| [  screen.getMaxResolution](#screengetmaxresolution-int-width-int-height) |
+| [  screen.getScreenAspectRatio](#screengetscreenaspectratio-int-width-int-height) |
+| [  screen.getScaledResolution](#screengetscaledresolutionfloat-scale-int-width-int-height) |
+| [Color depth](#color-depth) |
+| [  screen.setColorDepth](#screensetcolorint-depth) |
+| [  screen.getColorDepth](#screengetcolordepth-int-depth) |
+| [  screen.getMaxColorDepth](#screengetmaxcolordepth-int-depth) |
+| [Rendering](#rendering) |
 | [  screen.update](#screenupdateboolean-force) |
 | [  screen.setDrawLimit](#screensetdrawlimitint-x1-int-y1-int-x2-int-y2) |
 | [  screen.getDrawLimit](#screengetdrawlimit-int-x1-int-y1-int-x2-int-y2) |
@@ -53,29 +63,63 @@ In addition, this library doesn't access any component table directly, replacing
 | [  screen.getNewFrameTables](#screengetnewframetables-table-newframebackgrounds-table-newframeforegrounds-table-newframesymbols) |
 | [Practical example](#practical-example) |
 
-# Main methods
+# Components bindings
+
+### screen.**setGPUAddress**(*string* address)
+
+Sets the GPU component address that sould be used for drawing operations. Content of buffer will be cleared with black pixels and whitespace symbol
+
+### screen.**getGPUAddress**(): *string* address
+
+Returns address of currently used GPU component
+
+### screen.**setScreenAddress**(*string* address)
+
+Binds GPU used by library to given screen component address. Content of buffer will be cleared with black pixels and whitespace symbol
+
+### screen.**getScreenAddress**(): *string* address
+
+Returns address of currently bound screen
+
+# Screen resolution
 
 ### screen.**getResolution**(): *int* width, *int* height
 
-Returns screen buffer resolution. There's also **screen.getWidth**() and **screen.getHeight**() methods for your convenience.
+Returns screen buffer resolution. There's also **screen.getWidth**() and **screen.getHeight**() methods for your convenience
 
 ### screen.**setResolution**(*int* width, *int* height)
 
-Sets screen buffer and GPU resolution. Content of buffer will be cleared with black pixels and whitespace symbol.
+Sets screen buffer and GPU resolution. Content of buffer will be cleared with black pixels and whitespace symbol
 
-### screen.**setGPUProxy**(*table* proxy)
+### screen.**getMaxResolution**(): *int* width, *int* height
 
-Sets the GPU component proxy is used by library to given one. Content of buffer will be cleared with black pixels and whitespace symbol.
+Returns largets suported screen resolution
 
-### screen.**getGPUProxy**(): *table* GPUProxy
+### screen.**setScreenAspectRatio**(): *int* width, *int* height
 
-Returns a pointer to currently bound GPU component proxy.
+Returns multiblock screen sturcture size in *blocks*
 
-### screen.**bind**(*string* address)
+### screen.**getScaledResolution**([ *float [0.1; 1.0]* scale ]): *int* width, *int* height
 
-Binds GPU used by library to given screen component address. Content of buffer will be cleared with black pixels and whitespace symbol.
+Returns "best" screen resolution that can be fitted on multiblock screen structure with smallest possible "black lines" size. Optional `scale` argument will apply multiplication factor when while calculating result.  You can use result like this:
 
-# Rendering methods
+![1](https://i.imgur.com/pTrxqrT.png)
+
+# Color depth
+
+### screen.**setColorDepth**(*int* depth)
+
+Sets currenlty used GPU color depth
+
+### screen.**getColorDepth**(): *int* depth
+
+Returns currenlty used GPU color depth
+
+### screen.**getMaxColorDepth**()): *int* depth
+
+Returns largest supported GPU color depth
+
+# Rendering
 
 ### screen.**update**([*boolean* force])
 
