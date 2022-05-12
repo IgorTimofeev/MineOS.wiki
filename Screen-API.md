@@ -16,53 +16,6 @@ The price of such speed is an increased consumption of RAM. To minimize it, libr
 
 In addition, this library doesn't access any component table directly, replacing them with constants aliases and avoiding calculation of table hashes: for example, instead of instead of **gpu.setBackground**(...) library uses internal **GPUSetBackground**(...) function. With a competent implementation, this extremely increases performance without overloading Lua GC.
 
-| Contents |
-| - |
-| [Components bindings](#components-bindings) |
-| [  screen.setGPUAddress](#screensetgpuaddressstring-address) |
-| [  screen.getGPUAddress](#screengetgpuaddress-string-address) |
-| [  screen.setScreenAddress](#screensetscreenaddressstring-address) |
-| [  screen.getScreenAddress](#screengetscreenaddress-string-address) |
-| [Screen resolution](#screen-resolution) |
-| [  screen.getResolution](#screengetresolution-int-width-int-height) |
-| [  screen.setResolution](#screensetresolutionint-width-int-height) |
-| [  screen.getMaxResolution](#screengetmaxresolution-int-width-int-height) |
-| [  screen.getScreenAspectRatio](#screengetscreenaspectratio-int-width-int-height) |
-| [  screen.getScaledResolution](#screengetscaledresolutionfloat-scale-int-width-int-height) |
-| [Color depth](#color-depth) |
-| [  screen.setColorDepth](#screensetcolorint-depth) |
-| [  screen.getColorDepth](#screengetcolordepth-int-depth) |
-| [  screen.getMaxColorDepth](#screengetmaxcolordepth-int-depth) |
-| [Rendering](#rendering) |
-| [  screen.update](#screenupdateboolean-force) |
-| [  screen.setDrawLimit](#screensetdrawlimitint-x1-int-y1-int-x2-int-y2) |
-| [  screen.getDrawLimit](#screengetdrawlimit-int-x1-int-y1-int-x2-int-y2) |
-| [  screen.copy](#screencopyint-x-int-y-int-width-int-height-table-pixeldata) |
-| [  screen.paste](#screenpasteint-x-int-y-int-pixeldata) |
-| [  screen.set](#screensetint-x-int-y-24-bit-int-background-24-bit-int-foreground-string-symbol) |
-| [  screen.get](#screengetint-x-int-y-24-bit-int-background-24-bit-int-foreground-string-symbol) |
-| [  screen.drawRectangle](#screendrawrectangleint-x-int-y-int-width-int-height-24-bit-int-background-24-bit-int-foreground-string-symbol-float-00-10-transparency) |
-| [  screen.clear](#screenclear24-bit-int-color-float-00-10-transparency) |
-| [  screen.drawText](#screendrawtextint-x-int-y-24-bit-int-color-string-text-float-00-10-transparency) |
-| [  screen.drawImage](#screendrawimageint-x-int-y-table-picture) |
-| [  screen.drawLine](#screendrawlineint-x1-int-y1-int-x2-int-y2-24-bit-int-background-24-bit-int-foreground-string-symbol) |
-| [  screen.drawEllipse](#screendrawellipseint-centerx-int-centery-int-radiusx-int-radiusy-24-bit-int-foreground-string-symbol) |
-| [  screen.blur](#screenblurint-x-int-y-int-width-int-height-int-radius-24-bit-int-blendcolor-float-00-10-transparency) |
-| [Semi-pixel rendering methods](#semi-pixel-rendering-methods) |
-| [  screen.semiPixelSet](#screensemipixelsetint-x-int-y-24-bit-int-color) |
-| [  screen.drawSemiPixelRectangle](#screendrawsemipixelrectangleint-x-int-y-int-width-int-height-24-bit-int-color) |
-| [  screen.drawSemiPixelLine](#screendrawsemipixellineint-x1-int-y1-int-x2-int-y2-24-bit-int-color) |
-| [  screen.drawSemiPixelEllipse](#screendrawsemipixelellipseint-centerx-int-centery-int-radiusx-int-radiusy-24-bit-int-color) |
-| [  screen.drawSemiPixelCurve](#screendrawsemipixelcurvetable-points-24-bit-int-color-float-accuracy) |
-| [Auxiliary methods](#auxiliary-methods) |
-| [  screen.flush](#screenflushint-width-int-height) |
-| [  screen.getIndex](#screengetindexint-x-int-y-int-index) |
-| [  screen.rawSet](#screenrawsetint-index-24-bit-int-background-24-bit-int-foreground-string-symbol) |
-| [  screen.rawGet](#screenrawgetint-index-24-bit-int-background-24-bit-int-foreground-string-symbol) |
-| [  screen.getCurrentFrameTables](#screengetcurrentframetables-table-currentframebackgrounds-table-currentframeforegrounds-table-currentframesymbols) |
-| [  screen.getNewFrameTables](#screengetnewframetables-table-newframebackgrounds-table-newframeforegrounds-table-newframesymbols) |
-| [Practical example](#practical-example) |
-
 # Components bindings
 
 ### screen.**setGPUAddress**(*string* address)
