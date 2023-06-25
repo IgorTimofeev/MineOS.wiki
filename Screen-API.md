@@ -26,9 +26,9 @@ Sets the GPU component address that sould be used for drawing operations. Conten
 
 Returns address of currently used GPU component
 
-### screen.**setScreenAddress**(*string* address)
+### screen.**setScreenAddress**(*string* address, [*boolean* reset])
 
-Binds GPU used by library to given screen component address. Content of buffer will be cleared with black pixels and whitespace symbol
+Binds GPU used by library to given screen component address. Content of buffer will be cleared with black pixels and whitespace symbol. The optional parameter `reset` will also reset the screen resolution to the maximum
 
 ### screen.**getScreenAddress**(): *string* address
 
@@ -48,7 +48,7 @@ Sets screen buffer and GPU resolution. Content of buffer will be cleared with bl
 
 Returns largets suported screen resolution
 
-### screen.**setScreenAspectRatio**(): *int* width, *int* height
+### screen.**getScreenAspectRatio**(): *int* width, *int* height
 
 Returns multiblock screen sturcture size in *blocks*
 
