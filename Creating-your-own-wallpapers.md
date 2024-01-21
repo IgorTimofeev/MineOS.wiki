@@ -21,26 +21,26 @@ local backgroundColor = 0x0F0F0F
 local pointColor = 0xFFFFFF
 
 return {
-    draw = function(wallpaper)
-        -- Spawning points
-        table.insert(points, {
-            x = math.random(0, wallpaper.width  - 1),
-            y = math.random(0, wallpaper.height - 1)
-        })
+  draw = function(wallpaper)
+    -- Spawning points
+    table.insert(points, {
+      x = math.random(0, wallpaper.width  - 1),
+      y = math.random(0, wallpaper.height - 1)
+    })
 
-        -- Remove out of limit points
-        if #points > limit then
-            table.remove(points, 1, #points - limit)
-        end
+    -- Remove out of limit points
+    if #points > limit then
+      table.remove(points, 1, #points - limit)
+    end
 
-        -- Clearing area
-        screen.drawRectangle(wallpaper.x, wallpaper.y, wallpaper.width, wallpaper.height, backgroundColor, 0, " ")
+    -- Clearing area
+    screen.drawRectangle(wallpaper.x, wallpaper.y, wallpaper.width, wallpaper.height, backgroundColor, 0, " ")
 
-        -- Drawing points
-        for i = 1, #points do
-            screen.set(wallpaper.x + points[i].x, wallpaper.y + points[i].y, pointColor, 0, " ")
-        end
-    end 
+    -- Drawing points
+    for i = 1, #points do
+      screen.set(wallpaper.x + points[i].x, wallpaper.y + points[i].y, pointColor, 0, " ")
+    end
+  end 
 }
 ```
 
