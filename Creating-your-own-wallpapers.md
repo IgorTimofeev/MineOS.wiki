@@ -62,58 +62,58 @@ local configPath = filesystem.path(system.getCurrentScript()) .. "Config.cfg"
 
 -- Read config if it exists or create default one otherwise
 local config =
-	filesystem.exists(configPath) and
-	filesystem.readTable(configPath) or
-	{
-	    limit = 20,
-	    backgroundColor = 0x0F0F0F,
-	    pointColor = 0xFFFFFF
-	}
+  filesystem.exists(configPath) and
+  filesystem.readTable(configPath) or
+  {
+    limit = 20,
+    backgroundColor = 0x0F0F0F,
+    pointColor = 0xFFFFFF
+  }
 
 -- Create a function to save config table
 local function saveConfig()
-    filesystem.writeTable(configPath, config)
+  filesystem.writeTable(configPath, config)
 end
 
 local points = {}
 
 return {
-    draw = function(wallpaper)
-        -- Spawning points
-        table.insert(points, {
-            x = math.random(0, wallpaper.width  - 1),
-            y = math.random(0, wallpaper.height - 1)
-        })
+  draw = function(wallpaper)
+    -- Spawning points
+    table.insert(points, {
+      x = math.random(0, wallpaper.width  - 1),
+      y = math.random(0, wallpaper.height - 1)
+    })
 
-        -- Remove out of limit points
-        if #points > config.limit then
-            table.remove(points, 1, #points - config.limit)
-        end
-
-        -- Clearing area
-        screen.drawRectangle(wallpaper.x, wallpaper.y, wallpaper.width, wallpaper.height, config.backgroundColor, 0, " ")
-
-        -- Drawing points
-        for i = 1, #points do
-            screen.set(wallpaper.x + points[i].x, wallpaper.y + points[i].y, config.pointColor, 0, " ")
-        end
-    end,
-
-    configure = function(layout)
-        -- Add selector for the background color
-        layout:addChild(GUI.colorSelector(1, 1, 36, 3, config.backgroundColor, "Background color")).onColorSelected = function(_, selector)
-            config.backgroundColor = selector.color
-
-            -- Save config to file when parameter has changed
-            saveConfig()
-        end
-
-        -- Add selector for the point color
-        layout:addChild(GUI.colorSelector(1, 1, 36, 3, config.pointColor, "Point color")).onColorSelected = function(_, selector)
-            config.pointColor = selector.color
-            saveConfig()
-        end
+    -- Remove out of limit points
+    if #points > config.limit then
+      table.remove(points, 1, #points - config.limit)
     end
+
+    -- Clearing area
+    screen.drawRectangle(wallpaper.x, wallpaper.y, wallpaper.width, wallpaper.height, config.backgroundColor, 0, " ")
+
+    -- Drawing points
+    for i = 1, #points do
+      screen.set(wallpaper.x + points[i].x, wallpaper.y + points[i].y, config.pointColor, 0, " ")
+    end
+  end,
+
+  configure = function(layout)
+    -- Add selector for the background color
+    layout:addChild(GUI.colorSelector(1, 1, 36, 3, config.backgroundColor, "Background color")).onColorSelected = function(_, selector)
+      config.backgroundColor = selector.color
+
+      -- Save config to file when parameter has changed
+      saveConfig()
+    end
+
+    -- Add selector for the point color
+    layout:addChild(GUI.colorSelector(1, 1, 36, 3, config.pointColor, "Point color")).onColorSelected = function(_, selector)
+      config.pointColor = selector.color
+      saveConfig()
+    end
+  end
 }
 ```
 
