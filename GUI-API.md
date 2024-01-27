@@ -3,6 +3,7 @@
 
 
 
+
 This is a multifunctional user interface library, especially designed and optimized for low-performance computers. You can realize all of your most perverted fantasies using it: from regular buttons, sliders and charts to complex animated interfaces. Extreme performance of the library is achieved by using double buffering and complex color grouping and processing algorithms.
 
 MineOS and every one of its applications are created using this library:
@@ -12,57 +13,6 @@ MineOS and every one of its applications are created using this library:
 ![](http://i.imgur.com/tHAiTmF.gif)
 
 Let the abundance of text below not frighten you: this documentation has many illustrated examples with fully working code.
-
-| Contents |
-| - |
-| [Objects](#objects) |
-| [Focusing](#focusing) |
-| [Containers](#containers) |
-| [Workspaces](#workspaces) |
-| [Animations](#animations) |
-| [Constants](#constants) |
-| [Ready-to-use objects](#ready-to-use-objects) |
-| [  GUI.panel](#guipanelx-y-width-height-color-transparency-extends-guiobject) |
-| [  GUI.text](#guitextx-y-textcolor-text-extends-guiobject) |
-| [  GUI.label](#guilabelx-y-width-height-textcolor-text-extends-guiobject) |
-| [  GUI.image](#guiimage-x-y-loadedimage--extends-guiobject) |
-| [  GUI.button](#guibuttonx-y-width-height-buttoncolor-textcolor-buttonpressedcolor-textpressedcolor-text-extends-guiobject) |
-| [  GUI.actionButtons](#guiactionbuttonsx-y-fat-extends-guiobject) |
-| [  GUI.input](#guiinputx-y-width-height-backgroundcolor-textcolor-placeholdertextcolor-backgroundfocusedcolor-textfocusedcolor-text-placeholdertext-erasetextonfocus-textmask-extends-guiobject) |
-| [  GUI.slider](#guisliderx-y-width-primarycolor-secondarycolor-pipecolor-valuecolor-minimumvalue-maximumvalue-value-showcornervalues-currentvalueprefix-currentvaluepostfix-extends-guiobject) |
-| [  GUI.switch](#guiswitchx-y-width-primarycolor-secondarycolor-pipecolor-state-extends-guiobject) |
-| [  GUI.switchAndLabel](#guiswitchandlabelx-y-width-switchwidth-primarycolor-secondarycolor-pipecolor-textcolor-text-switchstate-extends-guicontainer) |
-| [  GUI.colorSelector](#guicolorselectorx-y-width-height-color-text-extends-guiobject) |
-| [  GUI.list](#guilistx-y-width-height-itemsize-spacing-backgroundcolor-textcolor-alternatebackgroundcolor-alternatetextcolor-backgroundselectedcolor-textselectedcolor-offsetmode-extends-guilayout) |
-| [  GUI.menu](#guimenux-y-width-backgroundcolor-textcolor-backgroundpressedcolor-textpressedcolor-backgroundtransparency-extends-guilayout) |
-| [  GUI.comboBox](#guicomboboxx-y-width-elementheight-backgroundcolor-textcolor-arrowbackgroundcolor-arrowtextcolor-extends-guiobject) |
-| [  GUI.resizer](#guiresizerx-y-width-height-resizercolor-arrowcolor-extends-guiobject) |
-| [  GUI.progressBar](#guiprogressbarx-y-width-primarycolor-secondarycolor-valuecolor-value-thin-showvalue-valueprefix-valuepostfix-extends-guiobject) |
-| [  GUI.filesystemTree](#guifilesystemtreex-y-width-height-backgroundcolor-directorycolor-filecolor-arrowcolor-backgroundselectioncolor-textselectioncolor-arrowselectioncolor-disabledcolor-scrollbarbackground-scrollbarforeground-showmode-selectionmode-extends-guiobject) |
-| [  GUI.filesystemChooser](#guifilesystemchooserx-y-width-height-backgroundcolor-textcolor-tipbackgroundcolor-tiptextcolor-initialtext-sumbitbuttontext-cancelbuttontext-placeholdertext-filesystemdialogmode-filesystemdialogpath-extends-guiobject) |
-| [  GUI.codeView](#guicodeviewx-y-width-height-fromsymbol-fromline-maximumlinelength-selections-highlights-syntaxpatterns-syntaxcolorscheme-syntaxhighlight-lines-extends-guiobject) |
-| [  GUI.chart](#guichartx-y-width-height-axiscolor-axisvaluecolor-axishelperscolor-chartcolor-xaxisvalueinterval-yaxisvalueinterval-xaxispostfix-yaxispostfix-fillchartarea-values-extends-guiobject) |
-| [  GUI.brailleCanvas](#guibraillecanvasx-y-width-height-extends-guiobject) |
-| [  GUI.scrollBar](#guiscrollbarx-y-width-height-backgroundcolor-foregroundcolor-minimumvalue-maximumvalue-value-shownvaluecount-onscrollvalueincrement-thinmode-extends-guiobject) |
-| [  GUI.textBox](#guitextboxx-y-width-height-backgroundcolor-textcolor-lines-currentline-horizontaloffset-verticaloffset-autowrap-autoheight-extends-guiobject) |
-| [  GUI.progressIndicator](#guiprogressindicatorx-y-passivecolor-primarycolor-secondarycolor-extends-guiobject) |
-| [  GUI.blurredPanel](#guiblurredpanelx-y-width-height-radius-blendcolor-blendtransparency-extends-guiobject) |
-| [Ready-to-use containers](#ready-to-use-containers) |
-| [  GUI.layout](#guilayoutx-y-width-height-columncount-rowcount-extends-guicontainer) |
-| [  GUI.window](#guiwindowx-y-width-height-extends-guicontainer) |
-| [  GUI.filledWindow](#guifilledwindowx-y-width-height-fillcolor-extends-guiwindow) |
-| [  GUI.titledWindow](#guititledwindowx-y-width-height-title-addtitlepanel-extends-guiwindow) |
-| [  GUI.tabbedWindow](#guitabbedwindowx-y-width-height-extends-guiwindow) |
-| [  GUI.palette](#guipalettex-y-initialcolor-extends-guiwindow) |
-| [Standalone methods](#standalone-methods) |
-| [  GUI.alert](#guialertvarargs) |
-| [  GUI.addContextMenu](#guiaddcontextmenuparentcontainer-x-y-backgroundcolor-textcolor-backgroundpressedcolor-textpressedcolor-disabledcolor-separatorcolor-backgroundtransparency-shadowtransparency) |
-| [  GUI.addFilesystemDialog](#guiaddfilesystemdialogparentcontainer-addpanel-) |
-| [  GUI.addBackgroundContainer](#guiaddbackgroundcontainerparentcontainer-addpanel-addlayout-title) |
-| [  GUI.highlightString](#guihighlightstringx-y-fromsymbol-indentationwidth-syntaxpatterns-syntaxcolorscheme-data) |
-| [  GUI.getAlignmentCoordinates](#guigetalignmentcoordinatesfirstobjectx-firstobjecty-firstobjectwidth-firstobjectheight-firstobjecthorizontalalignment-firstobjectverticalalignment-secondobjectwidth-secondobjectheight-int-x-int-y) |
-| [  GUI.getMarginCoordinates](#guigetmargincoordinatesx-y-horizontalalignment-verticalalignment-horizontalmargin-verticalmargin-int-x-int-y) |
-| [Practical example # 1: Creating an animated widget](#practical-example--1-creating-an-animated-widget) |
 
 # Objects
 
@@ -236,9 +186,10 @@ Every workspace has following properties:
 
 | Type | Property | Description |
 | ------ | ------ | ------ |
+| *table \| nil* | :**capturedObject** |  reference to currenlty captured object. Used for exclusive event processing, see [Capturing][#Capturing-objects] section for more details |
+| *table \| nil* | :**focusedObject** | A reference to currenlty focused object. Used mostly in windows and text fields, when only one of many displayed object must react to a particular event. See the [Focusing](#Focusing-objects) section for more details |
 | *function* | :**start**([*float* delay]) | Run the event processing for this container and analyse events for all it's child objects. The  **delay** parameter is similar to computer.**pullSignal** one |
 | *function* | :**stop**() | Stop processing events for this container |
-| *function* | :**consumeEvent**() | Consume currently processing event and skip it's handling for rest unprocessed child objects |
 | *function* | :**draw**([*boolean* force = false]) | This method works like similar to container:**draw**(). First, it will draw every child object of workspace to screen buffer. Then it will render changed pixels from buffer to physical computer screen. In short words, call it every time **when you need to see** visual updates. The optional `force` argument tells screen buffer to draw *all* pixels, not just *changed* pixels. It is useful for work with legacy applications that uses GPU directly without screen buffer concept, but in 99% cases you won't need it |
 
 Below is a classic example of the implementation of the workspace:
@@ -285,66 +236,17 @@ As described above, to add an animation to object, call <object>:**addAnimation*
 | *callback-function* | .**frameHandler**(*table* animation) | An animation frame handler. It is called every frame before drawing stuff to screen buffer. A single parameter is a pointer to animation object |
 | *callback-function* | .**onFinish**() | This function is called after finishing animation playback. Important: calling :**stop**() will **not** call this function |
 
-# Focusing
+# Capturing objects
 
-There's a library variable named GUI.**focusedObject** (*nil* value by default), which contains a link to currently focused widget. This feature is mostly used by widgets that work with keyboard events - it allows you to clearly understand whether the widget must handle event or not
+Workspaces can have a **.capturedObject** variable, which contains a reference to currently captured widget. If so, widget will process all events in **exclusive mode** and ignore boundary checks, allowing user to perform `click/drag/drop` anywhere - even on top of neighboring widgets without touching them.
 
-For example, GUI.**window** widget has :**focus**() method which brings window in front of others and sets it to GUI.**focusedObject**. Also some system applications like **MineCode IDE** or **Console** handles text input using focusing feature. Feel free to check the source code!
+This feature is extremely useful for developing the behavior of desktop icons, drawing applications, puzzle games, etc.
 
-# Constants
+# Focusing objects
 
-This is a rather boring section of the documentation, but it is still necessary for learning. The library has several universal constants, with which some objects are oftenly working. For example, if you want to centerize the text on the screen, you will need alignment constants. If you want to change object's direction - use direction constants, and so on.
+Also every workspace can have an auxiliary **.focusedObject** variable. It doesn't affect event processing and serves rather as a universal indicator for  convenience of developers.
 
-| Type | Constant | Description |
-| ------ | ------ | ------ |
-| *enum* | GUI.**ALIGNMENT_HORIZONTAL_LEFT** | Align something to left side horizontally |
-| *enum* | GUI.**ALIGNMENT_HORIZONTAL_CENTER** | Align something to center side horizontally |
-| *enum* | GUI.**ALIGNMENT_HORIZONTAL_RIGHT** | Align something to right side horizontally |
-| *enum* | GUI.**ALIGNMENT_VERTICAL_TOP** | Align something to top side vertically |
-| *enum* | GUI.**ALIGNMENT_VERTICAL_CENTER** | Align something to center vertically |
-| *enum* | GUI.**ALIGNMENT_VERTICAL_BOTTOM** | Align something to bottom side vertically |
-| *enum* | GUI.**DIRECTION_HORIZONTAL** | Horizontal direction of something |
-| *enum* | GUI.**DIRECTION_VERTICAL** | Vertical direction of something |
-| *enum* | GUI.**SIZE_POLICY_ABSOLUTE** | Calculate sizes of something as absolute values |
-| *enum* | GUI.**SIZE_POLICY_RELATIVE** | Calculate sizes of something as relative (percentage) values |
-| *enum* | GUI.**IO_MODE_FILE** | Mode for working with files |
-| *enum* | GUI.**IO_MODE_DIRECTORY** | Mode for working with directories |
-| *enum* | GUI.**IO_MODE_BOTH** | Mode for working with bothly files and directories |
-| *enum* | GUI.**IO_MODE_OPEN** | Mode for opening data |
-| *enum* | GUI.**IO_MODE_SAVE** | Mode for saving data |
-
-Still not tired? Now think how I fucked up writing them during the library development. Shitty constants...
-
-| Type | Constant | Value | Description |
-| ------ | ------ | ------ | ------ |
-| *float* | GUI.**BUTTON_PRESS_DURATION** | 0.2 | Button pressing duration with disabled animation |
-| *float* | GUI.**BUTTON_ANIMATION_DURATION** | 0.2 | Button pressing animation duration |
-| *float* | GUI.**SWITCH_ANIMATION_DURATION** | 0.3 | Switch state changing animation duration |
-| *float* | GUI.**FILESYSTEM_DIALOG_ANIMATION_DURATION** | 0.5 | Filesystem dialog showing animation duration |
-| *int* | GUI.**CONTEXT_MENU_SEPARATOR_COLOR** | 0x878787 | Context menu separator color |
-| *int* | GUI.**CONTEXT_MENU_DEFAULT_TEXT_COLOR** | 0x2D2D2D | Context menu default item text color |
-| *int* | GUI.**CONTEXT_MENU_DEFAULT_BACKGROUND_COLOR** | 0xFFFFFF | Context menu default item background color |
-| *int* | GUI.**CONTEXT_MENU_PRESSED_BACKGROUND_COLOR** | 0x3366CC | Context menu default item background color |
-| *int* | GUI.**CONTEXT_MENU_PRESSED_TEXT_COLOR** | 0xFFFFFF | Context menu default item text color |
-| *int* | GUI.**CONTEXT_MENU_DISABLED_COLOR** | 0x878787 | Context menu disabled item text color |
-| *float* | GUI.**CONTEXT_MENU_BACKGROUND_TRANSPARENCY** | 0.24 | Context menu background transparency |
-| *float* | GUI.**CONTEXT_MENU_SHADOW_TRANSPARENCY** | 0.4 | Context menu shadow transparency |
-| *int* | GUI.**BACKGROUND_CONTAINER_PANEL_COLOR** | 0x0 | Background container panel color |
-| *int* | GUI.**BACKGROUND_CONTAINER_TITLE_COLOR** | 0xE1E1E1 | Background container title color |
-| *float* | GUI.**BACKGROUND_CONTAINER_PANEL_TRANSPARENCY** | 0.3 | Background container panel transparency |
-| *int* | GUI.**WINDOW_BACKGROUND_PANEL_COLOR** | 0xF0F0F0 | Window background panel color |
-| *float* | GUI.**WINDOW_SHADOW_TRANSPARENCY** | 0.6 | Window shadow transparency |
-| *int* | GUI.**WINDOW_TITLE_BACKGROUND_COLOR** | 0xE1E1E1 | Window title background color |
-| *int* | GUI.**WINDOW_TITLE_TEXT_COLOR** | 0x2D2D2D | Window title text color |
-| *int* | GUI.**WINDOW_TAB_BAR_DEFAULT_BACKGROUND_COLOR** | 0x2D2D2D | Window tab bar default background color |
-| *int* | GUI.**WINDOW_TAB_BAR_DEFAULT_TEXT_COLOR** | 0xF0F0F0 | Window tab bar default text color |
-| *int* | GUI.**WINDOW_TAB_BAR_SELECTED_BACKGROUND_COLOR** | 0xF0F0F0 | Window tab bar selected background color |
-| *int* | GUI.**WINDOW_TAB_BAR_SELECTED_TEXT_COLOR** | 0x2D2D2D | Window tab bar selected text color |
-| *string* | GUI.**PALETTE_CONFIG_PATH** | "/lib/.palette.cfg" | Path where GUI.**palette** favourites colors are being saved |
-| *table* | GUI.**LUA_SYNTAX_PATTERNS** | {...} | Required patterns for Lua syntax highlighting by GUI.**highlightString**(...) method |
-| *table* | GUI.**LUA_SYNTAX_COLORS** | {...} | Default color scheme for Lua syntax highlighting by GUI.**highlightString**(...) method |
-
-![](https://i.imgur.com/x0Cti52.jpg?2)
+For example, the GUI.**input** widget will only respond to keyboard events when in focus state. Same story with most default applications like **MineCode IDE** - they will respond to the keyboard only if their window is on top of others and in focus.
 
 # Ready-to-use objects
 
@@ -2421,3 +2323,58 @@ workspace:start()
 Result: 
 
 ![Imgur](http://i.imgur.com/f5aO73U.gif)
+
+# Constants
+
+This is a rather boring section of the documentation, but it is still necessary for learning. The library has several universal constants, with which some objects are oftenly working. For example, if you want to centerize the text on the screen, you will need alignment constants. If you want to change object's direction - use direction constants, and so on.
+
+| Type | Constant | Description |
+| ------ | ------ | ------ |
+| *enum* | GUI.**ALIGNMENT_HORIZONTAL_LEFT** | Align something to left side horizontally |
+| *enum* | GUI.**ALIGNMENT_HORIZONTAL_CENTER** | Align something to center side horizontally |
+| *enum* | GUI.**ALIGNMENT_HORIZONTAL_RIGHT** | Align something to right side horizontally |
+| *enum* | GUI.**ALIGNMENT_VERTICAL_TOP** | Align something to top side vertically |
+| *enum* | GUI.**ALIGNMENT_VERTICAL_CENTER** | Align something to center vertically |
+| *enum* | GUI.**ALIGNMENT_VERTICAL_BOTTOM** | Align something to bottom side vertically |
+| *enum* | GUI.**DIRECTION_HORIZONTAL** | Horizontal direction of something |
+| *enum* | GUI.**DIRECTION_VERTICAL** | Vertical direction of something |
+| *enum* | GUI.**SIZE_POLICY_ABSOLUTE** | Calculate sizes of something as absolute values |
+| *enum* | GUI.**SIZE_POLICY_RELATIVE** | Calculate sizes of something as relative (percentage) values |
+| *enum* | GUI.**IO_MODE_FILE** | Mode for working with files |
+| *enum* | GUI.**IO_MODE_DIRECTORY** | Mode for working with directories |
+| *enum* | GUI.**IO_MODE_BOTH** | Mode for working with bothly files and directories |
+| *enum* | GUI.**IO_MODE_OPEN** | Mode for opening data |
+| *enum* | GUI.**IO_MODE_SAVE** | Mode for saving data |
+
+Still not tired? Now think how I fucked up writing them during the library development. Shitty constants...
+
+| Type | Constant | Value | Description |
+| ------ | ------ | ------ | ------ |
+| *float* | GUI.**BUTTON_PRESS_DURATION** | 0.2 | Button pressing duration with disabled animation |
+| *float* | GUI.**BUTTON_ANIMATION_DURATION** | 0.2 | Button pressing animation duration |
+| *float* | GUI.**SWITCH_ANIMATION_DURATION** | 0.3 | Switch state changing animation duration |
+| *float* | GUI.**FILESYSTEM_DIALOG_ANIMATION_DURATION** | 0.5 | Filesystem dialog showing animation duration |
+| *int* | GUI.**CONTEXT_MENU_SEPARATOR_COLOR** | 0x878787 | Context menu separator color |
+| *int* | GUI.**CONTEXT_MENU_DEFAULT_TEXT_COLOR** | 0x2D2D2D | Context menu default item text color |
+| *int* | GUI.**CONTEXT_MENU_DEFAULT_BACKGROUND_COLOR** | 0xFFFFFF | Context menu default item background color |
+| *int* | GUI.**CONTEXT_MENU_PRESSED_BACKGROUND_COLOR** | 0x3366CC | Context menu default item background color |
+| *int* | GUI.**CONTEXT_MENU_PRESSED_TEXT_COLOR** | 0xFFFFFF | Context menu default item text color |
+| *int* | GUI.**CONTEXT_MENU_DISABLED_COLOR** | 0x878787 | Context menu disabled item text color |
+| *float* | GUI.**CONTEXT_MENU_BACKGROUND_TRANSPARENCY** | 0.24 | Context menu background transparency |
+| *float* | GUI.**CONTEXT_MENU_SHADOW_TRANSPARENCY** | 0.4 | Context menu shadow transparency |
+| *int* | GUI.**BACKGROUND_CONTAINER_PANEL_COLOR** | 0x0 | Background container panel color |
+| *int* | GUI.**BACKGROUND_CONTAINER_TITLE_COLOR** | 0xE1E1E1 | Background container title color |
+| *float* | GUI.**BACKGROUND_CONTAINER_PANEL_TRANSPARENCY** | 0.3 | Background container panel transparency |
+| *int* | GUI.**WINDOW_BACKGROUND_PANEL_COLOR** | 0xF0F0F0 | Window background panel color |
+| *float* | GUI.**WINDOW_SHADOW_TRANSPARENCY** | 0.6 | Window shadow transparency |
+| *int* | GUI.**WINDOW_TITLE_BACKGROUND_COLOR** | 0xE1E1E1 | Window title background color |
+| *int* | GUI.**WINDOW_TITLE_TEXT_COLOR** | 0x2D2D2D | Window title text color |
+| *int* | GUI.**WINDOW_TAB_BAR_DEFAULT_BACKGROUND_COLOR** | 0x2D2D2D | Window tab bar default background color |
+| *int* | GUI.**WINDOW_TAB_BAR_DEFAULT_TEXT_COLOR** | 0xF0F0F0 | Window tab bar default text color |
+| *int* | GUI.**WINDOW_TAB_BAR_SELECTED_BACKGROUND_COLOR** | 0xF0F0F0 | Window tab bar selected background color |
+| *int* | GUI.**WINDOW_TAB_BAR_SELECTED_TEXT_COLOR** | 0x2D2D2D | Window tab bar selected text color |
+| *string* | GUI.**PALETTE_CONFIG_PATH** | "/lib/.palette.cfg" | Path where GUI.**palette** favourites colors are being saved |
+| *table* | GUI.**LUA_SYNTAX_PATTERNS** | {...} | Required patterns for Lua syntax highlighting by GUI.**highlightString**(...) method |
+| *table* | GUI.**LUA_SYNTAX_COLORS** | {...} | Default color scheme for Lua syntax highlighting by GUI.**highlightString**(...) method |
+
+![](https://i.imgur.com/x0Cti52.jpg?2)
