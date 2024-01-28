@@ -38,7 +38,7 @@ Every created object and it's extended classes have several universal properties
 | *int* | .**height** | Object height |
 | *boolean* | .**hidden** | Whether the object is hidden. If the object is hidden, then its rendering and analysis of system events are ignored |
 | *boolean* | .**disabled** | Whether the object is disabled. If the object is disabled, then it can be rendered, but all system events are ignored |
-| *boolean* | .**passScreenEvents** | Optional variable that allows screen events to pass through objects without being processed |
+| *boolean* | .**blockScreenEvents** | Whether screen events like touch/drag should be blocked or pass through object to deeper levels of the hierarchy. Default value is **true** |
 | *function* | :**draw**() | Main method that is called to render this object to the screen buffer. It can be defined by the user in any convenient way |
 
 ### Example
@@ -97,8 +97,8 @@ After adding any object to container using :**addChild()** method, the object wi
 
 | Type | Property | Description |
 | ------ | ------ | ------ |
-| *table* | .**parent** | A pointer to the parent container of the object |
-| *table* | .**firstParent** | A pointer to the first created container in children hierarchy. For exmaple, if there are many nested containers on screen, this field corresponds to the first of them (most of the time it's an GUI.**workspace**) |
+| *table* | .**workspace** | Reference to current workspace which have topmost position in hierarchy of objects tree |
+| *table* | .**parent** | Reference to parent container of the object |
 | *int* | .**localX** | Local position on the x-axis in the parent container |
 | *int* | .**localY** | Local position on the y-axis in the parent container |
 | *function* | :**indexOf**() | Get the index of this object in the parent container (iterative method) |
@@ -175,8 +175,6 @@ The first parameter is a pointer to the workspace, the second is a pointer to th
 The important detail of the event handlers is that if the event belongs to **screen** (touch, drag, drop, scroll), then the child object event handler will be called, and event processing for the remaining unprocessed child objects will be finished.
 
 If you want to skip some event during event processing, call :**consumeEvent**() method. This will prevent all unprocessed child objects to handle current event data.
-
-There is also an option to make any object **transparent** for screen events: just set .**passScreenEvents** = **true** variable for desired object. With this option it's event handler will be called as always, but event processing will continue for rest objects in container. This feature works with containers too.
 
 And if the event does not belong to the screen, or the object **does not have** event handler method, the processing of the remaining child elements will continue as always. You can see the logic and the order of event processing in the following image:
 
