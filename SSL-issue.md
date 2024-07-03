@@ -1,5 +1,3 @@
-# Issue
-
 We've been receiving a lot of MineOS installation issues related to outdated SSL certificates lately.
 
 The error looks like this:
