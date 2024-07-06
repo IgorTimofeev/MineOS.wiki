@@ -2,15 +2,19 @@
 Hello ^w^ welcome to the troubleshooting guide!
 If something goes wrong, check out THIS guide!
 
+# Downloading... failed!
+If you see error like this, please head to [this](https://github.com/IgorTimofeev/MineOS/wiki/SSL-issue) page instead.
+<br>
+![image](https://github.com/IgorTimofeev/MineOS/assets/33802666/304e414e-3511-46a0-846b-10f0ade1b0ec)
 
-# Installation errors
+# Other installation errors
 If you install MineOS, with a error, follow these intructions!
 
 1. Did you use OpenOS pastebin and it failed, Head to 2. If you used open OS wget, head to 3. If you had a problem during the MineOS installer, head to 5.
 
 2. Let's use wget. Type `wget -f https://raw.githubusercontent.com/IgorTimofeev/MineOS/master/Installer/BIOS.lua /tmp/bios.lua && flash -q /tmp/bios.lua && reboot` in your OpenOS terminal. If this didn't work, try putting in a network card, and redoing the Troubleshooter! If you STILL have problems, head too 4.
 
-3. Let's use pastebin instead. `pastebin run 0nM5b1jU` in the OpenOS terminal, will run the installer, if this doesn't work, do you have a internet card? If you do, and still having issues, head to 4.
+3. Let's use pastebin instead. `pastebin run PDE3eVsL` in the OpenOS terminal, will run the installer, if this doesn't work, do you have a internet card? If you do, and still having issues, head to 4.
 
 4. This seems to be a external issue, Try creating a GitHub [issue](https://github.com/IgorTimofeev/MineOS/issues).
 
