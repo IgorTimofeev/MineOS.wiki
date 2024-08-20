@@ -12,7 +12,7 @@ If you install MineOS, with a error, follow these intructions!
 
 1. Did you use OpenOS pastebin and it failed, Head to 2. If you used open OS wget, head to 3. If you had a problem during the MineOS installer, head to 5.
 
-2. Let's use wget. Type `wget -f https://raw.githubusercontent.com/IgorTimofeev/MineOS/master/Installer/BIOS.lua /tmp/bios.lua && flash -q /tmp/bios.lua && reboot` in your OpenOS terminal. If this didn't work, try putting in a network card, and redoing the Troubleshooter! If you STILL have problems, head too 4.
+2. Let's use wget. Type `wget -f https://raw.githubusercontent.com/IgorTimofeev/MineOS/master/Installer/OpenOS.lua /tmp/bios.lua && flash -q /tmp/bios.lua && reboot` in your OpenOS terminal. If this didn't work, try putting in a network card, and redoing the Troubleshooter! If you STILL have problems, head too 4.
 
 3. Let's use pastebin instead. `pastebin run PDE3eVsL` in the OpenOS terminal, will run the installer, if this doesn't work, do you have a internet card? If you do, and still having issues, head to 4.
 
