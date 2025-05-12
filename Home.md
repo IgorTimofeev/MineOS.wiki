@@ -20,7 +20,7 @@ MineOS has been developed for several years by a small, but cohesive group of pe
 
 - Igor Timofeev, [vk.com/id7799889](https://vk.com/id7799889)
 - Gleb Trifonov, [vk.com/id88323331](https://vk.com/id88323331)
-- Alexey Smirnov, [vk.com/id23897419](https://vk.com/id23897419)
+- Alexey Smirnov,
 - Yakov Verevkin, [vk.com/id60991376](https://vk.com/id60991376)
 - Timofey Shestakov, [vk.com/id113499693](https://vk.com/id113499693)
 - Fedor Cheremisenov, [vk.com/id402150900](https://vk.com/id402150900)
